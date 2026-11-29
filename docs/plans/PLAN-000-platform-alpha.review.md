@@ -824,3 +824,66 @@ Y64 still excludes only the two conditional stories from the estimate; Y73–74 
 - My first scan counted only IDs typed in the run column. The implicit M2 fault suite, M6 guide and M5 report command also map to actual stories, and `S5.1 to S5.6` is a range. Expand aliases and ranges and then classify the work each one actually performs.
 - A stack edge alone would not make the M2 timeout and M5 queue observations executable: the claim/terminal chains do not reach S1.19. Recheck the observer separately from the producer and deployment edge.
 - The first quotation parser missed citations separated from their quotes by prose. A count mismatch stopped the append; tie every quotation directly to its version-specific line and assert total coverage.
+
+## Re-check of DRAFT v6 (2026-11-29)
+
+**Verdict: APPROVE on plan quality only (HIGH confidence: all repairs match the reviewed bytes and the dependency and release-condition checks pass).** F9 is CLOSED; findings 1–19 are closed. No new blocker and no mandatory edit. H3 “HOLD: the seven R3 §G experiments are UNRUN”; all seven entries at H59–65 remain UNRUN. Only the maintainer can lift the HOLD by recording their results; no CODE, TEST or OPS story may start. No product test or R3 experiment ran; the plan was not edited.
+
+### Facts — Confirm 1: Exact application
+
+- I applied the 12 replacement records from review lines 800–811 to frozen V in memory, one occurrence each at its cited line, then substituted the separately identified draft status. The resulting body is byte-identical to Y before the Review log. Only Y3, Y18, Y64, Y85, Y154, Y156, Y206, Y212, Y218, Y221, Y228 and Y273 differ. Y278–325 is byte-identical to V278–325. The body is 59,984 bytes on disk; with the exact 314-byte status below it is **60,000 bytes**.
+- The 125 story IDs, order, titles, types, Blocked cells and Traces cells are unchanged. Six Deps cells (S2.7, S2.9, S4.8, S5.1, S5.4, S5.11) and S4.14's Acceptance cell changed. No structural error, lost closure member or effective-gate change; 105/105 CODE, TEST and OPS stories still name AI-1 directly.
+- Eight closure sets grew: S2.7, S2.8, S4.8, S4.11, S5.4 and S5.11 each gain S1.5; S2.9 and S5.1 each gain S1.5 and S1.19. S2.8 inherits through S2.7; S4.11 inherits through S2.7 and S2.9, not S4.8 (Y155/Y209).
+
+### Confirm 2: Author log
+
+- Deleting Y351 and Y448–467 restores the V log byte-for-byte. I checked the summary and counts (Y351/Y449), six Deps repairs (Y453–455/Y457–459), S4.14's deployed check (Y456), M5's retention step and recorded-data report (Y460), and the optional clarification, trims and graph summary (Y461/Y465–467). The repair decisions and counts are faithful. Three phrasings are imprecise if read literally, as detailed below. These are **[ADVISORY, log only]**, outside the body cap and not conditions of approval.
+
+| Location | Exact original | Exact replacement | UTF-8 delta |
+|---|---|---|---:|
+| Y351 Compose rule | The addendum then rules once over the whole Verification table: a story must reach S1.5 when its own acceptance needs the packaged deployment or its test is assigned to run a case of the level-5 scenario; supporting proof does not need it. | The addendum then rules once over the whole Verification table: a story must reach S1.5 when its own acceptance needs the packaged deployment or its test is assigned to run a case of the level-5 scenario; supporting proof alone does not require it. | +9 |
+| Y351 two deployed checks | Five more stories need S1.5 (S2.7, S2.9, S5.1, S5.4, S5.11); two of them also lack the run read, S1.19 (S2.9, S5.1); two exit cases had no assigned test (the capability case of the M4 exit; retention in the M5 scenario). | Five more stories need S1.5 (S2.7, S2.9, S5.1, S5.4, S5.11); two of them also lack the run read, S1.19 (S2.9, S5.1); two deployed checks lacked an explicit reviewer-run assignment: the M4 exit capability check and the M5 Verification retention case. | +29 |
+| Y449 repair-list antecedent | Each repair is applied as the addendum to the re-check of v5 wrote it; the addendum's list includes the re-check's single S4.8 repair and replaces it. | The addendum supersedes the earlier repair list and preserves the S4.8 repair unchanged; all listed replacements were applied. | −24 |
+
+The first qualifier preserves review line 767's rule even if a supporting test independently needs the package. The second distinguishes the actual M4 exit from the additional M5 retention scenario, which already had supporting story proof (Y72–73/Y272–273; review lines 783 and 788–789). The third makes explicit that the list, not the S4.8 repair, was superseded.
+
+### Four rulings
+
+- **A — No FR-5 trace required [no finding].** Y278 “the stories whose acceptance lines together cover the PRD's Accept line” defines coverage, not every duplicate observation. Y207 “shows unavailable before dispatch in API and CLI” and Y208 “is denied and audited, never reported as successful” together cover R109 “an unsupported resume, steering or approval request is shown as unavailable or denied, never silently reported as successful.” Y212 “an undeclared capability shows unavailable” adds a deployed regression check for the M4 exit, not a new delivery path or a missing FR-5 acceptance check. S4.14 already reaches S4.9 via S4.13 and S4.12 (Y207/Y210–212). Y250 “holding only the NFR-1 prerequisites” offers a consistent, narrower analogy: S6.11 uses the benchmark setup without measuring the NFR; S6.12 supplies its proof (Y249–251/Y316; R144). Leave Y212 Traces and Y286 unchanged.
+- **B — Understandable as written [ADVISORY only].** Y85 “in their Deps closure” means reached by following Deps directly or transitively. V85 “directly or through an earlier story” confirms the intended trim; Y82 “Gates also bind through Deps.” uses the same reachability convention. An implementing agent can tell which M0 docs to use. Plain-language option below.
+- **C — No S3.9 edge for any of the ten [no finding].** Y221 “writes an audit warning and shows it on the run in API and CLI” and H687 “the server audits a warning and shows it on the run in the team API and CLI” bind separate assertions. Inspect the actual persisted event at integration level, not a mocked write or only a warning display; use the real run API and CLI to check the display on the stack. Where the story forces a write failure, check the specified rollback, refusal or lack of side effect through the real transition. This applies to S1.11, S1.24, S1.25, S2.6, S3.12, S3.13, S3.16, S3.20, S4.10 and S5.4 (Y127/Y140–141/Y153/Y181–182/Y185/Y189/Y208/Y221): each reaches S0.11 and either is S1.11 or reaches it. Y259 “a real Postgres” supports this distinction (H677). Query and access assertions still need the real query: Y209 “S3.9's query returns the decision”; Y178 and R127 bind queryability, access and reconstruction. M3 runs the audit query (Y71/Y191/Y271). This does not replace those checks or impose a later query on the earlier write stories.
+- **D — M5 remains decidable [ADVISORY only].** Y273 “M5 exit cases and retention on M4's stack” incorporates Y73 “S5.17 passes if FR-20 is P0.” An applicable S5.17 must pass in M5; Y74 does not defer it until M6. Y233–234, Y284/Y301 and R124 identify the condition and the two-host proof; S5.17 reaches S1.5, S5.16 and S3.17. The run cell does not repeat the exit condition but does not cancel it. Listing the step there too is optional; do not make it unconditional or narrow the scenario.
+
+### Recommendations
+
+| Optional body clarity, not applied | Exact original | Exact replacement | UTF-8 delta |
+|---|---|---|---:|
+| B — Y85 span | in their Deps closure | reached through Deps | −1 |
+| D — Y273 reviewer-run cell | S5.9, S5.15; S5.1, S5.4 and S5.11 tests; S5.13's command on recorded data | S5.9, S5.15; S5.1, S5.4, S5.11 tests; S5.13 command on recorded data; S5.17 if FR-20 is P0 | +17 |
+
+The two optional body clarifications cost 16 bytes together. For a later revision only, this status-reference trim frees 18 bytes (296-byte status; 59,998-byte body with both body clarifications). No acceptance criterion, gate, condition, owner or quoted source span is removed. None of these edits is part of the approved bytes.
+
+| Optional future status span | Exact original in the proposed status | Exact replacement | UTF-8 delta |
+|---|---|---|---:|
+| Status file reference | see PLAN-000-platform-alpha.review.md | see the review file | −18 |
+
+**Recommended status (the exact proposal is accurate at 314 UTF-8 bytes, excluding newline; not set):**
+
+`> Status: APPROVED v6 on plan quality (re-check 2026-11-29 by a different model: findings 1-19 closed; see PLAN-000-platform-alpha.review.md). Not approved for execution. HOLD inherited from HLD-000: the seven R3 §G experiments are UNRUN; no CODE, TEST or OPS story may start until the maintainer lifts that hold.`
+
+### Open questions
+
+None for plan-quality approval; the HLD execution HOLD is unchanged.
+
+### Sources
+
+Y = [DRAFT v6](PLAN-000-platform-alpha.md); V = frozen DRAFT v5r2; H = [HLD-000](../design/HLD-000-platform-overview.md); R = [PRD-000](../design/PRD-000-platform.md). Review lines 765–826 contain the addendum.
+
+**Quotation audit:** 21 exact file spans in this re-check (16 prose quotations and 5 exact originals), plus the status proposal and one exact span of it. Separately verified all 16 marked spans in the new log: 15 plan quotations and one tool diagnostic. All seven HLD experiment records were checked.
+
+### Learnings / mistakes
+
+- The initial log scan counted the terminal empty split field as a line and aligned a blank one line late. Deleting the insertion ranges from newline-preserving bytes confirmed the 21 physical insertions and exact baseline recovery.
+- The log contains 15 document quotations and one separately quoted graph-tool diagnostic. Classify each quotation by source before comparing counts.
+- I first priced the Y351 Compose clarification at +10; the pre-append assertion caught +9. Compute byte deltas from the exact source and replacement before reporting them.
+- A mistyped partial archive call ID missed the reconstruction result. Looking it up by archived element position recovered it.
