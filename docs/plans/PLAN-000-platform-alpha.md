@@ -1,21 +1,21 @@
 # PLAN-000 Platform alpha implementation plan
 
-> Status: DRAFT v3 (final check 2026-11-27: REVISE; F2 and F19 closed, F9 partly closed; see the review file). HOLD inherited from HLD-000: the seven R3 §G experiments are UNRUN; no CODE, TEST or OPS story may start until the maintainer lifts that hold. Drafted under the HLD's "plans may be drafted" clause.
+> Status: DRAFT v4 (revised 2026-11-29 after the final check of v3; awaiting the reviewer's re-check). HOLD inherited from HLD-000: the seven R3 §G experiments are UNRUN; no CODE, TEST or OPS story may start until the maintainer lifts that hold. Drafted under the HLD's "plans may be drafted" clause.
 
 ## Source design docs
 
-Each file's status is quoted as read on 2026-11-27. If one changes, this plan is re-checked before use.
+Statuses read 2026-11-27. Recheck the plan before use if a source changes.
 
 | Doc | Status and version |
 |---|---|
 | `docs/design/HLD-000-platform-overview.md` | "APPROVED v3 on document quality"; "HOLD: the seven R3 §G experiments are UNRUN"; "Implementation plans may be drafted against this HLD but no code is written while the hold stands." |
 | `docs/design/PRD-000-platform.md` | "APPROVED v2"; "F22-F25 ADVISORY open" |
-| VISION, R1, R2, R3 | "VISION APPROVED v2; PRD-000 APPROVED v2; R2 APPROVED v2; R3 APPROVED v4; R1 APPROVED v2" (HLD Inputs line); not re-read, reached only through HLD and PRD citations |
+| VISION, R1, R2, R3 | "VISION APPROVED v2; PRD-000 APPROVED v2; R2 APPROVED v2; R3 APPROVED v4; R1 APPROVED v2" (HLD Inputs line); not re-read; HLD and PRD citations only |
 | `docs/design/TEMPLATE-HLD.md`, `docs/design/TEMPLATE-LLD.md`, `docs/plans/README.md`, `docs/process/BRIEF.md` | Process files, unversioned |
 
 `docs/plans/README.md` says "No plan is written before its HLD is approved." This draft relies on the drafting clause quoted above and cannot be approved for execution while the HOLD stands.
 
-**HLD decisions this plan relies on.** In HLD-000's words; the bracket is the HLD section. In this plan a bare § is an HLD-000 section, I1 to I12 are its invariants, and FR/NFR ids are PRD-000's.
+**HLD decisions relied on.** In HLD-000's words; the bracket is the HLD section. In this plan a bare § is an HLD-000 section, I1 to I12 are its invariants, and FR/NFR ids are PRD-000's.
 
 - **D1 [§2 Option 1, Preferred]** "B inside C, a baton team server and baton runners behind provider-neutral contracts"; reversible under Action Item 2 (Risk 2).
 - **D2 [P0 Scope; §10.1 Option 1]** "One product binary in server or runner mode; one Compose file deploys server, Postgres and one runner; more runners join from other hosts".
@@ -57,11 +57,11 @@ HLD-000 Action Items 1 to 12. Owned as the HLD states, they are not agent storie
 
 ## Milestones
 
-Scope is P0 of the 12-week self-hosted alpha. The first milestone with code, M1, is the walking skeleton: the thinnest slice of the §1 workflow (task -> run -> diff -> gate -> PR) through every boundary, on one tier, one adapter and one host.
+Scope is P0 of the 12-week self-hosted alpha. M1, the first with code, is the walking skeleton: the thinnest slice of the §1 workflow (task -> run -> diff -> gate -> PR) through every boundary, on one tier, one adapter and one host.
 
-**No story exists for:** FR-7, FR-8 and FR-30 (P1), FR-33 (withdrawn), any HLD Out of Scope item 1 to 19, or a host for out-of-process extensions (S0.12 specifies that boundary; no P0 acceptance line needs one built). FR-20 is conditional: S0.10 specifies it; only S5.16 and S5.17 build and test it. The component HLDs that HLD-000 names are attached there to out-of-scope items only, so M0 writes LLDs that trace to HLD-000 directly (Risk 6).
+**No story exists for:** FR-7, FR-8 and FR-30 (P1), FR-33 (withdrawn), any HLD Out of Scope item 1 to 19, or a host for out-of-process extensions (S0.12 specifies that boundary; no P0 acceptance line needs one built). FR-20 is conditional: S0.10 specifies it; only S5.16 and S5.17 build and test it. HLD-000's component HLDs attach only to out-of-scope items, so M0's LLDs trace to HLD-000 directly (Risk 6).
 
-**Estimates.** ESTIMATES, LOW confidence (nothing is built; the stack is undecided, S0.1): about two accepted stories per working day, rounded up to a half week; M5 leaves out the conditional S5.16 and S5.17. M0 runs under the HOLD, outside the PRD's 12-week clock ("Release follows approved HLD/LLD/plan and R3 §G validation"), which starts when AI-1 closes.
+**Estimates (LOW confidence: unbuilt, stack open; S0.1).** About two accepted stories per working day, rounded up to a half week; M5 leaves out the conditional S5.16 and S5.17. M0 runs under the HOLD, outside the PRD's 12-week clock ("Release follows approved HLD/LLD/plan and R3 §G validation"), which starts when AI-1 closes.
 
 | # | Milestone | Stories | Estimate | Exit test (one person, one sitting) |
 |---|---|---|---|---|
@@ -79,8 +79,8 @@ Conventions:
 
 - **Type.** DOC (one document), CODE (one behaviour, red then green: a failing test for the acceptance line first, then the change that passes it), TEST (one scenario suite), OPS (build, deployment or evidence artefact).
 - **DOC-OK** means: written in `docs/design/TEMPLATE-LLD.md` format, every item traced to an HLD-000 section, Option / Pros / Cons with `[BLOCKING]` or `[ADVISORY]` wherever more than one implementation is viable, reviewed by a different model with verdict APPROVE in `<doc>.review.md`, a Review log row appended, status line APPROVED. "decides" marks a choice HLD-000 leaves open.
-- **Blocked** lists direct gates. A blocked DOC story may be drafted and reviewed but not approved until the gate closes; a blocked CODE, TEST or OPS story may not start. Gates also bind through Deps. AI-1 also binds TEST and OPS, which write executable artefacts.
-- **"a member"** and **"a reviewer"** are, from S1.6 on, signed-in users holding that role with membership of the repo; every API read or write of a repo's records is refused to anyone else. S1.8, S1.19 and S1.24 test this; S3.3 extends it to teams, audit records and the CLI.
+- **Blocked** lists direct gates. A blocked DOC story may be drafted and reviewed but not approved until the gate closes; a blocked CODE, TEST or OPS story may not start. Gates also bind through Deps. AI-1 also binds TEST and OPS.
+- **"a member"** and **"a reviewer"** are, from S1.6 on, signed-in users holding that role with membership of the repo; every API read or write of a repo's records is refused to anyone else. S1.8, S1.19 and S1.24 test this; S3.3 and S3.9 extend it to teams, audit records and the CLI.
 - **"tests pass"** means the whole suite run by S0.1's entry command passes, the story's new test included.
 - No story names a language, schema, path or library; each story after M0 takes them from the M0 documents it reaches through its Deps, directly or through an earlier story. "API" is the team API; "the host" is the first Git host S0.10 selects.
 
@@ -110,7 +110,7 @@ HLD-000 names four of these documents: S0.6 with S0.7 is its "runner LLD", S0.9 
 
 ### M1 Walking skeleton
 
-M1 defers breadth, not invariants. Deferred: role and policy administration (S0.4's fixture assigns roles and repo membership), running pre-PR checks (the fixture policy names none; one that does is ineligible), lease renewal and lease-loss recovery (until S2.1 an M1 run fits one lease interval), the container tier, the second adapter, budgets. Held from the first PR: authorised reviewer, gate current at the SHA when the PR opens, audit with each transition, eligible runner under a fenced lease, TLS on the API.
+Deferred: role and policy administration (S0.4's fixture assigns roles and repo membership), running pre-PR checks (the fixture policy names none; one that does is ineligible), lease renewal and lease-loss recovery (until S2.1 an M1 run fits one lease interval), the container tier, the second adapter, budgets. Held from the first PR: authorised reviewer, gate current at the SHA when the PR opens, audit with each transition, eligible runner under a fenced lease, TLS on the API.
 
 | Id | Title | Type | Traces | Acceptance | Deps | Blocked |
 |---|---|---|---|---|---|---|
@@ -147,11 +147,11 @@ M1 defers breadth, not invariants. Deferred: role and policy administration (S0.
 |---|---|---|---|---|---|---|
 | S2.1 | Lease renewal by heartbeat | CODE | FR-12, FR-14; §3.3 | A lease renews on each heartbeat and expires after S0.6's interval without one; tests pass | S1.15 | AI-1 |
 | S2.2 | Stale-epoch terminal status rejected | CODE | FR-14; §3.3, §5 | Terminal status carrying an older epoch is rejected, as events (S1.18) and commits (S1.21) already are; tests pass | S1.21, S2.1 | AI-1 |
-| S2.3 | Per-run credentials expire with the lease | CODE | NFR-5; §3.3 | After lease expiry the clone credential and the scoped agent key are refused; tests pass | S2.1 | AI-1 |
+| S2.3 | Per-run credentials expire with the lease | CODE | NFR-5; §3.3 | After lease expiry the clone credential and the scoped agent key are refused; tests pass | S1.17, S2.1 | AI-1 |
 | S2.4 | Reconciler requeues a confirmed-dead run | CODE | FR-14; §5 | When the reconciler confirms process and executor dead, the run returns to Queued with a new epoch and one run record; tests pass | S0.7, S2.2 | AI-1 |
 | S2.5 | Ambiguous lease loss enters NeedsReconciliation | CODE | FR-13, FR-14; §5 | From Claimed, Preparing or Running an unconfirmed loss enters NeedsReconciliation and no second writer is sent to that checkout; tests pass | S2.4 | AI-1 |
 | S2.6 | Operator resolves NeedsReconciliation | CODE | FR-14; §5 | An operator confirming no writer returns the run to Queued; closing it ends Failed; each is audited; tests pass | S2.5 | AI-1 |
-| S2.7 | Member cancel (API) | CODE | FR-13; §1 step 7 | Cancelling a Running run stops new tool work; it ends Cancelled, or NeedsReconciliation when the stop is unconfirmed; a second user sees the state; tests pass | S0.8, S2.5 | AI-1 |
+| S2.7 | Member cancel (API) | CODE | FR-13; §1 step 7 | Cancelling a Running run stops new tool work; it ends Cancelled, or NeedsReconciliation when the stop is unconfirmed; a second user sees the state; tests pass | S0.8, S1.19, S2.5 | AI-1 |
 | S2.8 | CLI cancels a run | CODE | FR-28, FR-13 | The CLI cancels a run and shows the state the API returns; tests pass | S1.20, S2.7 | AI-1 |
 | S2.9 | Runner-local hard time limit | CODE | FR-24; §6.4, I10 | The runner stops a run past its time limit, disconnected from the server or not; it ends TimedOut; tests pass | S0.7, S2.2 | AI-1 |
 | S2.10 | Failed state with a reason | CODE | FR-2; §5 | A preparation failure in Preparing and an agent failure in Running each end Failed with a recorded reason; tests pass | S1.17 | AI-1 |
@@ -160,7 +160,7 @@ M1 defers breadth, not invariants. Deferred: role and policy administration (S0.
 | S2.13 | Outbox retry after Git-host failure | CODE | FR-18; §5, §11 | With the host unreachable, push and PR steps retry and complete on recovery with one branch and one PR; tests pass | S1.25 | AI-1 |
 | S2.14 | Artifact upload to the server-managed store | CODE | NFR-8; §3.3, §5 | The runner uploads the run's log and transcript; a user S0.4 authorises reads them back; tests pass | S1.18 | AI-1 |
 | S2.15 | Checkout path confinement | CODE | FR-9; §3.1 | A checkout path containing a symlink and one containing a traversal segment are each rejected under S0.7's rule, even when the path would stay inside the runner's checkout root; tests pass | S1.16 | AI-1 |
-| S2.16 | Concurrent-run separation test | TEST | FR-2, FR-9 | Two simultaneous runs edit the same filename: distinct run IDs, ordered events and independent outcomes visible to a second user, no shared writable checkout, no crossed change; tests pass | S2.15 | AI-1 |
+| S2.16 | Concurrent-run separation test | TEST | FR-2, FR-9 | Two simultaneous runs edit the same filename: distinct run IDs, ordered events and independent outcomes visible to a second user, no shared writable checkout, no crossed change; tests pass | S1.17, S1.19, S2.15 | AI-1 |
 | S2.17 | Recovery fault suite | TEST | FR-12, FR-14, NFR-3; §11 | Forced runner death, duplicate delivery and forced server restart each leave one run record and a visible task, with safe resume or NeedsReconciliation; with every runner disconnected an unclaimed run stays Queued; tests pass | S2.6, S2.12 | AI-1 |
 
 ### M3 Policy, gates, audit and roles
@@ -168,17 +168,17 @@ M1 defers breadth, not invariants. Deferred: role and policy administration (S0.
 | Id | Title | Type | Traces | Acceptance | Deps | Blocked |
 |---|---|---|---|---|---|---|
 | S3.1 | Install token binds the first admin | CODE | FR-26; §8 | The one-time install token makes the first signed-in user org admin; a second use is refused; tests pass | S1.6 | AI-1 |
-| S3.2 | Role checks on API operations | CODE | FR-26, FR-34; §8 | A user without the org admin role cannot change policy and one without the reviewer role cannot approve; an org admin can change policy; a reviewer can decide a gate; every other operation follows S0.4's role table; tests pass | S3.1 | AI-1 |
-| S3.3 | Repo-membership scoping of reads | CODE | NFR-6; §8 | A user outside a repo's membership cannot read its tasks, runs or audit records by API or CLI while another team's reads succeed; tests pass | S0.5, S3.2 | AI-1 |
-| S3.4 | Runner credential operation limit | CODE | FR-17, FR-26, NFR-5; §3.3, I4 | A runner credential succeeds only on S0.6's operation list and is denied on admin, approve and merge calls; tests pass | S0.6, S3.2 | AI-1 |
-| S3.5 | Versioned policy document | CODE | FR-21, FR-23; §6.2 | An org admin stores a policy document covering every §6.2 rule category; an invalid one is refused; each version is hashed and the hash is recorded with every decision; tests pass | S1.10, S3.2 | AI-1 |
+| S3.2 | Role checks on API operations | CODE | FR-26, FR-34; §8 | A user without the reviewer role cannot approve and a reviewer can decide a gate; every other operation follows S0.4's role table; tests pass | S1.24, S3.1 | AI-1 |
+| S3.3 | Repo-membership scoping of reads | CODE | NFR-6; §8 | A user outside a repo's membership cannot read its tasks or runs by API, or its runs by CLI, while another team's reads succeed; tests pass | S1.20, S3.2 | AI-1 |
+| S3.4 | Runner credential operation limit | CODE | FR-17, FR-26, NFR-5; §3.3, I4 | A runner credential succeeds only on S0.6's operation list and is denied on approve and merge calls; tests pass | S0.6, S3.2 | AI-1 |
+| S3.5 | Versioned policy document | CODE | FR-21, FR-23, FR-26, NFR-5; §6.2, §8 | An org admin stores and changes a policy document covering every §6.2 rule category, which a user without that role or a runner credential cannot; an invalid one is refused; each version is hashed and the hash is recorded with every decision; tests pass | S1.10, S3.2 | AI-1 |
 | S3.6 | Per-repo policy overrides | CODE | FR-21; §6.2 | A tightening override is accepted; a loosening one needs an org admin; deny wins; two repos with different policies give the same proposed run different recorded outcomes; tests pass | S3.5 | AI-1 |
 | S3.7 | Policy evaluation failure denies | CODE | FR-22; §6.2, §11 | With evaluation made unavailable no run starts and no gate passes, and the operator sees an error; tests pass | S3.5 | AI-1 |
 | S3.8 | Audit rows append-only by database role | CODE | FR-23, NFR-10; §6.3 | The application's database role is refused update and delete on audit rows (S0.11's privilege test); tests pass | S1.11 | AI-1 |
-| S3.9 | Audit query for a run | CODE | FR-23; §6.3 | An authorised operator retrieves actor, action, decision, reason, policy version, candidate SHA and ordering for a completed run, whose trail holds every task, run, policy, approval and PR decision made for it; tests pass | S3.3, S3.8 | AI-1 |
-| S3.10 | Secret scrubbing before audit write | CODE | NFR-5; §6.3 | A known test secret injected into run output is absent from every corresponding audit event; tests pass | S3.8 | AI-1 |
-| S3.11 | Pre-PR checks in a fresh executor | CODE | FR-16; §6.1 | Required checks run at the candidate SHA in a new executor of the run's tier, not the agent's session; results bind to that SHA; a failed check ends Failed; tests pass | S2.11, S3.5 | AI-1 |
-| S3.12 | Gate evaluation fails closed | CODE | FR-16, FR-22; §6.1, I5 | A missing, denied or stale approval (a SHA changed before the PR opens included), an approval from an identity S0.9 rules not distinct, a missing, failed or stale pre-PR check, an injected evaluation error or a missing audit commit each block PR creation; tests pass | S3.7, S3.11 | AI-1 |
+| S3.9 | Audit query for a run | CODE | FR-23, NFR-6; §6.3, §8 | By API an authorised operator retrieves actor, action, decision, reason, policy version, candidate SHA and ordering for a completed run, whose trail holds every task, run, policy, approval and PR decision made for it; a repo nonmember is refused that read; any CLI audit read S0.5 specifies gives the same results; tests pass | S1.25, S3.3, S3.8 | AI-1 |
+| S3.10 | Secret scrubbing before audit write | CODE | NFR-5; §6.3 | A known test secret injected into run output is absent from every corresponding audit event; tests pass | S1.18, S3.8 | AI-1 |
+| S3.11 | Pre-PR checks in a fresh executor | CODE | FR-16; §6.1 | Required checks run at the candidate SHA in a new executor of the run's tier, not the agent's session; results bind to that SHA; a failed check ends Failed; tests pass | S1.22, S2.11, S3.5 | AI-1 |
+| S3.12 | Gate evaluation fails closed | CODE | FR-16, FR-22; §6.1, I5 | A missing, denied or stale approval (a SHA changed before the PR opens included), an approval from an identity S0.9 rules not distinct, a missing, failed or stale pre-PR check, an injected evaluation error or a missing audit commit each block PR creation; tests pass | S1.25, S3.7, S3.11 | AI-1 |
 | S3.13 | Reviewer rejection | CODE | FR-17; §5 | A reviewer's denial of the SHA ends the run Rejected with an audit event; no PR opens; tests pass | S3.12 | AI-1 |
 | S3.14 | PR check status by webhook | CODE | FR-18; §7.1 | A host webhook for a PR-triggered check updates the status stored for that SHA only; tests pass | S1.25 | AI-1 |
 | S3.15 | PR status polling floor | CODE | FR-18; §7.1, §11 | With webhooks dropped, polling brings stored status and head SHA to the host's values; tests pass | S3.14 | AI-1 |
@@ -187,7 +187,7 @@ M1 defers breadth, not invariants. Deferred: role and policy administration (S0.
 | S3.18 | Gate re-evaluation after restart | CODE | NFR-3; §5, §11 | After a server restart every gate reads ineligible until re-evaluated; none auto-passes; tests pass | S3.16 | AI-1 |
 | S3.19 | CLI review view | CODE | FR-15, FR-28 | The CLI shows files, diff, SHA, gate state and PR link equal to API reads; tests pass | S1.20, S3.16 | AI-1 |
 | S3.20 | Audit-failure injection test | TEST | FR-22, NFR-10; I9 | With audit persistence forced to fail during approval the gate stays ineligible; forced to fail at the PR transition, no PR work is queued and no PR opens; forced to fail at merge eligibility, the run stays PROpen; the operator sees an error each time; tests pass | S3.16 | AI-1 |
-| S3.21 | Scripted API workflow test | TEST | FR-27 | A scripted client with no CLI or desktop session creates a task, observes a run, reads a diff, records an approval and retrieves the PR; tests pass | S3.16 | AI-1 |
+| S3.21 | Scripted API workflow test | TEST | FR-27 | A scripted client with no CLI or desktop session creates a task, observes a run, reads a diff, records an approval and retrieves the PR; tests pass | S1.19, S3.16 | AI-1 |
 | S3.22 | Gate end-to-end test | TEST | FR-16, FR-17, FR-18, FR-26 | The M3 exit scenario passes on the host with branch protection active throughout; tests pass | S3.4, S3.9, S3.17, S3.20 | AI-1 |
 
 ### M4 Container tier and second adapter
@@ -200,46 +200,46 @@ Until AI-3 closes, every container-tier run in M4 uses a controlled fixture repo
 | S4.2 | Container hardening profile | CODE | FR-11, NFR-4; §3.2, §10.1, I12 | The container runs rootless or user-namespaced with dropped capabilities, seccomp and quotas; no executor receives the daemon socket; tests pass | S4.1 | AI-1 |
 | S4.3 | Default-deny egress with allowlists | CODE | FR-21; §3.2, §11 | Inside a container run a destination outside the policy's model-provider and package allowlists is unreachable and an allowlisted one is reachable; tests pass | S3.5, S4.2 | AI-1 |
 | S4.4 | Runner-local resource ceilings | CODE | FR-24; §6.4, I10 | The runner, even disconnected, stops a run that exceeds its CPU, memory or storage ceiling; tests pass | S4.2 | AI-1 |
-| S4.5 | Tier label before dispatch | CODE | FR-10, FR-11, NFR-4; §3.1, §3.2, §11 | API and CLI show the tier before dispatch; a policy requiring sandboxing rejects a run that selects `trusted-local`; an unknown tier or executor is denied; a container-tier run is admitted only where policy records the repo eligible (S0.9), and ineligible or unknown work is denied, never moved to another tier; tests pass | S0.5, S3.6, S4.1 | AI-1 |
+| S4.5 | Tier label before dispatch | CODE | FR-10, FR-11, NFR-4; §3.1, §3.2, §11 | API and CLI show the tier before dispatch; a policy requiring sandboxing rejects a run that selects `trusted-local`; an unknown tier or executor is denied; a container-tier run is admitted only where policy records the repo eligible (S0.9), and ineligible or unknown work is denied, never moved to another tier; tests pass | S1.20, S3.6, S4.1 | AI-1 |
 | S4.6 | Container tier as the repo default (conditional) | CODE | FR-11; §3.2 | CONDITIONAL on the pilot threat review confirming §3.2 Option 1: a repo with no tier rule runs on the hardened container tier and `trusted-local` needs a per-repo org-admin opt-in; tests pass | S4.5 | AI-1, AI-3, AI-12 |
 | S4.7 | Pre-PR checks in a fresh container | CODE | FR-16; §6.1 | For a container-tier run the required checks execute at the candidate SHA in a new container; tests pass | S3.11, S4.2 | AI-1 |
 | S4.8 | Isolation test | TEST | NFR-4, FR-10, FR-11 | On the supported runner, inside a sandbox-required run the host checkout, host agent credential and container daemon socket are absent, and the FR-10 policy denial holds; tests pass | S4.3, S4.5 | AI-1 |
-| S4.9 | Capability declaration at registration | CODE | FR-5; §4 | Each adapter declares versioned capabilities; a feature the agent lacks shows unavailable before dispatch in API and CLI; tests pass | S0.5, S1.17 | AI-1 |
+| S4.9 | Capability declaration at registration | CODE | FR-5; §4 | Each adapter declares versioned capabilities; a feature the agent lacks shows unavailable before dispatch in API and CLI; tests pass | S1.17, S1.20 | AI-1 |
 | S4.10 | Undeclared capability requests denied | CODE | FR-5; §4 | A resume, steering or approval request the adapter did not declare is denied and audited, never reported as successful; tests pass | S4.9 | AI-1 |
 | S4.11 | Tool-permission requests | CODE | FR-5, FR-13, FR-22, FR-23; §1 steps 6 and 7, §4, I9 | A permission request puts the run in AwaitingInput; policy or a member decides it; decision, state change, audit event and the answer for the runner commit in one transaction before the answer is delivered, and the run returns to Running; S3.9's query returns the decision, which leaves the change gate pending; with policy evaluation unavailable or the audit write rejected the tool is not granted; from AwaitingInput a confirmed stop ends Cancelled (cancel) or TimedOut (time limit), and an unconfirmed stop shows NeedsReconciliation by the path S0.2 specifies, never a completed stop; tests pass | S2.7, S2.9, S3.7, S3.9, S4.9 | AI-1 |
 | S4.12 | Second agent adapter | CODE | FR-4, FR-6; §4 | The second agent of the selected pair starts in the run's executor on a permitted API-key or enterprise path with no consumer login; its events match golden fixtures; tests pass | S0.8, S4.9 | AI-1, AI-4 |
 | S4.13 | Adapter-by-executor matrix test | TEST | FR-4, FR-6 | Each agent completes a run on the worktree executor and on the container executor with subscription login disabled: ordered events, state Candidate and a diff read through the API; at least one runs through its local CLI; each adapter's credential-path support is as S0.8 records; tests pass | S1.23, S4.3, S4.12 | AI-1 |
-| S4.14 | Container-tier end-to-end test | TEST | FR-3, NFR-7 | On a controlled fixture repo the FR-3 scenario passes on the container tier with each adapter and no paid sandbox account; tests pass | S3.17, S4.7, S4.8, S4.11, S4.13 | AI-1 |
+| S4.14 | Container-tier end-to-end test | TEST | FR-3, NFR-7 | On a controlled fixture repo the FR-3 scenario passes on the container tier with each adapter and no paid sandbox account; tests pass | S1.5, S3.17, S4.7, S4.8, S4.11, S4.13 | AI-1 |
 
 ### M5 Budgets, extension boundaries, retention and telemetry
 
 | Id | Title | Type | Traces | Acceptance | Deps | Blocked |
 |---|---|---|---|---|---|---|
 | S5.1 | Concurrency ceilings at claim | CODE | FR-24; §6.4, I10 | With a repo or org concurrency ceiling reached an excess run stays Queued and is claimed when a slot frees; tests pass | S2.1, S3.5 | AI-1 |
-| S5.2 | Monetary reservation at admission | CODE | FR-25; §6.4 | Starting a run reserves budget per run, repo and org in the admission transaction; tests pass | S3.5 | AI-1 |
+| S5.2 | Monetary reservation at admission | CODE | FR-25; §6.4 | Starting a run reserves budget per run, repo and org in the admission transaction; tests pass | S1.11, S3.5 | AI-1 |
 | S5.3 | Usage debit from adapter reports | CODE | FR-25; §4, §6.4 | Priced usage an adapter reports debits the reservation atomically and reads back through the API; tests pass | S4.9, S5.2 | AI-1 |
-| S5.4 | Monetary warning threshold | CODE | FR-25; §6.4 | Crossing a configured org or repo threshold writes an audit warning and shows it on the run in API and CLI; tests pass | S0.5, S5.3 | AI-1 |
+| S5.4 | Monetary warning threshold | CODE | FR-25; §6.4 | Crossing a configured org or repo threshold writes an audit warning and shows it on the run in API and CLI; tests pass | S1.20, S5.3 | AI-1 |
 | S5.5 | Hard cap stops new agent calls | CODE | FR-25; §6.4 | At a configured hard cap with observable priced usage the runner stops new agent calls; tests pass | S5.3 | AI-1 |
 | S5.6 | Opaque usage shows `unknown` | CODE | FR-25; §6.4 | A run whose adapter reports no priced usage displays `unknown` and no dollar cap is claimed for it; tests pass | S5.3 | AI-1 |
 | S5.7 | Extension registry with versioned contracts | CODE | FR-29; §9.1, I8 | The registry lists contract versions for agents, executor providers, policy gates, roles and presentation metadata; a registration with an unsupported version is rejected; tests pass | S0.12, S4.9 | AI-1 |
-| S5.8 | Registration by admin grant | CODE | FR-29; §9.1, I8 | A registration takes effect only with an org admin's grant; an unknown executor that registers itself gains no server privilege and no run; tests pass | S5.7 | AI-1 |
+| S5.8 | Registration by admin grant | CODE | FR-29; §9.1, I8 | A registration takes effect only with an org admin's grant; an unknown executor that registers itself gains no server privilege and no run; tests pass | S3.2, S5.7 | AI-1 |
 | S5.9 | Extension boundary test | TEST | FR-29; I8 | Both FR-29 acceptance cases pass end to end and the server process loads no extension code at run time; tests pass | S5.8 | AI-1 |
 | S5.10 | Payload store apart from audit | CODE | NFR-10; §5 | Prompts, tool I/O and transcripts are stored apart from audit events; a user who can read audit but lacks payload access is refused the payload; tests pass | S2.14, S3.9 | AI-1 |
 | S5.11 | Retention purge | CODE | NFR-10; §5 | Run events and payloads older than the operator-set retention are purged and each purge is audited; no audit event is deleted; defaults equal S0.9's values; tests pass | S5.10 | AI-1, AI-7 |
-| S5.12 | Per-stage duration metrics | CODE | NFR-2; §11 | Metrics report queue depth, lease expiries, reconciliations, gate outcomes and durations for checkout, container ready and ready-to-prompt; tests pass | S0.15, S4.1 | AI-1 |
+| S5.12 | Per-stage duration metrics | CODE | NFR-2; §11 | Metrics report queue depth, lease expiries, reconciliations, gate outcomes and durations for checkout, container ready and ready-to-prompt; tests pass | S0.15, S1.25, S2.4, S4.1 | AI-1 |
 | S5.13 | Latency report | CODE | NFR-2; §11 | One command prints median and tail duration per recorded stage for cold and warm worktree and container runs and labels no provider boot time as agent-ready time; tests pass | S5.12 | AI-1 |
 | S5.14 | Opt-in heartbeat | CODE | FR-32; §11 | Off by default; after an org admin opts in, the instance reports activation and adapter-use counters, shows its opt-in status and lists every field sent; tests pass | S0.16, S3.2 | AI-1 |
-| S5.15 | No-telemetry test | TEST | FR-32, NFR-5 | A fresh install watched at its network boundary sends no product telemetry; tests pass | S5.14 | AI-1 |
+| S5.15 | No-telemetry test | TEST | FR-32, NFR-5 | A fresh install watched at its network boundary sends no product telemetry; tests pass | S1.5, S5.14 | AI-1 |
 | S5.16 | Second Git-host provider (conditional) | CODE | FR-20; §7.1 | CONDITIONAL: P0 only if the maintainer records, before HLD-000 approval, that the partner repo survey resolves PRD option set 3 to A; otherwise not built in the alpha (S0.10 keeps the seam). The second selected host (GitLab under §7.1 Option 1) passes S0.10's contract test suite; tests pass | S0.10, S3.16 | AI-1, AI-5, AI-8 |
-| S5.17 | Second-host end-to-end test (conditional) | TEST | FR-20, FR-3 | CONDITIONAL as S5.16: the FR-3 scenario passes on both hosts without changing gate rules; tests pass | S5.16 | AI-1, AI-5, AI-8 |
+| S5.17 | Second-host end-to-end test (conditional) | TEST | FR-20, FR-3 | CONDITIONAL as S5.16: the FR-3 scenario passes on both hosts without changing gate rules; tests pass | S1.5, S5.16 | AI-1, AI-5, AI-8 |
 
 ### M6 Install, upgrade and alpha evidence
 
 | Id | Title | Type | Traces | Acceptance | Deps | Blocked |
 |---|---|---|---|---|---|---|
-| S6.1 | Runner joins from another host | CODE | FR-12, FR-31; §10.1 | A runner started from the same image on a second host registers outbound and executes a queued run; tests pass | S0.13, S1.15 | AI-1 |
+| S6.1 | Runner joins from another host | CODE | FR-12, FR-31; §10.1 | A runner started from the same image on a second host registers outbound and executes a queued run; tests pass | S1.5, S1.17 | AI-1 |
 | S6.2 | Backup of Postgres with the artifact store | CODE | NFR-8; §5, §10.2 | One documented backup step captures Postgres and the artifact store; tests pass | S0.14, S5.10 | AI-1 |
-| S6.3 | Restore from backup | CODE | NFR-8; §5, §11 | A restore into a test environment returns runs, policies, audit and artifacts to the backup point and writes an audit event for the restore; tests pass | S6.2 | AI-1 |
+| S6.3 | Restore from backup | CODE | NFR-8; §5, §11 | A restore into a test environment returns runs, policies, audit and artifacts to the backup point and writes an audit event for the restore; tests pass | S3.5, S6.2 | AI-1 |
 | S6.4 | Upgrade under a write freeze | CODE | NFR-8; §10.2 | Upgrade offers a dry-run; it freezes writes and claims, then takes that upgrade's own backup and does not proceed without it; it migrates only on the explicit operator step; writes and claims stay refused until the operator accepts the new version or rolls back; tests pass | S1.4, S6.3 | AI-1 |
 | S6.5 | Previous runner version accepted | CODE | NFR-8; §3.3, §10.2 | The previous release's runner build, unmodified (S0.14's compatibility artefact), registers and completes a run against the upgraded server; runs from before the upgrade stay readable; tests pass | S6.4 | AI-1 |
 | S6.6 | Upgrade drill | TEST | NFR-8 | Upgrade a populated instance: a write and a claim attempted during the freeze are refused; a prior run and gate decision verify; a rollback restores that upgrade's own backup in a test environment, and every audit event and the last run state committed before the freeze are present; tests pass | S6.5 | AI-1 |
@@ -256,7 +256,7 @@ Until AI-3 closes, every container-tier run in M4 uses a controlled fixture repo
 
 1. Story level: red then green on every CODE story, both shown to the reviewer.
 2. Contract level: golden event fixtures per adapter (S0.8), the host-contract suite (S0.10), the executor-provider contract (S0.7) and the runner protocol (S0.6), each run against every implementation.
-3. Database level: transactions, skip-locked claims and the audit privilege test run against a real Postgres, not a substitute.
+3. Database level: transactions, skip-locked claims and the audit privilege test run against a real Postgres.
 4. Fault level: injected audit-write, policy-evaluation, runner-death, duplicate-delivery, restart, webhook-loss and host-outage cases (S2.13, S2.17, S3.7, S3.15, S3.20).
 5. End-to-end level: black-box scenarios against the Compose stack, one per milestone, kept and re-run in every later milestone.
 6. Human level: the install guide walk-through (S6.8) and the NFR-1 and NFR-2 measurements (AI-6); these pass only when measured.
@@ -273,7 +273,7 @@ Until AI-3 closes, every container-tier run in M4 uses a controlled fixture repo
 | M5 | Budget, extension, retention and heartbeat cases on M4's stack | S5.9, S5.15, story tests of S5.1 to S5.6 and S5.11 | S5.9, S5.15; the S5.1 and S5.4 tests; the latency report command |
 | M6 | Clean install, FR-3, backup, upgrade, restore | S6.6, S6.11, S6.12 | The install guide by hand; S6.6; S6.11; S6.12's NFR-1 verdict and NFR-2 report |
 
-**Review of each story.** A model other than the author runs S0.1's entry command on a clean checkout, repeats the acceptance behaviour, checks the change against its DOC story and writes APPROVE or REVISE with BLOCKING or ADVISORY findings. The lead commits.
+**Review of each story.** A model other than the author runs S0.1's entry command on a clean checkout, repeats the acceptance behaviour, checks the change against its DOC story and writes APPROVE or REVISE with BLOCKING or ADVISORY findings. Lead commits.
 
 **Traceability.** Every FR and NFR in PRD-000. Specification: the M0 row whose Traces names the id, repeated here only in parentheses. "Delivered by": the stories that build the behaviour. "Verified by": the stories whose acceptance lines together cover the PRD's Accept line. A story in parentheses is specification, supplemental or conditional evidence, as labelled, not a full check.
 
@@ -304,7 +304,7 @@ Until AI-3 closes, every container-tier run in M4 uses a controlled fixture repo
 | FR-23 | P0 | S3.5, S3.8, S3.9, S4.11 | S3.9 |
 | FR-24 | P0 | S2.9, S4.4, S5.1 | S2.9, S5.1 |
 | FR-25 | P0 | S5.2, S5.3, S5.4, S5.5, S5.6 | S5.4, S5.5, S5.6 |
-| FR-26 | P0 | S1.24, S3.1, S3.2, S3.4 | S3.2, S3.22 |
+| FR-26 | P0 | S1.24, S3.1, S3.2, S3.4, S3.5 | S3.2, S3.5, S3.22 |
 | FR-27 | P0 | S1.6, S1.19, S1.23, S6.9 | S3.21 |
 | FR-28 | P0 | S1.9, S1.20, S2.8, S3.19 | S1.20, S2.8, S3.19, S6.11 |
 | FR-29 | P0 | S5.7, S5.8 (specification: S0.12) | S5.9 |
@@ -317,8 +317,8 @@ Until AI-3 closes, every container-tier run in M4 uses a controlled fixture repo
 | NFR-2 | P0 | S5.12, S5.13 | S6.12 after AI-6 |
 | NFR-3 | P0 | S1.8, S3.18 | S2.17, S3.18 |
 | NFR-4 | P0 | S4.1, S4.2, S4.5 | S4.8 |
-| NFR-5 | P0 | S1.6, S1.13, S1.14, S2.3, S3.4, S3.10 | S3.4, S3.10, S5.15 |
-| NFR-6 | P0 | S1.19, S3.3 | S3.3 |
+| NFR-5 | P0 | S1.6, S1.13, S1.14, S2.3, S3.4, S3.5, S3.10 | S3.4, S3.5, S3.10, S5.15 |
+| NFR-6 | P0 | S1.19, S3.3, S3.9 | S3.3, S3.9 |
 | NFR-7 | P0 | None dedicated: a constraint on every story | S4.14, S6.11 |
 | NFR-8 | P0 | S1.4, S2.14, S6.2, S6.3, S6.4, S6.5 | S6.6 |
 | NFR-9 | P0 | S1.1, S1.2, S6.7 | S6.11 |
@@ -326,7 +326,7 @@ Until AI-3 closes, every container-tier run in M4 uses a controlled fixture repo
 
 ## Risks
 
-Plan-level only. HLD-000's product risks are not restated.
+Plan risks only.
 
 | # | Risk | Trigger | Response |
 |---|---|---|---|
@@ -346,6 +346,7 @@ Plan-level only. HLD-000's product risks are not restated.
 |---|---|---|---|
 | 2026-11-27 | GPT-class reviewer | REVISE | Review 1, of DRAFT v1: 18 findings (15 BLOCKING, 3 ADVISORY). Invariants deferred past the first PR (authorised reviewer, gate current at the SHA, audit with each transition, fenced lease, TLS); tier eligibility ahead of the pilot decision; credential paths; upgrade rollback; missing specification dependencies; release evidence; literal quotation and traceability. Dispositions are in the table below; the reviewer re-verifies each. |
 | 2026-11-27 | GPT-class reviewer | REVISE | Re-verification of DRAFT v2: three items remain open. F2: candidate upload is not refused under an expired lease. F9: S4.9 has no path to S0.5, the CLI LLD. New F19 [BLOCKING], introduced by v2: S6.12 no longer requires representative pilot repos. Dispositions are in the third table below; the reviewer re-checks each. |
+| 2026-11-27 | GPT-class reviewer | REVISE | Final check of DRAFT v3: F2 and F19 CLOSED; F9 PARTLY; no new numbered finding. F9: S2.16, S3.3, S3.9, S3.11, S3.12, S5.2, S5.15 and S6.1 promise behaviour whose implementing story or specifying document their Deps did not reach, and S3.3's audit-read proof came before the audit query (S3.9). Dispositions are in the fourth table below; the reviewer re-checks each. |
 
 Review 1 dispositions (DRAFT v2). No story id was added, removed or renumbered: 125 stories before and after. S2.2 keeps its id and is retitled "Stale-epoch terminal status rejected". No finding was rebutted.
 
@@ -387,3 +388,35 @@ Also changed in v3, outside a numbered finding. The author re-read every accepta
 - The M1 exit test reads "a distinct reviewer of that repo approves". v1 read "a second signed-in user approves"; v2 named the role and dropped the distinctness (HLD §1 step 10: "A distinct authorised reviewer").
 
 The status line's "no CODE story may start" now reads "no CODE, TEST or OPS story may start", matching the Blocked convention. Prose was shortened to stay under the byte limit, touching no acceptance criterion, gate, condition or quoted source span: the sources intro ("Each file's status is quoted"), the VISION row ("not re-read"), the decisions intro ("In HLD-000's words"; "an HLD-000 section"), the gates intro ("Owned as the HLD states"), the conventions heading and the test-levels sentence.
+
+Final-check dispositions (DRAFT v4). No story id was added, removed or renumbered: 125 stories before and after, titles and order unchanged; no Blocked cell changed. No finding was rebutted. The F9 property was checked over all 108 stories after M0 with the final check's test: (1) the M0 document specifying each surface an acceptance line promises is in the story's Deps closure; (2) so is every earlier story implementing a product path its acceptance test must drive, the test failing where without that story the test could not run or could pass only because the operation does not exist. A double may replace a vendor or the Git host, not this product's own path. An edge was added only where the test failed; where the implementing story is a later row, the clause moved to it. Beyond the final check's repairs, 14 edges were added to 13 stories (three of them replace S0.5, which the new edge reaches) and two clauses moved. Of the lead's keyword probe (36 leads over 26 stories), 11 became edges, 5 are met through those edges and 20 were rejected.
+
+| Finding | Kind | Where | What changed, and why |
+|---|---|---|---|
+| F9 | reviewer's repairs | Deps of S2.16, S3.3, S3.9, S3.11, S3.12, S5.2, S5.15, S6.1; S3.3 and S3.9 acceptance; S3.9 Traces; Stories conventions; NFR-6 row | Applied as the final check wrote them, with S3.3 and S3.9 worded as in the notes below. S3.3 keeps task and run scoping and depends on S1.20, which reaches S0.5; S3.9 holds the audit-read scoping, traces NFR-6 and §8 and depends on S1.25; S6.1 reaches S0.13 and S1.15 through S1.17. |
+| F9 | sweep edge | S2.3: Deps + S1.17 | "the scoped agent key" is specified by S0.8 and first issued to an agent by S1.17; v3's closure reached neither. |
+| F9 | sweep edge | S2.7: Deps + S1.19 | "a second user sees the state": S1.19 implements the second member's run read. |
+| F9 | sweep edge | S3.2: Deps + S1.24 | "cannot approve" and "can decide a gate" drive the approve operation S1.24 implements; without it the denial could pass only because the operation is absent. |
+| F9 | moved clause (S3.2 to S3.5) | S3.2 and S3.5 acceptance; S3.5 Traces; FR-26 row | "A user without the org admin role cannot change policy" and "an org admin can change policy" (FR-26 Accept) need policy change, which S3.5, a later row, implements. S3.5 now reads "An org admin stores and changes a policy document covering every §6.2 rule category, which a user without that role or a runner credential cannot" and traces FR-26 and §8; the FR-26 row lists S3.5 in both columns. |
+| F9 | moved clause (S3.4 to S3.5) | S3.4 and S3.5 acceptance; S3.5 Traces; NFR-5 row | The runner credential's denial on admin calls (NFR-5 Accept) needs an admin-only operation; the first one, policy change, is S3.5, a later row. S3.4 keeps "denied on approve and merge calls"; S3.5 adds the runner credential to the identities that cannot change policy and traces NFR-5; the NFR-5 row lists S3.5 in both columns. |
+| F9 | sweep edge | S3.10: Deps + S1.18 | "run output" reaches the server only through S1.18's event ingest. |
+| F9 | sweep edge | S3.21: Deps + S1.19 | "observes a run" through the API is S1.19's read. |
+| F9 | sweep edge | S4.5: Deps S1.20 in place of S0.5 | "API and CLI show the tier before dispatch": S1.20 implements the CLI run start and view and reaches S0.5. |
+| F9 | sweep edge | S4.9: Deps S1.20 in place of S0.5 | "shows unavailable before dispatch in API and CLI": as S4.5. |
+| F9 | sweep edge | S5.4: Deps S1.20 in place of S0.5 | "shows it on the run in API and CLI": as S4.5. |
+| F9 | sweep edge | S4.14: Deps + S1.5 | "the FR-3 scenario" runs on "a fresh unlicensed installation" (PRD FR-3), which S1.5's Compose file provides. |
+| F9 | sweep edge | S5.17: Deps + S1.5 | As S4.14, on both hosts. |
+| F9 | sweep edge | S5.8: Deps + S3.2 | "only with an org admin's grant" needs the org admin role (S3.1) and its role checks (S3.2). |
+| F9 | sweep edge | S5.12: Deps + S1.25 | Metrics for "gate outcomes" need the gate decision S1.25 commits. |
+| F9 | sweep edge | S5.12: Deps + S2.4 | Metrics for "reconciliations" need the reconciler S2.4; "lease expiries" are reached through it (S2.1). |
+| F9 | sweep edge | S6.3: Deps + S3.5 | A restore that "returns runs, policies, audit and artifacts to the backup point" needs stored, changeable policy, which S3.5 implements. |
+
+Notes on DRAFT v4:
+
+- S3.9 reads "By API an authorised operator retrieves" and "a repo nonmember is refused that read; any CLI audit read S0.5 specifies gives the same results", in place of the final check's "By API and CLI" and "cannot read its audit by API or CLI". No source requires a CLI audit read: PRD FR-28's Accept lists what the CLI does ("starts and cancels a run, shows its diff/gate state and links to its PR"); FR-23's Accept names no interface; S0.5 "decides: command surface beyond FR-28's list". NFR-6's Accept ("cannot read its runs or audit records through API/CLI") is tested on the API read the authorised operator uses, so the refusal is of an operation that exists, and on any CLI audit read S0.5 specifies. For the reviewer to rule on.
+- S3.3 reads "cannot read its tasks or runs by API, or its runs by CLI", in place of the final check's "its tasks or runs by API or CLI": no story implements a CLI task read (S1.9 prints a task only when it creates one; FR-28 lists none), so a CLI task denial could pass only because the command is absent. NFR-6's Accept names runs and audit records. For the reviewer to rule on.
+- S3.4's "merge calls" has no edge: no story implements a merge operation (S3.16: "the API has no merge operation"; §1 step 13). For the reviewer to rule on.
+- Inherited gates. Twenty-three stories now inherit through Deps a gate they did not inherit in v3; no Blocked cell changed. AI-4 (direct on S1.17, the first agent adapter) reaches S2.3, S2.16 and S6.1 through S1.17; S3.2 through S1.24; S3.3, S3.4 and S3.5 through S3.2; S3.6, S3.7, S5.1 and S5.2 through S3.5; S5.14 through S3.2 and S5.15 through S5.14; S3.9 through S1.25 and S3.3; S5.10 through S3.9, and S5.11, S6.2 to S6.6, S6.8 and S6.10 through S5.10 (S6.8 also through S6.1 and S5.14). AI-5 (direct on S0.10, the Git-host LLD) reaches S3.2 through S1.24; S3.4 and S5.14 through S3.2; S5.15 through S5.14; S3.3 through S1.20 and S3.2. Each carrying edge is a prerequisite listed above or a v3 edge.
+- Trims to keep the body within its byte limit, touching no acceptance criterion, gate, condition, owner or quoted source span: the sources intro (now "Statuses read 2026-11-27. Recheck the plan before use if a source changes."); the VISION row ("not re-read; HLD and PRD citations only"); the decisions heading ("HLD decisions relied on"); the Milestones intro ("M1, the first with code, is the walking skeleton"); the component-HLD sentence of "No story exists for"; the estimates sentence (now "Estimates (LOW confidence: unbuilt, stack open; S0.1)"); the Blocked convention (drops "which write executable artefacts"; AI-1 still binds TEST and OPS); the M1 note (drops "M1 defers breadth, not invariants."); test level 3 (drops ", not a substitute" after "a real Postgres"); the story-review paragraph ("Lead commits."); the Risks intro ("Plan risks only.").
+
+- Clarification to the DRAFT v2 F3 disposition: S3.9 covers task, run, policy, approval and PR decisions; S4.11 adds permission decisions to the same query.
