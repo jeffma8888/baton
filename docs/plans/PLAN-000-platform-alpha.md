@@ -1,6 +1,6 @@
 # PLAN-000 Platform alpha implementation plan
 
-> Status: DRAFT v5 (revised 2026-11-29 after the re-check of v4; awaiting the reviewer's re-check). HOLD inherited from HLD-000: the seven R3 §G experiments are UNRUN; no CODE, TEST or OPS story may start until the maintainer lifts that hold. Drafted under the HLD's "plans may be drafted" clause.
+> Status: DRAFT v5 (re-check 2026-11-29: REVISE; F9 partly closed, 1 of 16 rows re-ruled; see the review file). HOLD inherited from HLD-000: the seven R3 §G experiments are UNRUN; no CODE, TEST or OPS story may start until the maintainer lifts that hold. Drafted under the HLD's "plans may be drafted" clause.
 
 ## Source design docs
 

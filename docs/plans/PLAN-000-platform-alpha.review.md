@@ -675,3 +675,89 @@ The exact changes, including both wording moves and the recommended status, were
 - The first seed of dependency findings omitted a task denial assigned before its API operation and the packaged upgrade leg. Rechecking negative cases and the complete verification assignment caught both; an absent operation and a successful later install suite are not substitutes for the actual proof.
 - A literal-ID check on `Traces` alone missed NFR-1's mention in S6.11's Acceptance. Comparing the same fields as the prior review recovered the single intentional non-M0 omission.
 - The first history search returned a clipped brief and two read commands auto-promoted. I recovered the exact tail and scans from the local transcript export and did not poll or start a delegated/background workflow.
+
+## Re-check of DRAFT v5 (2026-11-29)
+
+### Verdict on v5
+
+**REVISE (HIGH confidence: the assigned reviewer run and its dependency can be checked directly).** Eighteen of F1–F19 remain CLOSED, F9 is PARTLY [BLOCKING], none is NOT CLOSED, and there is no new numbered finding. The verdict follows solely from the missing Compose prerequisite for S4.8 (Y206/Y261/Y272), not from the optional Y18 clarity edit. The proposed APPROVED status is premature; applying the exact S4.8 repair below would remove the last plan-quality blocker. This ruling does not authorize execution or lift the HOLD (H3/H884; Y3/Y45/Y82/Y333). **Exact recommended status line:** `> Status: DRAFT v5 — REVISE (re-check 2026-11-29: F9 PARTLY; see PLAN-000-platform-alpha.review.md). Not approved for execution. HOLD inherited from HLD-000: the seven R3 §G experiments are UNRUN; no CODE, TEST or OPS story may start until the maintainer lifts that hold.`
+
+### F9
+
+**PARTLY [BLOCKING]. 16 distinct rows re-ruled: 15 agreed, 1 gap, 0 unnecessary additions.** This covers the 13 v4 rulings (including S1.7's clause move), the receiving S1.8, S5.13 whose closure grew, and S4.8. The S2.16 candidate overlaps a repair row and is counted once. The other 92 post-M0 rows carry forward the prior dependency audit: their closures did not change and their acceptance is unchanged except for the separately ruled S3.4 clarification, which needs no new path. No row lost a closure member. The scope includes each promised surface's own specifying M0 doc and each implemented path the acceptance or assigned milestone scenario actually drives. Indirect reach is sufficient; being listed as supporting proof alone does not necessarily assign a story test to the Compose deployment.
+
+| Row | Ruling, and why the resulting prerequisites fit |
+|---|---|
+| S1.7 (Y123) | **Agreed.** Registers through the real host/API boundary with access rules specified by S0.4/S0.10 (Y96/Y102); no longer claims to test a task operation not yet implemented. |
+| S1.8 (Y124) | **Agreed.** The moved refusal now drives this story's own task endpoint, with registration, auth and state via S1.7/S1.6/S1.4 and S0.3/S0.4 (Y95–96/Y120/Y122–124; R105/H198). No dependency on the later CLI wrapper. |
+| S2.16 (Y163) | **Agreed.** The outcome/read proof reaches S1.22 and S1.19 (Y138/Y135); the adapter, run-owned checkout and uploaded edit stay reachable (Y132–133/Y137). Give the second authorised user genuinely separate, observable results on controlled inputs (R106/R113), not synthetic results in place of the repo/run path. Compose candidate ruled below. |
+| S2.17 (Y164) | **Agreed.** S1.5 supplies the stack; S1.19 and S1.8 supply recovered run and durable task reads/visibility, and S2.6/S2.12 supply recovery and cleanup (Y121/Y124/Y135/Y153/Y159; R116/R118/R146). Y270 invokes S2.7/S2.9 independently, not as embedded dependencies of the fault suite. |
+| S3.7 (Y176) | **Agreed.** Actual pre-PR gate/PR transition from S1.25 and policy evaluator from S3.5 are now reachable; do not use the absence of a positive gate path to pass the negative case (Y141/Y174; H208/R120). The later merge-eligibility path is not required here. |
+| S3.11 (Y180) | **Agreed.** Direct S1.22 redundant through S3.5→S3.2→S1.24→S1.23→S1.22; the new-executor and policy paths remain (Y139–140/Y158/Y171/Y174). |
+| S3.22 (Y191) | **Agreed.** S1.5 now supplies Compose for the explicitly assigned branch-protected M3 exit test (Y121/Y261/Y271); the approval denial, audit query, staleness and forced-write-failure paths remain. |
+| S4.6 (Y204) | **Agreed.** S4.2 supplies actual hardening rather than merely a separate volume; policy/tier selection is S4.5 and AI-3/AI-12 still gate the conditional default (Y47/Y56/Y199–204; R115/R147). |
+| S5.2 (Y219) | **Agreed.** Direct S1.11 redundant through S3.5→S3.2→S1.24 and the candidate/claim chain; the real admission transaction and its audit LLD still bind (Y127/Y131/Y137–140/Y171/Y174). |
+| S5.4 (Y221) | **Agreed.** Direct S1.20 redundant through S5.3→S4.9; both the implemented run display and its CLI LLD remain in closure (Y97/Y136/Y207/Y220). |
+| S5.9 (Y226) | **Agreed.** A running Compose server and the real grant/registration boundary are now prerequisites, not just versioned-registry fixtures (Y121/Y224–226/Y261/Y273; H156). |
+| S5.12 (Y229) | **Agreed.** S3.16 now supplies the merge-eligibility decision to instrument and still reaches the S1.25 pre-PR decision (Y141/Y185; H649/H843); no simulated gate outcomes in lieu of either actual product decision. |
+| S5.13 (Y230) | **Agreed; no over-constraint.** This report need not drive either gate, but it consumes S5.12's stage data and that single instrumentation story cannot be accepted before both producers exist (Y107/Y229; H843/R145). The nine newly inherited predecessors come through that real dependency, introduce no gate, and require no separate report-to-gate edge. |
+| S5.17 (Y234) | **Agreed.** S3.17 now supplies the candidate-SHA change and stale-gate proof on both hosts; S5.16 and S1.5 still supply the second host and the scenario stack. The author did not change the FR-20 condition or its gate set (Y186/Y233–234; R124/H649). |
+| S6.6 (Y245) | **Agreed.** S1.5 makes the packaged upgrade/restore path available without waiting for a later clean install. S6.5 carries the populated-instance compatibility chain; the drill still verifies every pre-freeze audit event on rollback (Y121/Y241–245/Y274; H803/R151). |
+| S4.8 (Y206) | **Gap [BLOCKING].** The isolation proof has S4.3 and S4.5 (therefore S0.7 and S4.2), and the harness/install specs (Y99/Y105/Y109), but does not reach S1.5. Unlike the adapter matrix, it is explicitly run as part of the level-5 M4 scenario. See the candidate ruling below. |
+
+- **S2.16 → S1.5: not needed.** Y270 names S2.16 as supporting proof, but the reviewer is told to run Y270 “The fault suite, then the S2.7 and S2.9 tests”; Y164 is that fault suite, with the two story-level tests separately identified. Y70 is about recovery, cancellation and timeout, not a two-run concurrency case. Y163 covers distinct outcomes and real second-user observation (R106/R113), not the packaged deployment or full PR workflow. This is a controlled integration proof of those product paths, not just an adapter double, and does not need Compose for its own acceptance. Same distinction for the supporting matrix S4.13 (Y211/Y272).
+- **S4.8 → S1.5: needed.** Y261 “black-box scenarios against the Compose stack” applies to the actual reviewer run; Y272 specifically orders “S4.8 on the supported runner; S4.14”. The mount absences and the tier-denial check in Y206 are part of the M4 exit, not just supporting evidence (Y72; R114–115/R147; H795). A runner configured separately could pass while the packaged runner exposed something it should not. S4.14 already reaches Compose and S4.8, but a later consumer's second edge cannot make the deployment a prerequisite of S4.8 itself. I missed this explicit runner step in the v4 ruling. No new fixture/pilot gate is needed.
+
+**Exact blocking repair:** in Y206, replace the Deps cell Y206 “S4.3, S4.5” with `S1.5, S4.3, S4.5` (**+6 UTF-8 bytes**). No trim is necessary: 59,987 → **59,993** with a 314-byte approval-form status, or **59,953** with the recommended REVISE status below. In memory the repair changes only S4.8's transitive closure (gains S1.5), changes no effective gate and introduces no structural error. Once exactly this repair is applied, nothing else in the v5 body blocks plan-quality approval. No new numbered finding; the missing edge is F9's existing cause.
+
+### Points to rule on
+
+| Point | Ruling and evidence |
+|---|---|
+| S1.7/S1.8 (Y123–124) | **FAITHFUL.** The same refusal is now exercised where a real task API exists (Y124 “a task for an unregistered repo is refused”); registration remains separately authorised at Y123. The allowed and durable task path still covers both API and CLI across Y124–125/Y282, as R105 requires; H198 limits the path to a configured repo. |
+| S3.4 (Y173) | **FAITHFUL.** Y173 “is denied on approve; the API has no merge operation; tests pass” calls for separate checks: an actual approve refusal via S1.24/S3.2 (Y140/Y171) and inspection or a test of the registered team API operation inventory, not a denial against an invented endpoint. S0.3 scopes operations (Y95); Y185 “the API has no merge operation” repeats the invariant while computing eligibility and recording a human's host merge. H152/H210 and R148 support this split; S3.5 tests actual admin-policy denial (Y174). |
+| Source intro (Y7) | **FAITHFUL.** Date and recheck-on-change survive; the rule still applies to using this plan and the source status/authority itself is unchanged (Y7–16; H3/R3). |
+| Decision intro (Y18) | **NOT literally for the entire list; accurate for the marked quotes.** Y18 “Verbatim; brackets cite HLD sections.” can read as a blanket claim. D1's reversibility note (Y20/H884–885), D3's tier framing (Y22/H356), D6's first-pair label (Y25/H542), D8's state-list gloss (Y27/H553–583) and D14's Option 2 framing (Y33/H710–712) include plan text outside quotation marks. None changes the source decision. Optional clarity only, not an approval condition: replace the quoted Y18 span with `Quotes verbatim; brackets cite HLD.` (−2 bytes; 59,991 with the blocking edge and 314-byte status). |
+| Milestone intro (Y60) | **FAITHFUL.** Y60 “the thinnest §1 workflow slice” still describes the first with-code P0 slice through the same boundaries, on one tier, adapter and host (Y60/Y69; H198–211/R107). |
+| Estimate (Y64) | **FAITHFUL.** Y64 “per workday” is the same unit, with confidence, rate, rounding, exclusions and HOLD clock unchanged (Y64; R61). |
+| Story review (Y276) | **FAITHFUL.** Y276 “A different model” still means different from the story author, consistent with Y81 and BRIEF 73–76; the clean checkout, suite, DOC check, finding tags and lead role survive. |
+| Edge origin (Y439) | **FAITHFUL.** Prior review lines 558–559 gave the S3.11/S5.2 repairs. W180/W219 lacked those direct edges; X180/X219 have them. Removing only S3.2→S1.24 from the v5 graph makes both paths disappear once the now-redundant direct edges are gone. W221 “S0.5, S5.3” → X221 “S1.20, S5.3” confirms the third was the v4 sweep (Y397/Y400/Y407). |
+| Effective-gates log (Y446) and new log claims | **FAITHFUL.** Independent comparison shows zero effective gate changes and no lost closure member, not merely equal gate counts. Y350 records the v4 reviewer verdict, not a v5 verdict; Y425–446 record edits and check results, not the author's own ruling on closure of the finding. All 81 lines of the old log block (counting the leading blank and its heading) are intact in order; 24 were added. |
+
+### Removed-words sweep, v4 to v5
+
+Scripted case-folded word multisets per changed Acceptance cell and per trimmed line (8 cells/lines; punctuation ignored). Numbers count occurrences, not distinct spellings. **28 removed occurrences: 8 moved, 20 reworded, 0 LOST.**
+
+| Cell/line | Removed occurrences | Classification |
+|---|---|---|
+| S1.7 X123→Y123 | `a`, `task`, `for`, `an`, `unregistered`, `repo`, `is`, `refused` | **Moved 8** to S1.8, Y124, where the task operation exists. |
+| S1.8 X124→Y124 | None | Receiving row; no word removed. |
+| S3.4 X173→Y173 | `and`, `calls` | **Reworded 2.** Actual approve refusal and absence of a team merge operation are separate checks now, not two API calls. |
+| Source intro X7→Y7 | `the`, `plan` | **Reworded 2.** This plan is the implicit object of rechecking; same date and trigger. |
+| Decision intro X18→Y18 | `in`, `hld-000's`, `words`, `the` (twice), `bracket`, `is`, `section` | **Reworded 8.** Shorthand for exact HLD quotes and their bracketed section citations; scope clarified in the ruling above. No decision words changed. |
+| Milestones intro X60→Y60 | `of`, `the` | **Reworded 2.** The same §1 workflow qualifies the slice. |
+| Estimate X64→Y64 | `working`, `day` | **Reworded 2.** Compound `workday`. |
+| Story review X276→Y276 | `other`, `than`, `the`, `author` | **Reworded 4.** Cross-model review retained by Y276/Y81 and BRIEF 73–76. |
+
+### Check tables (v5)
+
+Static document checks only; no implementation, product tests or R3 experiments were run.
+
+| Check | Script output and ruling |
+|---|---|
+| Structure and identity | 125 distinct stories: 20 DOC, 86 CODE, 14 TEST, 5 OPS. IDs, titles, types and order are identical to v4; duplicate/unknown/non-earlier dependencies, unknown gates/undefined body story references, and CODE/TEST missing the pass condition: all `[]`. |
+| Exact repairs | Reconstructed the v5 body byte-for-byte from frozen v4 using the prior repairs and trims plus the draft status substitution. Twenty-one changed lines; 12 Deps cells (10 added and 5 removed direct edges), 3 Acceptance cells (S1.7/S1.8/S3.4), 0 Traces, 0 Blocked. Independent checks confirm all 13 prior row rulings plus the receiving placement. 75 nominated positive path probes across the 16 distinct rows passed; the additional Compose probes distinguish the single actual gap from S2.16's non-prerequisite. |
+| Closure and gates | No Deps closure losses, no effective-gate differences against v4. Closure grew only for S2.16, S2.17, S3.7, S3.22, S4.6, S5.9, S5.12, S5.13, S5.17, S6.6. The S4.14 fixture still does not inherit AI-3/AI-12; S6.11 pilot still does. |
+| HOLD and gate fields | 105/105 CODE/TEST/OPS directly name AI-1. The Y45–56 gate table is byte-identical to v4; 12/12 owner/subject/blocker triples match H884–895 (36 fields). H3/H59–65/H884 and Y3/Y45/Y82/Y333 preserve the maintainer-only HOLD. The seven results are still UNRUN. |
+| PRD traceability | Y282–325 byte-identical to v4; 44 source IDs (39 P0, 4 P1 including conditional FR-20, 1 withdrawn). Missing P0, unknown IDs, priority discrepancies and matrix-only pairs: all `[]`. Literal title/Traces/Acceptance comparison still finds 40 M0 specification omissions and the intentional NFR-1 mention in S6.11 (only consumes its prerequisites). |
+| Size and hygiene | 446 lines / 82,271 bytes. UTF-8 body: 59,971 with the 298-byte DRAFT line; 59,987 with the 314-byte proposed final line (13 free, wording premature). The recommended 274-byte REVISE line yields 59,947 before the dependency repair. Both supplied privacy scans and the HTML delimiter scan returned 1 (empty stdout). No plan edit; plan SHA-1 `293c5bd1a9b34059505217df9b81fb6e4c4945dd`. |
+
+**Quotation audit:** 105 exact spans checked against the cited bytes: 13 review prose quotations, 37 HLD decision quotations (Y20–37), 19 new plan Review log quotations (Y350/Y425–446), and 36 gate fields (Y45–56/H884–895). Eight prior acceptance/trim edit spans were also checked as replacements, not counted as additional review quotations.
+
+### Learnings / mistakes
+
+- In v4 I read the M4 adapter matrix and end-to-end row but missed the explicit reviewer instruction to run S4.8 on the supported runner. Distinguish a supporting proof from a step the reviewer is actually told to run on the milestone stack.
+- My first PRD parser assumed one uniform priority syntax, dropping conditional FR-20 and withdrawn FR-33. The ID-set mismatch exposed it; match those forms explicitly and assert source/matrix equality.
+- A follow-up parser keyed stories by title and produced bogus trace mismatches. Using the verified story parser recovered the baseline; assert keys are story IDs before comparing sets.
+- I put an `rg` option after its end-of-options separator. Its diagnostic showed it read the option as a path; put flags before `--` and distinguish an error from an empty result.
+- The first archived-thread search clipped the v5 relay. The local export recovered the exact points and reporting rules without guessing or delegating.
