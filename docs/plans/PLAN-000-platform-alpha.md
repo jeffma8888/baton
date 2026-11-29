@@ -1,6 +1,6 @@
 # PLAN-000 Platform alpha implementation plan
 
-> Status: DRAFT v5 (re-check 2026-11-29: REVISE; F9 partly closed, 8 rows per the addendum; see the review file). HOLD inherited from HLD-000: the seven R3 §G experiments are UNRUN; no CODE, TEST or OPS story may start until the maintainer lifts that hold. Drafted under the HLD's "plans may be drafted" clause.
+> Status: DRAFT v6 (revised 2026-11-29 after the re-check of v5; awaiting the reviewer's re-check). HOLD inherited from HLD-000: the seven R3 §G experiments are UNRUN; no CODE, TEST or OPS story may start until the maintainer lifts that hold. Drafted under the HLD's "plans may be drafted" clause.
 
 ## Source design docs
 
@@ -15,7 +15,7 @@ Statuses read 2026-11-27; recheck before use if a source changes.
 
 `docs/plans/README.md` says "No plan is written before its HLD is approved." This draft relies on the drafting clause quoted above and cannot be approved for execution while the HOLD stands.
 
-**HLD decisions relied on.** Verbatim; brackets cite HLD sections. In this plan a bare § is an HLD-000 section, I1 to I12 are its invariants, and FR/NFR ids are PRD-000's.
+**HLD decisions relied on.** Quotes verbatim; brackets cite HLD. In this plan a bare § is an HLD-000 section, I1 to I12 are its invariants, and FR/NFR ids are PRD-000's.
 
 - **D1 [§2 Option 1, Preferred]** "B inside C, a baton team server and baton runners behind provider-neutral contracts"; reversible under Action Item 2 (Risk 2).
 - **D2 [P0 Scope; §10.1 Option 1]** "One product binary in server or runner mode; one Compose file deploys server, Postgres and one runner; more runners join from other hosts".
@@ -61,7 +61,7 @@ Scope is P0 of the 12-week self-hosted alpha. M1, the first with code, is the wa
 
 **No story exists for:** FR-7, FR-8 and FR-30 (P1), FR-33 (withdrawn), any HLD Out of Scope item 1 to 19, or a host for out-of-process extensions (S0.12 specifies that boundary; no P0 acceptance line needs one built). FR-20 is conditional: S0.10 specifies it; only S5.16 and S5.17 build and test it. HLD-000's component HLDs attach only to out-of-scope items, so M0's LLDs trace to HLD-000 directly (Risk 6).
 
-**Estimates (LOW confidence: unbuilt, stack open; S0.1).** About two accepted stories per workday, rounded up to a half week; M5 leaves out the conditional S5.16 and S5.17. M0 runs under the HOLD, outside the PRD's 12-week clock ("Release follows approved HLD/LLD/plan and R3 §G validation"), which starts when AI-1 closes.
+**Estimates (LOW confidence: unbuilt, stack open; S0.1).** About two accepted stories per workday, rounded up to a half week; M5 omits conditional S5.16 and S5.17. M0 runs under the HOLD, outside the PRD's 12-week clock ("Release follows approved HLD/LLD/plan and R3 §G validation"), which starts when AI-1 closes.
 
 | # | Milestone | Stories | Estimate | Exit test (one person, one sitting) |
 |---|---|---|---|---|
@@ -82,7 +82,7 @@ Conventions:
 - **Blocked** lists direct gates. A blocked DOC story may be drafted and reviewed but not approved until the gate closes; a blocked CODE, TEST or OPS story may not start. Gates also bind through Deps. AI-1 also binds TEST and OPS.
 - **"a member"** and **"a reviewer"** are, from S1.6 on, signed-in users holding that role with membership of the repo; every API read or write of a repo's records is refused to anyone else. S1.8, S1.19 and S1.24 test this; S3.3 and S3.9 extend it to teams, audit records and the CLI.
 - **"tests pass"** means the whole suite run by S0.1's entry command passes, the story's new test included.
-- No story names a language, schema, path or library; each story after M0 takes them from the M0 documents it reaches through its Deps, directly or through an earlier story. "API" is the team API; "the host" is the first Git host S0.10 selects.
+- No story names a language, schema, path or library; post-M0 stories take them from M0 docs in their Deps closure. "API" is the team API; "the host" is the first Git host S0.10 selects.
 
 ### M0 Design and decisions (no code)
 
@@ -151,9 +151,9 @@ Deferred: role and policy administration (S0.4's fixture assigns roles and repo 
 | S2.4 | Reconciler requeues a confirmed-dead run | CODE | FR-14; §5 | When the reconciler confirms process and executor dead, the run returns to Queued with a new epoch and one run record; tests pass | S0.7, S2.2 | AI-1 |
 | S2.5 | Ambiguous lease loss enters NeedsReconciliation | CODE | FR-13, FR-14; §5 | From Claimed, Preparing or Running an unconfirmed loss enters NeedsReconciliation and no second writer is sent to that checkout; tests pass | S2.4 | AI-1 |
 | S2.6 | Operator resolves NeedsReconciliation | CODE | FR-14; §5 | An operator confirming no writer returns the run to Queued; closing it ends Failed; each is audited; tests pass | S2.5 | AI-1 |
-| S2.7 | Member cancel (API) | CODE | FR-13; §1 step 7 | Cancelling a Running run stops new tool work; it ends Cancelled, or NeedsReconciliation when the stop is unconfirmed; a second user sees the state; tests pass | S0.8, S1.19, S2.5 | AI-1 |
+| S2.7 | Member cancel (API) | CODE | FR-13; §1 step 7 | Cancelling a Running run stops new tool work; it ends Cancelled, or NeedsReconciliation when the stop is unconfirmed; a second user sees the state; tests pass | S0.8, S1.5, S1.19, S2.5 | AI-1 |
 | S2.8 | CLI cancels a run | CODE | FR-28, FR-13 | The CLI cancels a run and shows the state the API returns; tests pass | S1.20, S2.7 | AI-1 |
-| S2.9 | Runner-local hard time limit | CODE | FR-24; §6.4, I10 | The runner stops a run past its time limit, disconnected from the server or not; it ends TimedOut; tests pass | S0.7, S2.2 | AI-1 |
+| S2.9 | Runner-local hard time limit | CODE | FR-24; §6.4, I10 | The runner stops a run past its time limit, disconnected from the server or not; it ends TimedOut; tests pass | S0.7, S1.5, S1.19, S2.2 | AI-1 |
 | S2.10 | Failed state with a reason | CODE | FR-2; §5 | A preparation failure in Preparing and an agent failure in Running each end Failed with a recorded reason; tests pass | S1.17 | AI-1 |
 | S2.11 | Executor disposal at run end | CODE | FR-9; §1 step 14, §3 | Every terminal state disposes the executor; its ID is recorded and no worktree remains; tests pass | S2.10 | AI-1 |
 | S2.12 | Orphaned executor cleanup | CODE | FR-14; §11 | The reconciler matches recorded executor IDs against the provider's orphan list and disposes, with a record, only an executor meeting S0.2's criteria for a confirmed baton-owned orphan; an executor assigned to an active run and one baton did not create both survive; tests pass | S2.4, S2.11 | AI-1 |
@@ -203,29 +203,29 @@ Until AI-3 closes, every container-tier run in M4 uses a controlled fixture repo
 | S4.5 | Tier label before dispatch | CODE | FR-10, FR-11, NFR-4; §3.1, §3.2, §11 | API and CLI show the tier before dispatch; a policy requiring sandboxing rejects a run that selects `trusted-local`; an unknown tier or executor is denied; a container-tier run is admitted only where policy records the repo eligible (S0.9), and ineligible or unknown work is denied, never moved to another tier; tests pass | S1.20, S3.6, S4.1 | AI-1 |
 | S4.6 | Container tier as the repo default (conditional) | CODE | FR-11; §3.2 | CONDITIONAL on the pilot threat review confirming §3.2 Option 1: a repo with no tier rule runs on the hardened container tier and `trusted-local` needs a per-repo org-admin opt-in; tests pass | S4.2, S4.5 | AI-1, AI-3, AI-12 |
 | S4.7 | Pre-PR checks in a fresh container | CODE | FR-16; §6.1 | For a container-tier run the required checks execute at the candidate SHA in a new container; tests pass | S3.11, S4.2 | AI-1 |
-| S4.8 | Isolation test | TEST | NFR-4, FR-10, FR-11 | On the supported runner, inside a sandbox-required run the host checkout, host agent credential and container daemon socket are absent, and the FR-10 policy denial holds; tests pass | S4.3, S4.5 | AI-1 |
+| S4.8 | Isolation test | TEST | NFR-4, FR-10, FR-11 | On the supported runner, inside a sandbox-required run the host checkout, host agent credential and container daemon socket are absent, and the FR-10 policy denial holds; tests pass | S1.5, S4.3, S4.5 | AI-1 |
 | S4.9 | Capability declaration at registration | CODE | FR-5; §4 | Each adapter declares versioned capabilities; a feature the agent lacks shows unavailable before dispatch in API and CLI; tests pass | S1.17, S1.20 | AI-1 |
 | S4.10 | Undeclared capability requests denied | CODE | FR-5; §4 | A resume, steering or approval request the adapter did not declare is denied and audited, never reported as successful; tests pass | S4.9 | AI-1 |
 | S4.11 | Tool-permission requests | CODE | FR-5, FR-13, FR-22, FR-23; §1 steps 6 and 7, §4, I9 | A permission request puts the run in AwaitingInput; policy or a member decides it; decision, state change, audit event and the answer for the runner commit in one transaction before the answer is delivered, and the run returns to Running; S3.9's query returns the decision, which leaves the change gate pending; with policy evaluation unavailable or the audit write rejected the tool is not granted; from AwaitingInput a confirmed stop ends Cancelled (cancel) or TimedOut (time limit), and an unconfirmed stop shows NeedsReconciliation by the path S0.2 specifies, never a completed stop; tests pass | S2.7, S2.9, S3.7, S3.9, S4.9 | AI-1 |
 | S4.12 | Second agent adapter | CODE | FR-4, FR-6; §4 | The second agent of the selected pair starts in the run's executor on a permitted API-key or enterprise path with no consumer login; its events match golden fixtures; tests pass | S0.8, S4.9 | AI-1, AI-4 |
 | S4.13 | Adapter-by-executor matrix test | TEST | FR-4, FR-6 | Each agent completes a run on the worktree executor and on the container executor with subscription login disabled: ordered events, state Candidate and a diff read through the API; at least one runs through its local CLI; each adapter's credential-path support is as S0.8 records; tests pass | S1.23, S4.3, S4.12 | AI-1 |
-| S4.14 | Container-tier end-to-end test | TEST | FR-3, NFR-7 | On a controlled fixture repo the FR-3 scenario passes on the container tier with each adapter and no paid sandbox account; tests pass | S1.5, S3.17, S4.7, S4.8, S4.11, S4.13 | AI-1 |
+| S4.14 | Container-tier end-to-end test | TEST | FR-3, NFR-7 | On a controlled fixture repo the FR-3 scenario passes on the container tier with each adapter and no paid sandbox account; an undeclared capability shows unavailable; tests pass | S1.5, S3.17, S4.7, S4.8, S4.11, S4.13 | AI-1 |
 
 ### M5 Budgets, extension boundaries, retention and telemetry
 
 | Id | Title | Type | Traces | Acceptance | Deps | Blocked |
 |---|---|---|---|---|---|---|
-| S5.1 | Concurrency ceilings at claim | CODE | FR-24; §6.4, I10 | With a repo or org concurrency ceiling reached an excess run stays Queued and is claimed when a slot frees; tests pass | S2.1, S3.5 | AI-1 |
+| S5.1 | Concurrency ceilings at claim | CODE | FR-24; §6.4, I10 | With a repo or org concurrency ceiling reached an excess run stays Queued and is claimed when a slot frees; tests pass | S1.5, S1.19, S2.1, S3.5 | AI-1 |
 | S5.2 | Monetary reservation at admission | CODE | FR-25; §6.4 | Starting a run reserves budget per run, repo and org in the admission transaction; tests pass | S3.5 | AI-1 |
 | S5.3 | Usage debit from adapter reports | CODE | FR-25; §4, §6.4 | Priced usage an adapter reports debits the reservation atomically and reads back through the API; tests pass | S4.9, S5.2 | AI-1 |
-| S5.4 | Monetary warning threshold | CODE | FR-25; §6.4 | Crossing a configured org or repo threshold writes an audit warning and shows it on the run in API and CLI; tests pass | S5.3 | AI-1 |
+| S5.4 | Monetary warning threshold | CODE | FR-25; §6.4 | Crossing a configured org or repo threshold writes an audit warning and shows it on the run in API and CLI; tests pass | S1.5, S5.3 | AI-1 |
 | S5.5 | Hard cap stops new agent calls | CODE | FR-25; §6.4 | At a configured hard cap with observable priced usage the runner stops new agent calls; tests pass | S5.3 | AI-1 |
 | S5.6 | Opaque usage shows `unknown` | CODE | FR-25; §6.4 | A run whose adapter reports no priced usage displays `unknown` and no dollar cap is claimed for it; tests pass | S5.3 | AI-1 |
 | S5.7 | Extension registry with versioned contracts | CODE | FR-29; §9.1, I8 | The registry lists contract versions for agents, executor providers, policy gates, roles and presentation metadata; a registration with an unsupported version is rejected; tests pass | S0.12, S4.9 | AI-1 |
 | S5.8 | Registration by admin grant | CODE | FR-29; §9.1, I8 | A registration takes effect only with an org admin's grant; an unknown executor that registers itself gains no server privilege and no run; tests pass | S3.2, S5.7 | AI-1 |
 | S5.9 | Extension boundary test | TEST | FR-29; I8 | Both FR-29 acceptance cases pass end to end and the server process loads no extension code at run time; tests pass | S1.5, S5.8 | AI-1 |
 | S5.10 | Payload store apart from audit | CODE | NFR-10; §5 | Prompts, tool I/O and transcripts are stored apart from audit events; a user who can read audit but lacks payload access is refused the payload; tests pass | S2.14, S3.9 | AI-1 |
-| S5.11 | Retention purge | CODE | NFR-10; §5 | Run events and payloads older than the operator-set retention are purged and each purge is audited; no audit event is deleted; defaults equal S0.9's values; tests pass | S5.10 | AI-1, AI-7 |
+| S5.11 | Retention purge | CODE | NFR-10; §5 | Run events and payloads older than the operator-set retention are purged and each purge is audited; no audit event is deleted; defaults equal S0.9's values; tests pass | S1.5, S5.10 | AI-1, AI-7 |
 | S5.12 | Per-stage duration metrics | CODE | NFR-2; §11 | Metrics report queue depth, lease expiries, reconciliations, gate outcomes and durations for checkout, container ready and ready-to-prompt; tests pass | S0.15, S2.4, S3.16, S4.1 | AI-1 |
 | S5.13 | Latency report | CODE | NFR-2; §11 | One command prints median and tail duration per recorded stage for cold and warm worktree and container runs and labels no provider boot time as agent-ready time; tests pass | S5.12 | AI-1 |
 | S5.14 | Opt-in heartbeat | CODE | FR-32; §11 | Off by default; after an org admin opts in, the instance reports activation and adapter-use counters, shows its opt-in status and lists every field sent; tests pass | S0.16, S3.2 | AI-1 |
@@ -270,7 +270,7 @@ Until AI-3 closes, every container-tier run in M4 uses a controlled fixture repo
 | M2 | M1's scenario under faults, cancel and time limit | S2.16, S2.17; story tests of S2.7 (cancel) and S2.9 (time limit) | The fault suite, then the S2.7 and S2.9 tests; reads run state after each |
 | M3 | §1 steps 9 to 13 with stale, evaluation-error and audit-failure cases | S3.20, S3.21, S3.22 | S3.22 with branch protection on; the audit query for the run |
 | M4 | FR-3 on the container tier with each adapter | S4.8, S4.13, S4.14 | S4.8 on the supported runner; S4.14 |
-| M5 | Budget, extension, retention and heartbeat cases on M4's stack | S5.9, S5.15, story tests of S5.1 to S5.6 and S5.11 | S5.9, S5.15; the S5.1 and S5.4 tests; the latency report command |
+| M5 | M5 exit cases and retention on M4's stack | S5.9, S5.15, story tests of S5.1 to S5.6 and S5.11 | S5.9, S5.15; S5.1, S5.4 and S5.11 tests; S5.13's command on recorded data |
 | M6 | Clean install, FR-3, backup, upgrade, restore | S6.6, S6.11, S6.12 | The install guide by hand; S6.6; S6.11; S6.12's NFR-1 verdict and NFR-2 report |
 
 **Review of each story.** A different model runs S0.1's entry command on a clean checkout, repeats the acceptance behaviour, checks the change against its DOC story and writes APPROVE or REVISE with BLOCKING or ADVISORY findings. Lead commits.
@@ -348,6 +348,7 @@ Plan risks only.
 | 2026-11-27 | GPT-class reviewer | REVISE | Re-verification of DRAFT v2: three items remain open. F2: candidate upload is not refused under an expired lease. F9: S4.9 has no path to S0.5, the CLI LLD. New F19 [BLOCKING], introduced by v2: S6.12 no longer requires representative pilot repos. Dispositions are in the third table below; the reviewer re-checks each. |
 | 2026-11-27 | GPT-class reviewer | REVISE | Final check of DRAFT v3: F2 and F19 CLOSED; F9 PARTLY; no new numbered finding. F9: S2.16, S3.3, S3.9, S3.11, S3.12, S5.2, S5.15 and S6.1 promise behaviour whose implementing story or specifying document their Deps did not reach, and S3.3's audit-read proof came before the audit query (S3.9). Dispositions are in the fourth table below; the reviewer re-checks each. |
 | 2026-11-29 | GPT-class reviewer | REVISE | Re-check of DRAFT v4: F9 PARTLY; no new numbered finding. All 108 rows of the author's F9 table audited: 95 agreed; 10 with a gap (S1.7, S2.16, S2.17, S3.7, S3.22, S4.6, S5.9, S5.12, S5.17, S6.6); 3 added direct edges ruled redundant (S3.11, S5.2, S5.4). S3.4's "denied on approve and merge calls" ruled not faithful: an operation that does not exist cannot be denied. Dispositions are in the fifth table below; the reviewer re-checks each. |
+| 2026-11-29 | GPT-class reviewer | REVISE | Re-check of DRAFT v5, with its addendum: F9 PARTLY; no new numbered finding. 16 rows re-ruled: 15 agreed, 1 with a gap (S4.8 does not reach the Compose story, S1.5). The addendum then rules once over the whole Verification table: a story must reach S1.5 when its own acceptance needs the packaged deployment or its test is assigned to run a case of the level-5 scenario; supporting proof does not need it. Five more stories need S1.5 (S2.7, S2.9, S5.1, S5.4, S5.11); two of them also lack the run read, S1.19 (S2.9, S5.1); two exit cases had no assigned test (the capability case of the M4 exit; retention in the M5 scenario). The decisions intro's "Verbatim" ruled accurate for the marked quotes but not literally for the whole list: optional clarity, not an approval condition. Dispositions are in the sixth table below; the reviewer re-checks each. |
 
 Review 1 dispositions (DRAFT v2). No story id was added, removed or renumbered: 125 stories before and after. S2.2 keeps its id and is retitled "Stale-epoch terminal status rejected". No finding was rebutted.
 
@@ -444,3 +445,23 @@ Notes on DRAFT v5:
 - Trims to keep the body within its byte limit, as the re-check wrote them: the sources intro (now "Statuses read 2026-11-27; recheck before use if a source changes."); the decisions intro ("Verbatim; brackets cite HLD sections." in place of "In HLD-000's words; the bracket is the HLD section."); the Milestones intro ("the thinnest §1 workflow slice"); the estimates sentence ("per workday"); the story-review paragraph ("A different model" in place of "A model other than the author").
 - No Blocked cell, Traces cell, story id, title or order changed. Twelve Deps cells and three acceptance cells (S1.7, S1.8, S3.4) changed.
 - Effective gates. The lead's dependency-graph script, run on this draft against DRAFT v4, printed no "effective gates changed" line: no story gains or loses a gate, direct or inherited through Deps. It also printed 125 stories, no structure error, and ids, order and titles identical to v4. A separate comparison of each story's Deps closure in v4 and v5 found no story that lost a member.
+
+Re-check dispositions (DRAFT v6). No story id was added, removed or renumbered: 125 stories before and after, titles and order unchanged; no Blocked cell and no Traces cell changed. No finding was rebutted. Each repair is applied as the addendum to the re-check of v5 wrote it; the addendum's list includes the re-check's single S4.8 repair and replaces it. Nothing else in the body changed except the status line and the trims in the notes below.
+
+| Finding | Kind | Where | What changed, and why |
+|---|---|---|---|
+| F9 | reviewer's repair | S2.7: Deps + S1.5 | The Verification M2 row has the reviewer run the S2.7 test as a separate step of the M2 stack scenario and read run state after it; S1.19 was already reached. |
+| F9 | reviewer's repair | S2.9: Deps + S1.5, S1.19 | The M2 row puts the time-limit test and the read after it on the stack; the S2.2 chain has event ingest but not the run read, S1.19, that shows TimedOut. |
+| F9 | reviewer's repair | S4.8: Deps + S1.5 | The M4 row has the reviewer run "S4.8 on the supported runner", so the isolation proof is a step of the level-5 M4 scenario; a separately assembled runner could miss a packaging defect. |
+| F9 | reviewer's repair (acceptance clause added) | S4.14 acceptance | Adds "an undeclared capability shows unavailable": the M4 exit requires that case and neither suite assigned to the stack named it. It uses S4.9's pre-dispatch surface, already reached through S4.13 and S4.12, so no edge is added. S4.14's Traces cell and the FR-5 traceability row are unchanged. |
+| F9 | reviewer's repair | S5.1: Deps + S1.5, S1.19 | The M5 row has the reviewer run the S5.1 test on M4's stack; the excess run's Queued state is read through S1.19 before the slot frees, not inferred from a claim that returned no work. |
+| F9 | reviewer's repair | S5.4: Deps + S1.5 | "a priced run warns at its threshold" is an M5 exit case run on M4's stack; S1.20 and S0.5 stay reachable through S5.3 and S4.9. |
+| F9 | reviewer's repair | S5.11: Deps + S1.5 | Retention is named in the M5 stack scenario, and S5.11's test is the only proof named for that case. |
+| F9 | reviewer's repair (Verification row) | Verification M5 row: "End-to-end scenario" and "A reviewer runs" cells | The scenario cell now reads "M5 exit cases and retention on M4's stack" and the run cell "S5.9, S5.15; S5.1, S5.4 and S5.11 tests; S5.13's command on recorded data": retention had no assigned reviewer step, and S5.13's command reports durations already recorded and starts no measured run. The "Proved by" cell is unchanged. |
+| none | optional clarity | Decisions intro | "Verbatim; brackets cite HLD sections." now reads "Quotes verbatim; brackets cite HLD.": the re-check ruled the old wording accurate for the marked quotes but open to reading as a claim about the whole list, where D1, D3, D6, D8 and D14 carry plan text outside quotation marks. |
+
+Notes on DRAFT v6:
+
+- Trims to keep the body within its byte limit, as the addendum wrote them: the estimates sentence ("M5 omits conditional S5.16 and S5.17." in place of "M5 leaves out the conditional S5.16 and S5.17."); the Stories convention on documents ("post-M0 stories take them from M0 docs in their Deps closure" in place of "each story after M0 takes them from the M0 documents it reaches through its Deps, directly or through an earlier story").
+- No Blocked cell, Traces cell, story id, title or order changed. Six Deps cells (S2.7, S2.9, S4.8, S5.1, S5.4, S5.11), one acceptance cell (S4.14) and two cells of the Verification M5 row changed. The traceability table is unchanged.
+- Effective gates. The lead's dependency-graph script, run on this draft against DRAFT v5, printed no "effective gates changed" line: no story gains or loses a gate, direct or inherited through Deps. It also printed 125 stories, no structure error, ids, order and titles identical to v5, and a body of 59,984 bytes, 60,000 with a 314-byte final status line. A separate comparison of each story's Deps closure in v5 and v6 found no story that lost a member; eight gained members: S2.7, S2.9, S4.8, S5.1, S5.4 and S5.11 from their own new edges, S2.8 through S2.7, and S4.11 through S2.7 and S2.9.
