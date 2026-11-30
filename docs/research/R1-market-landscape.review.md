@@ -1599,3 +1599,254 @@ All rows marked reviewer use full decoded bodies from `curl -LsS --compressed` w
 - Author: A pursued refund became a completed refund in the PRD handoff, and a hosting guide became evidence of hosting and of market demand. Keep status, reference architecture and observed outcomes separate (rule 1).
 - Earlier reviewer: The partial closed the old split-Facts finding before reconciling the later audience text. Recheck independent dated claims and their handoffs before assigning closure (rule 3).
 
+
+## Confirmation of v6 (DRAFT v6, 2026-11-30)
+Reviewer: GPT-6.2 Sol. Author (v2–v6): Opus 5.5.
+
+### Verdict
+**REVISE.** Keep R1 at DRAFT v6 and keep v2 as the approved baseline. Five blocking findings and one advisory remain. Nine of the ten v5 findings are closed and one is partly closed; four lead items are closed and two are partly closed. The repaired primary-source quotations stand. The blockers concern Facts structure, the scope and carry-through of changed evidence, and the difference between possible supply and observed demand. The combined open-edition gap remains MED; only O2a is eliminated. No audience label, confidence or option recommendation changes.
+
+### Findings and exact fixes
+
+1. **[BLOCKING — rule 3] The one-fact rule was applied to the old punch list, not to every Facts line v6 touched.** The two changelog items at L73 have independent scopes; the HN requests at L106 are three subjects plus one independent release; L131 joins runtime architecture to a separately countable list of guides; L308 joins five independently sourced building blocks. L69 joins the early brief, the reversal and open operational questions. L43 may keep the shared Cloud Computer feature and its applicability together, but still needs its observation date under ruling 11. These are not quotation defects. Keep the one comment/one episode and one feature/eligibility exceptions from v5 B2.
+
+   Replace L43 beginning `- Org-level "Cloud Computer"` with:
+
+   ```markdown
+   - As of 2026-11-30, Conductor documents an org-level "Cloud Computer" that supplies new cloud workspaces with shared repositories (up to 50 GitHub repos), environment variables, secrets and software from the active build. The install script runs during the build, and the active build can be an earlier successful build the organization reactivated [S18].
+   ```
+
+   Replace L69 beginning `- **Correction to the project's prior knowledge:**` with the following. The schedule is historical, not observed service state; L423 stays open and retains the paid-tier question.
+
+   ```markdown
+   **Correction to the project's prior knowledge**
+   - 2026-11-04: Conductor's Cloud wind-down schedule, summarized in the earlier project brief, set 2026-11-13 as the date Cloud would become read-only [S23].
+   - 2026-11-04: The same schedule set 2026-11-20 as the date Cloud would shut down and deletion of Cloud user data would start [S23].
+   - 2026-11-04: For the local Mac app, the schedule summarized in the earlier brief promised new models and critical bug fixes until early 2027, when the local wind-down would start [S23].
+   - 2026-11-12: Conductor's co-founder announced that development would continue [S25].
+   - 2026-11-13: Conductor's 0.94.2 changelog confirmed that the announced shutdown was canceled [S27].
+   - As of 2026-11-30, the homepage links to the signup page [S6].
+
+   Whether Cloud went read-only or deleted any data before the reversal and whether sign-ups have reopened remain UNVERIFIED (see Open questions).
+   ```
+
+   Replace L73 beginning `- 2026-11-25 (0.101.0): experimental multi-repo workspaces` with:
+
+   ```markdown
+   - 2026-11-25 (0.101.0): Conductor introduced an experimental multi-repo workspace setting to "work on several repositories at once from within one workspace" [S105].
+   - 2026-11-25 (0.101.0): agents in local workspaces can add folders, clone repositories and create projects "after checking with you first" [S105].
+   ```
+
+   Replace L106 beginning `- Requested or missing: open-sourcing the app` with:
+
+   ```markdown
+   - 2026-11-04: HN commenters called for open-sourcing the Conductor app or its core (50369888, 50369909 and 50374718 [S24]).
+   - 2026-11-04: HN commenters described needing multi-machine control or the ability to run work on their own networked devices (50369888, 50371142 and 50371299 [S24]).
+   - 2026-11-05: one HN commenter said Conductor did not work well for work spanning several repositories (50377216 [S24]). See §1 (Post-draft changes).
+   ```
+
+   Replace L131 beginning `- Cursor Self-Hosted Machines: the customer's worker` with:
+
+   ```markdown
+   - As of 2026-11-30, Cursor documents Self-Hosted Machines as customer-managed workers that run the tools while Cursor runs the agent loop [S47].
+   - As of 2026-11-30, Cursor lists eleven partner guides for running Self-Hosted Machines workers, including E2B, Daytona, Modal, Vercel and Coder [S47].
+   ```
+
+   Replace L308 beginning `- Closest signals are building blocks, not purchases:` with:
+
+   ```markdown
+   Closest signals are building blocks, not purchases:
+   - As of 2026-11-30, Vercel publishes a coding-agent template that uses Vercel Sandbox [S90].
+   - As of 2026-11-30, LangChain's open-swe repository describes an open-source asynchronous coding agent [S89].
+   - As of 2026-11-30, Linear documents how to build and distribute agents for its platform [S101].
+   - As of 2026-11-30, Cursor provides partner guides for running Self-Hosted Machines workers on partner platforms [S47].
+   - As of 2026-11-30, Coder's Premium plan lists "Customizable branding" [S84].
+   ```
+
+2. **[BLOCKING — rule 1] The proposed VISION edit loses the documented runner condition and leaves execution location ambiguous.** [S53]'s announcement is broader than the current setup documentation [S54]. Do not write that a runner documented for Copilot as a product is available in every environment, or that third-party agent execution has been shown to happen inside GitHub's cloud. The governance plane is the safe location claim. The absence is bounded to [S125]'s two articles; each navigation has one third-party-agent link, not a configuration instruction. R3 §4 L58 uses the launch phrasing without this current distinction; HLD-000 §3.3 treats it as the precedent for runner reuse. R2 L77 already distinguishes runner environments from the third-party preview; PRD-000 L12–14 does not claim runner scope.
+
+   At L435 beginning `- **VISION.md (maintainer), new in v3`, remove the three sentences starting `In the same paragraph, the sentence beginning` and insert the following as a separate bullet immediately after that line, then insert the R3 bullet below under `- **R3 business case:**`. At L433 beginning `- **VISION.md (maintainer):** the v1 items`, replace `Agent HQ now hosts Claude and Codex in public preview [S102].` with `GitHub lists Claude and Codex as third-party coding agents in public preview (as of 2026-11-30) [S102]; in VISION Phase 0 use "offers access to" instead of "hosts" in the bullet beginning "Agent HQ hosts Claude and Codex".` Under the HLD bullet beginning `- **docs/design/HLD-000-platform-overview.md (owner):**` append the HLD sentence below. These are recipient instructions, not additional execution claims.
+
+   ```markdown
+   - **VISION.md (maintainer), GitHub runner scope:** in the opening thesis, replace the sentence beginning "GitHub Agent HQ is the strongest cross-vendor incumbent" with: As of 2026-11-30, GitHub Agent HQ is the strongest cross-vendor incumbent in this comparison. GitHub offers access through paid Copilot and describes enterprise policies and audit logging in its GitHub-hosted control plane [S53]; third-party coding agents are in public preview [S102]. Separately, GitHub documents self-hosted runners for Copilot in the cloud in its GitHub Actions-based environment [S54]. Not found in the main text of the two Copilot runner configuration articles: runner settings for third-party coding agents (as of 2026-11-30) [S125]. Third-party runner support remains UNVERIFIED.
+   ```
+
+   ```markdown
+     - In R3 §4's Agent HQ bullet beginning `GitHub "Agent HQ", published`, attribute the original compute wording to the 2025-10-28 announcement [S53]; add: As of 2026-11-30, GitHub documents self-hosted runners for Copilot in the cloud in its GitHub Actions-based environment [S54]. That is separate from third-party coding agent public preview [S102]; third-party runner support remains UNVERIFIED (not found in the main text of the two Copilot runner configuration articles [S125]).
+   ```
+
+   ```markdown
+   In the HLD Background sentence beginning "Prior attempts narrow the gap", replace the GitHub Agent HQ clause with "GitHub Agent HQ provides a GitHub-hosted control plane with third-party coding agents in public preview (R1 §3a, table 3e; as of 2026-11-30)" [S53][S102]; do not infer where each third-party agent executes. In §3.3 Option 3, replace the Pros clause beginning "Reuses an existing runner fleet" with: Can reuse an existing CI runner fleet; the precedent is Copilot in the cloud in its GitHub Actions-based environment (R1 §3a, table 3e; as of 2026-11-30) [S54].
+   ```
+
+3. **[BLOCKING — rule 1] The Cloud FAQ correction stops at one R3 bullet, and the BRIEF handoff says no work remains.** An invitation to discuss an Enterprise plan is not a statement of exclusive product eligibility or firm launch scope. R3's §A parenthesis repeats the earlier interpretation, and its hypothetical PR and open question inherit it. The historical R3 §4 splice is cited as receiver text; the replacement direction itself is largely sound. The API is documented for Conductor cloud workspaces and labelled beta. Prefer affirmative documented scope rather than a tested claim about what the API rejects.
+
+   Replace L436 beginning `- **BRIEF.md (maintainer):**` with:
+
+   ```markdown
+   - **BRIEF.md (maintainer):** in What we already know, replace the Enterprise-only description of Conductor self-hosting with: As of 2026-11-30, Conductor's Cloud FAQ says it is building a self-hosted cloud offering and invites those interested in exploring it as part of an Enterprise plan to contact the team [S17] (R1 §1). The invitation does not establish an Enterprise-only offer.
+   ```
+
+   At L453 beginning `  - In R3 §C's "Open-source conductors" bullet`, leave the Orca and Sources instructions intact. Replace the two sentences starting `In R3 §4's Conductor bullet` with this separate bullet under the same R3 parent:
+
+   ```markdown
+     - In R3 §4's opening Conductor bullet, replace the Git-host clause and the self-hosting clause (retain the transcript-storage sentence separately) with: As of 2026-11-30, Conductor's Cloud FAQ answers the question about other Git hosts with "Not yet. Cloud workspaces support GitHub repositories. Use local workspaces for repositories hosted elsewhere." On using one's own cloud machines, it says "Not yet, but we are building a self-hosted cloud offering." It separately invites those interested in exploring that offering as part of an Enterprise plan to contact the team [S17]. In the same bullet and the Conductor threat-map entry in §C, describe the documented API as a beta API for Conductor cloud workspaces [S20] (as of 2026-11-30). In §A's Audience 1 entry, remove `, Conductor (self-hosting as an Enterprise plan still being built)` from the monetizing comparables. After the sentence ending `(§1, §3, §4).`, add: Separately, Conductor says a self-hosted cloud offering is in development; the FAQ invites Enterprise enquiries but does not establish a shipped or priced offer (as of 2026-11-30) [S17]. In §F, replace "the self-hosted Enterprise option" with "the self-hosted cloud offering" and keep the hypothetical non-shipment assumption. In Open questions ask: When might Conductor ship its self-hosted cloud offering, will it stay cross-vendor, and what will the plan and pricing terms be [S17]? In Handoffs to R1 replace "Conductor's Enterprise self-host status" with "Conductor's self-hosted cloud offering".
+   ```
+
+   At L390 beginning `  - Pros: the strongest build-own evidence`, replace only `Conductor itself planned this [S17]` with `Conductor's Cloud FAQ says it is building a self-hosted cloud offering (as of 2026-11-30) [S17]`.
+
+4. **[BLOCKING — rule 1] The receiving R3 timeline repeats the repaired X splice and misstates the prompt.** R3 §4 L55 cites the same post and reply as R1 §1. The source separates the announcement heading from the next paragraph; the question was whether the acquisition fell through, not whether the team had left Meta. The dated changelog confirms the reversal, not legal ownership; the full changelog separately records removal of the Cloud banner. The BRIEF paragraph singled out by the author also treats ownership as verified. At L436 beginning `- **BRIEF.md (maintainer):**`, append `In the same bullet, retain that Conductor is proprietary but replace the ownership assertion with: Conductor announced it was joining Meta [S22] and later said it was continuing development there [S26]; legal ownership and deal terms remain UNVERIFIED.` Insert below the R3 FAQ handoff (do not edit the receiving documents here):
+
+   ```markdown
+     - In R3 §4's timeline entry beginning `2026-11-12: co-founder post`, paraphrase the announcement instead of joining its paragraphs: On 2026-11-12 the co-founder said Conductor would continue development [S25]. Asked on X "Did acquisition fall through?", the co-founder replied "nope, we're doing it here at Meta!!" [S26]. On 2026-11-13 Conductor's 0.94.2 changelog confirmed the reversal [S27]; the full changelog records removal of the Cloud shutdown banner [S3]. Leave deal structure and ownership UNVERIFIED.
+   ```
+
+5. **[BLOCKING — rule 1] The Audience 3b evidence summary still suggests evidence of embedders.** Cursor documents reference designs, Linear documents distribution of agents and Coder lists a branding feature; none of those citations identifies a third-party conductor buyer. R3 §A L85 also turns the feature-benefit paragraph of 50370446 into the request; the second paragraph asks for a comparable product, not a white-label deal. Its confidence rationale calls both items self-reported, though the API examples are reported by the vendor. Do not remove the positive supply signals or raise or lower the verdict on this account. Replace L369 beginning `- R3 v4 splits this audience into 3a/3b` with the first bullet below. Insert the second under `## Analysis`, after L375 beginning `- **Vendor surfaces overlap.**`. Add the third under L445 beginning `- **R3 business case:**`:
+
+   ```markdown
+   - As of 2026-11-30, [R3 v4 §A](R3-business-case.md) distinguishes agent-product startups (3a) from possible embedders (3b).
+   ```
+
+   ```markdown
+   - **Embedder demand remains unverified.** Confidence LOW: Cursor's partner guides [S47], Linear's agent integrations [S101] and Coder's branding feature [S84] are supply-side signals (as of 2026-11-30), and §4 found no primary example of a buyer embedding a third-party conductor for its own end users.
+   ```
+
+   ```markdown
+     - In R3 §A's Audience 3b bullet, replace the text starting `Signals are weak:` through the end of the bullet with: Signals are weak. On 2026-07-30, Conductor reported that its API users had built mobile apps, UI clients and internal tools such as Slackbots [S15]. On 2026-11-04, one HN commenter reported a productivity benefit from cloud webhooks, a workspace/session API and isolated VMs, and separately asked for alternatives comparable to Conductor Cloud (50370446 [S24]). A later channel, to test in direct conversations (§G). (LOW: one vendor report and one user report, no identified buyer.)
+   ```
+
+6. **[ADVISORY] Two handoffs still name the replaced draft.** At L455 `- **docs/design/HLD-000-platform-overview.md (owner):**` and L456 `- **docs/plans/ (owner):**`, replace only `while v5 is a draft` with `while the current R1 revision is a draft`. Keep HLD's actual citation to the approved v2 baseline until a revision is approved. PLAN-000's Inputs row repeats the HLD Inputs text explicitly; no change to the comparator, AI-2 dependencies or the older dated search record is indicated.
+
+### Rulings on A and B
+
+| Item | Ruling |
+|---|---|
+| A1 | Accept the thematic label at L102. It gives the Pacific date, identifies a single self-reported episode, cites 50370446 [S24], and quotes paragraphs 1 and 2 separately. No need to substitute the reviewer's lead-in. |
+| A2 | Appending is not itself a defect. Separate bullets are preferable here because the VISION gap and runner requests, and the R3 Orca and Conductor requests, have different recipients within those documents and different evidence. Revise the content as in B3; no format-only finding. |
+| A3 | Accept attribution to the earlier brief on the supplied first-edition copy, L49–51, not on reconstructed wording or a version-history search. The attribution fix passes; the composition of L69 does not. See B2. |
+| A4 | Accept the L91–93 split. The affected line had two reports, now one per dated bullet; neither requires restoration of the old elision. See B1. |
+| B1 | Uphold. Ruling 11 controls the edited Facts as a whole. In [S24], 50377383 is Nov. 5 Pacific and the complete inner quotation sits in a single paragraph; 50374681 is Nov. 4 Pacific and the second quotation is literal. Both item IDs are pinpoints under the section's shared [S24] citation. The original line-target list does not require leaving the two statements fused. |
+| B2 | Uphold the lead's reading of the supplied first-edition brief, L49–51: it records the read-only and shutdown schedule, deletion afterwards, and local support through early 2027 before winding down. L69 no longer pretends to quote it. [S25][S27] establish reversal, and [S6] links to a signup URL without establishing reopened service. The historical attribution, reversal and the two operational unknowns are distinct; see finding 1. |
+| B3 | Partly uphold. At L435 the old VISION L8 words are quoted correctly; the proposed replacement is not a vendor quotation. [S53] supports policy, audit and a GitHub-hosted control plane; [S102] supports third-party preview; [S54] scopes documented Copilot self-hosted runners to the Actions environment. The replacement drops that last restriction and leaves execution and control-plane location conflated. R3 §4 L50's old FAQ strings and plain API clause are correctly identified as R3's own; the two new FAQ fragments are each literal in their respective [S17] paragraphs and the beta wording is a proposed paraphrase of [S20]. Keep that direction; extend it to the uses identified in findings 2–4. |
+| B4 | Uphold with a classification caveat. L10 is the report's own heading shorthand; L103 contains an explicit editorial gloss inside the HN excerpt (50372271, paragraph 1), not verbatim bracketed words; L377 and L392 are premise and option labels, not vendor quotations. All four lines are byte-identical to v5. At L241 the phrase is inside one [S86] heading across an inline line break, not across separate blocks. Of the 13 handoff candidates, the L433 vendor-lock phrase summarizes prior R1, the three other L433 candidates and the two L434 candidates are proposed or current R1 wording, L436 names the current BRIEF heading, and the L435, L447, two L453, L454 and L455 candidates are recipient proposals. The L453 old FAQ extracts quote the receiving document, which joins those spans; they are not new R1 vendor quotations. I found no off-page vendor or HN quotation on the changed lines after checking source and paragraph identity; the new VISION proposal still fails on meaning, not literalness. |
+| B5 | BRIEF L49: add a handoff because R1 now separates product development from the Enterprise invitation, and L436 incorrectly says no open item. Adopt the author's FAQ distinction, not the current exclusivity inference, and distinguish the team's public statements from verified legal ownership. BRIEF L52: no independent handoff required; the existing cross-vendor label is supported, and adding the public-preview caveat is a lead edit after approval (R1 §3a/table 3e, not §1). HLD-000 L15: reject the author's proposed runtime wording; clarify the control plane versus execution in the R1 handoff, rather than saying all third-party execution occurs in one host's cloud. Leave all three receivers frozen pending approval. |
+| B6 | Uphold L3, the 2026-11-30 draft date and v2 as the approved baseline. Retain all audience labels/confidences: L418 uses the same literal in-progress refund as the PRD handoff, and no primary 3b buyer was found. Only O2a remains eliminated; the combined MED gap and the O5/O6 comparison stand. L423 and L425 remain open; a signup link and documents about vendor-controlled portions do not settle them. Keep earlier fetch dates on untouched observations. L425 is a permission question, not evidence that each vendor already ships a self-hosted runner. [S125] has two separately titled Copilot pages; both titles match their headings, the two links work, and L259's scoped absence stands with navigation disclosed in the log. Fix the stale 3b evidence characterization and handoffs, including the two status-reference phrases. |
+
+### Disposition of v5 findings and lead items
+
+| v5 item | Status | Evidence |
+|---|---|---|
+| 1 — split Facts | Closed | The eight specified groups in §§1, 3a, 3b, 4 and 5 are split. [S7], [S34]/[S35], [S65]/[S123], [S124], [S17] and [S102] support the distinct claims and the two Orca carry-throughs. The catalog's Instabox, Anona and Multipass entries are examples, not proof of a shared toggle prerequisite. The four dated star snapshots still range from 25k to 135k; the HN substitution and moat remarks are separate opinions; [S75], [S76] and [S27] give three distinct event facts. [S91], [S90] and [S92] support the separate Audience 3 bullets; the archive badge is not evidence the service shut down. Separate newly touched lines are considered below. |
+| 2 — refund | Closed | The second paragraph of HN 50370063 [S24] supports the same in-progress wording in the Audience 2 verdict and PRD handoff. It gives no amount or outcome; [S19][S71][S55] are list prices and [S27] defeats the shutdown premise. |
+| 3 — Cursor guides | Partly | [S47] calls these reference architectures and names the customer's worker and Cursor's loop separately. I counted eleven external links under Partner guides; the reference templates are outside that list. The rewritten passages no longer infer deployment or a standalone buyer market; [S15] separately reports UI clients. The stale Audience 3b summary still treats supply-side signals as indirect evidence of the embedder segment; see finding 5. [S48] carries the pricing claims, not the worker or guides. New Facts-format issue tracked separately. |
+| 4 — Copilot runner scope | Closed | [S54] places self-hosted runners in the Actions-based Copilot-in-the-cloud choice. [S102] gives third-party public preview and controls, not equivalent runner support; [S125] consists of a cloud-agent and a code-review page. [S53] names Agent HQ and its control plane. The new recipient wording is checked separately in B3. |
+| 5 — Cloud FAQ | Closed | [S17]'s question heading and answer paragraph are no longer one quotation; the product-development statement and the Enterprise invitation are distinct in §1, table 3e and Audience 1. [S19] is an earlier differently worded FAQ and remains the archived pricing citation; removing it from the two §1 bullets loses no evidence needed there. |
+| 6 — feature status | Closed | [S35] supports public beta, Team and Enterprise, off by default and an Anthropic-hosted control plane; [S47] supports Cursor's vendor-run loop. [S33] and [S37] support the three separate labels on the Claude row. [S20] supports the API beta and MCP server across §4, Analysis, O3, table 3e and the handoffs; [S123] scopes beta to Remote Orca Servers. [S105] labels multi-repo workspaces experimental, not the separate local-agent release item. The Antigravity row is unchanged. |
+| 7 — Ona signup | Closed | The §3c insertion [S86] carries both the signup boundary and the existing-organization exception, not a shutdown or model-supply inference. |
+| 8 — historical log | Closed | v5 L615 differs only by one 305-byte removal; the v5 finding-13 row still carries the Codex and Emdash source notes. The remainder of the old log is unchanged. |
+| 9 — cross-paragraph HN quote | Closed | [S24] item 50370446, 2026-11-04 Pacific: the feature benefit is in paragraph 1 and the request is in paragraph 2. The §2 and §5 fragments now each stay in one paragraph. |
+| 10 — current Analysis | Closed | The VISION and R3 text no longer calls v4 the current analysis. [S66][S67][S119] support the limited dispatch and server clauses; neither disproves the combined MED gap. |
+| Lead (a) — Git hosts FAQ | Closed | §1 quotes one answer paragraph from [S17]; the shared Cloud Computer feature and 50-repository cap are separately supported by [S18]. |
+| Lead (b) — reversal post | Closed | The three quoted text paragraphs are separate in [S25]; the fourth mirror paragraph is emoji only and is not quoted. [S26] confirms the actual prompt and answer; the description is dated to the fetch as a profile field, not to the post. R3's retained use belongs to item (f). |
+| Lead (c) — desktop comments | Closed | Both §2 facts are dated 2026-11-04 Pacific; 50371521 stops before the original period, without moving the later question mark. 50374171 keeps its harness/model exception. |
+| Lead (d) — earlier brief | Partly | The supplied first-edition brief, L49–51, supports the unquoted account. The current brief is not the source of those old words. The revised line still groups independent facts and an open question (finding 1). The current brief handoff is a separate issue (finding 3). |
+| Lead (e) — observer comments | Closed | The full inner quotation and the isolated word illustrative match 50377383 after typographic normalization. It was Nov. 5 Pacific; 50374681 was Nov. 4. The two comments are now separate Facts. |
+| Lead (f) — receiving docs | Partly | Both requested handoffs are present. The VISION recipient wording drops the Actions-only qualification and can still imply GitHub hosts self-hosted execution. The R3 §4 FAQ/API direction is supported in substance, but other R3 uses of the corrected facts were missed; HLD also generalizes the runner precedent. See B3 and the findings. |
+
+### Source audit
+
+The byte comparison reproduced 86 added and 40 removed lines. The one authorized edit to the old log was the exact 305-byte removal; the older source corrections and v5 finding-13 row remain. The new log has 11 rows. Grouped diff blocks and the public signup URL explain the lead checker's three apparent failures; passing the structural checks is not the same as passing the Facts and handoff review.
+
+The reviewer fetched each web source below with `curl -LsS --compressed` and a browser user agent, including HN item JSON and X post JSON through the cited mirror. All returned HTTP 200 and exit 0. The date is **2026-11-30 Pacific** for every time in the reviewer rows; the byte counts are decoded response bodies, not header or extraction lengths. Multiple entries are separate captures. Archived page dates and event dates are not fetch dates. Article/visible-body counts exclude script, style, hidden nodes and similar non-content; where stated I used case-insensitive whole-word or whole-phrase matches. Quotations were checked within a text node or across inline tags only, or in the indicated single HN/X paragraph. Typographic apostrophes and quotation marks were normalized for presentation.
+
+| Source | URL or public document | Copy and tool; Pacific time and decoded bytes | Check and result |
+|---|---|---|---|
+| S3 | Full changelog: <https://www.conductor.build/changelog> | Reviewer, curl; 02:33:50, 109,992 B | Records removal of the Conductor Cloud shutdown banner independently of the reversal paragraph. |
+| S6 | Conductor homepage: <https://www.conductor.build/> | Reviewer, curl; 02:26:22, 109,437 B; 02:32:42, 109,437 B | Links to the signup URL; endpoint behavior, reopened access and paid-tier terms were not tested. |
+| S7 | Conductor introduction: <https://docs.conductor.build> → <https://www.conductor.build/docs> | Reviewer, curl; 02:24:58, 131,360 B | Two separate paragraphs support L24 and L25, including final punctuation. |
+| S15 | Conductor Cloud release: <https://www.conductor.build/changelog/0.78.0-introducing-conductor-cloud> | Reviewer, curl; 02:24:58, 61,091 B; 02:32:42, 61,091 B; 02:47:10, 61,091 B | July 30 release reports users building mobile apps, UI clients and internal tools; not evidence of a white-label buyer. |
+| S17 | Conductor Cloud FAQ: <https://www.conductor.build/docs/cloud/faq> | Reviewer, curl; 02:24:58, 150,038 B; 02:32:42, 150,038 B; 02:39:38, 150,038 B | Two distinct answer paragraphs support the GitHub/local distinction and the self-hosting status. Enterprise is mentioned in an invitation, which does not establish an exclusivity condition. |
+| S18 | Cloud Computer: <https://www.conductor.build/docs/cloud/cloud-computer> | Reviewer, curl; 02:26:22, 146,319 B; 02:32:42, 146,319 B | Documents what new workspaces inherit from the active build, up to 50 GitHub repositories, install software and activation of a previous successful build. |
+| S19 | Conductor pricing, archived 2026-09-29: <http://web.archive.org/web/20260929175413/https://www.conductor.build/pricing> | Reviewer, curl; 02:24:58, 67,840 B | Lists distinct Pro and Teams prices and older FAQ wording. No money paid or Enterprise-only restriction is established by the capture. |
+| S20 | Conductor API docs: <https://docs.conductor.build/api> → <https://www.conductor.build/docs/api> | Reviewer, curl; 02:26:22, 260,683 B; 02:32:42, 260,683 B; 02:39:38, 260,683 B | Beta; documents cloud workspace control, read-only transcript SQL and the Conductor MCP server. No API rejection or authorization test performed. |
+| S22 | Conductor 0.93.0: <https://www.conductor.build/changelog/0.93.0-conductor-is-joining-meta> | Reviewer, curl; 02:34:32, 41,980 B | Original November 4 announcement: Cloud schedule and local new models and critical fixes through early 2027. Also the primary wording on joining Meta. |
+| S23 | Conductor shutdown announcement, archived 2026-11-06: <http://web.archive.org/web/20261106225120/https://www.conductor.build/announcement> | Reviewer, curl; 02:34:32, 60,692 B; 02:46:54, 60,692 B | Separate dated schedule cards for November 13 read-only and November 20 shutdown and beginning of Cloud data deletion; FAQ describes local wind-down starting in early 2027. |
+| S24 | HN 50369888: <https://hacker-news.firebaseio.com/v0/item/50369888.json> | Reviewer, curl; 02:26:23, 824 B; 02:32:43, 824 B | Nov. 4 Pacific; requests open source in paragraph 1 and reports the Orca move for machine/remote control separately in paragraph 2. |
+| S24 | HN 50369909: <https://hacker-news.firebaseio.com/v0/item/50369909.json> | Reviewer, curl; 02:26:23, 291 B; 02:32:43, 291 B | Nov. 4 Pacific; asks for open source. |
+| S24 | HN 50370063: <https://hacker-news.firebaseio.com/v0/item/50370063.json> | Reviewer, curl; 02:24:58, 369 B; 02:33:50, 369 B | Nov. 4 Pacific; three paragraphs. Paragraph 2 has the in-progress refund wording used in L418 and L454. The comment states no amount or outcome. |
+| S24 | HN 50370446: <https://hacker-news.firebaseio.com/v0/item/50370446.json> | Reviewer, curl; 02:24:58, 417 B; 02:32:43, 417 B; 02:47:10, 417 B | Nov. 4 Pacific; paragraph 1 reports what improved productivity; paragraph 2 requests Cloud rather than merely Local alternatives. L102/L362 quote separate spans; it is the same commenter in both. |
+| S24 | HN 50371142: <https://hacker-news.firebaseio.com/v0/item/50371142.json> | Reviewer, curl; 02:26:23, 373 B; 02:32:43, 373 B | Nov. 4 Pacific; describes needing one tool for a multi-machine setup. |
+| S24 | HN 50371299: <https://hacker-news.firebaseio.com/v0/item/50371299.json> | Reviewer, curl; 02:26:23, 380 B; 02:32:43, 380 B | Nov. 4 Pacific; reports wanting to run work on personally networked devices. |
+| S24 | HN 50371521: <https://hacker-news.firebaseio.com/v0/item/50371521.json> | Reviewer, curl; 02:26:22, 185 B | Nov. 4 Pacific; L88 ends the quotation before the source period, without importing the question mark from the next sentence. |
+| S24 | HN 50372271: <https://hacker-news.firebaseio.com/v0/item/50372271.json> | Reviewer, curl; 02:26:23, 588 B | Nov. 4 Pacific; unchanged L103 adds the marked explanatory bracket within a quotation from paragraph 1. |
+| S24 | HN 50374171: <https://hacker-news.firebaseio.com/v0/item/50374171.json> | Reviewer, curl; 02:24:58, 191 B | Nov. 4 Pacific; the literal desktop comparison includes the harness/model qualification at L87/L353. |
+| S24 | HN 50374681: <https://hacker-news.firebaseio.com/v0/item/50374681.json> | Reviewer, curl; 02:24:58, 223 B | Nov. 4 Pacific; one paragraph contains the moat opinion used at L93 and L356. |
+| S24 | HN 50374718: <https://hacker-news.firebaseio.com/v0/item/50374718.json> | Reviewer, curl; 02:26:23, 229 B; 02:32:43, 229 B | Nov. 4 Pacific; asks for open-sourcing the core or app in paragraph 2. |
+| S24 | HN 50377216: <https://hacker-news.firebaseio.com/v0/item/50377216.json> | Reviewer, curl; 02:26:23, 478 B; 02:32:43, 478 B | Nov. 5 Pacific; paragraph 1 reports difficulty with work across repos. The Nov. 25 release is a different source and event. |
+| S24 | HN 50377383: <https://hacker-news.firebaseio.com/v0/item/50377383.json> | Reviewer, curl; 02:26:23, 259 B | Nov. 5 Pacific; the full inner quotation and illustrative fragment occur in one paragraph, normalizing smart punctuation only. |
+| S25 | X post via mirror JSON: <https://api.fxtwitter.com/i/status/2120973052024598620> | Reviewer, curl; 02:26:22, 5,224 B; 02:32:42, 5,224 B; 02:46:54, 5,224 B | Nov. 12 Pacific; three separate quoted text paragraphs and a fourth emoji-only paragraph. Account description is a separate field observed on the fetch date. |
+| S26 | X question via mirror JSON: <https://api.fxtwitter.com/i/status/2120974877700083950> | Reviewer, curl; 02:26:22, 2,170 B; 02:32:42, 2,170 B | Nov. 12 Pacific; asks if the acquisition fell through, not if the team had left Meta. |
+| S26 | X reply via mirror JSON: <https://api.fxtwitter.com/i/status/2120975128158945374> | Reviewer, curl; 02:26:22, 1,487 B; 02:32:42, 1,487 B | Nov. 12 Pacific; literal reply after the mention says work will continue at Meta. This is not legal ownership evidence. |
+| S27 | Conductor 0.94.2: <https://www.conductor.build/changelog/0.94.2-conductor-is-back> | Reviewer, curl; 02:24:58, 37,068 B; 02:32:42, 37,068 B; 02:46:54, 37,068 B | Nov. 13 release confirms the reversal; heading and first paragraph are separate. |
+| S33 | Claude Code agent teams: <https://code.claude.com/docs/en/agent-teams> | Reviewer, curl; 02:26:22, 450,530 B | Agent teams are Experimental; the designation is not for all Claude Code features. |
+| S34 | Claude Code on the web: <https://code.claude.com/docs/en/claude-code-on-the-web> | Reviewer, curl; 02:24:58, 433,664 B | A single span says the default VM is Anthropic-managed; self-hosting is an alternative, not the default. |
+| S35 | Claude self-hosted environments: <https://code.claude.com/docs/en/self-hosted-environments> | Reviewer, curl; 02:24:58, 280,107 B; 02:33:50, 280,107 B | Public beta, off by default, Team/Enterprise. The control plane remains Anthropic-hosted; L439 quotes its queue placement literally. |
+| S37 | Claude Ship: <https://code.claude.com/docs/en/claude-ship> | Reviewer, curl; 02:26:22, 253,618 B | Code Review GA, PR Steward and Claude Approvals public beta. Supports the scoped 3e labels and the unchanged distinct bullets in §3a. |
+| S47 | Cursor Self-Hosted Machines: <https://cursor.com/docs/cloud-agent/self-hosted> | Reviewer, curl; 02:24:58, 445,556 B; 02:32:42, 445,556 B | The customer worker runs tools; Cursor runs the loop. The main article calls the guides and templates reference architectures and says the customer owns infrastructure and validation. |
+| S47 | Cursor partner guide index: <https://cursor.com/docs/cloud-agent/self-hosted/integrations> | Reviewer, curl; 02:24:58, 229,084 B; 02:32:42, 229,084 B | Eleven links in the main list after the Partner guides heading; reference templates are separate. Linking those guides does not observe a deployment. |
+| S48 | Cursor pricing: <https://cursor.com/pricing> | Reviewer, curl; 02:24:58, 332,593 B; 02:33:50, 332,593 B | Pricing source retained for its price claims. Whole-phrase searches for Self-Hosted Machines and partner guides gave zero in the main element and visible body, so this is not the citation for L131. |
+| S53 | Agent HQ announcement: <https://github.blog/news-insights/company-news/welcome-home-agents/> | Reviewer, curl; 02:24:58, 200,611 B; 02:32:43, 200,611 B; 02:39:38, 200,611 B | Names Agent HQ, describes the policy/audit control plane and access under a paid Copilot subscription. Its 2025 compute wording is broader than the scope of the current docs on runners. |
+| S54 | Copilot environment matrix: <https://docs.github.com/en/copilot/concepts/agents/coding-agent/about-coding-agent> → <https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github> | Reviewer, curl; 02:24:58, 694,061 B; 02:32:43, 694,061 B; 02:39:38, 694,061 B | Self-hosted runners are supported for the Actions-based choice and excluded from cloud sandboxes. Whole-word third-party: 2 in main, both about services; 3 in visible body, including the navigation link. Agent HQ: 0 in both. |
+| S55 | Devin pricing: <https://devin.ai/pricing> | Reviewer, curl; 02:24:58, 684,300 B | Teams card states $80 per month and Up to 100 users, which also appears in the table. Treat this as list price and capacity, not spend. |
+| S61 | T3 Code repository: <https://github.com/pingdotgg/t3code> | Reviewer, curl; 02:36:21, 347,709 B | R1 L352 uses the historical API observation named in table 3e. The newer repository page is a distinct snapshot; not a new star count for that bullet. |
+| S63 | Orca repository: <https://github.com/stablyai/orca> | Reviewer, curl; 02:36:21, 410,291 B | Historical 135k is the number paired with this source in table 3e, not a new measurement in this round. |
+| S63 | Orca orchestration CLI: <https://orca.dev/docs/cli/orchestration> | Reviewer, curl; 02:40:41, 244,535 B | Supervised workers are part of the Experimental orchestration feature; the UI panel and switch are temporarily unavailable per the docs. |
+| S63 | Orca CLI reference: <https://orca.dev/docs/cli/reference> | Reviewer, curl; 02:40:41, 449,363 B | Orca serve is also documented for headless environments; the Remote Orca Servers beta label is not a generic CLI maturity label. |
+| S65 | Orca VM recipe catalog: <https://www.onorca.dev/plugins?kind=machines> → <https://orca.dev/plugins?__orca_moved=1&kind=machines> | Reviewer, curl; 02:24:58, 4,002,741 B | Eleven whole-phrase VM recipes hits in visible text. Instabox, Anona and Multipass descriptions support the distinct examples, not a shared switch prerequisite. |
+| S65 | Orca Multipass recipe: <https://orca.dev/plugins/stablyai/orca-plugins/orca-multipass-recipes> | Reviewer, curl; 02:24:58, 120,383 B | Corroborates a local VM recipe; the catalog and product Experimental settings are different evidence. |
+| S66 | Paseo repository: <https://github.com/getpaseo/paseo> | Reviewer, curl; 02:26:22, 379,741 B | Apache-2.0 repository and provider scope; 25k in the R1 table is the older baseline, not measured anew here. |
+| S67 | Paseo Hub overview: <https://paseo.sh/hub> | Reviewer, curl; 02:26:22, 168,492 B | Distinguishes self-hosted and hosted Hub and describes the team surface. Not evidence of the whole proposed gate/audit/API combination. |
+| S67 | Paseo Hub core concepts: <https://paseo.sh/docs/hub/concepts> | Reviewer, curl; 02:26:22, 55,709 B | A trigger maps event, schedule or webhook to a target daemon that starts or continues an agent. |
+| S67 | Paseo Hub docs: <https://paseo.sh/docs/hub> | Reviewer, curl; 02:40:41, 53,041 B | Confirms the hosted and self-hosted distinction in the Hub documentation. |
+| S67 | Paseo TypeScript SDK: <https://paseo.sh/docs/sdk> | Reviewer, curl; 02:40:41, 51,107 B | The TypeScript library drives a Paseo daemon; do not identify its API with the Hub API. |
+| S68 | Herdr repository: <https://github.com/herdrdev/herdr> | Reviewer, curl; 02:36:21, 313,003 B | 53k in the R1 table is the older baseline, not measured anew here. |
+| S71 | Paradev pricing: <https://paradev.com/pricing> | Reviewer, curl; 02:24:58, 620,429 B | Team $60 per user per month at monthly billing, not confirmed spend. |
+| S75 | Vibe Kanban shutdown announcement, archived 2026-10-27: <http://web.archive.org/web/20261027005909/https://www.vibekanban.com/blog/shutdown> | Reviewer, curl; 02:24:58, 43,344 B | Apr. 10 announcement, shutdown and literal business-model clause. It is this company’s account, not a reason attributed to Terragon. |
+| S76 | Terragon repository and rendered README: <https://github.com/terragon-labs/terragon-oss> | Reviewer, curl; 02:24:58, 275,653 B | One dated January 16 snapshot notice describes the repository at shutdown. |
+| S84 | Coder pricing: <https://coder.com/pricing> | Reviewer, curl; 02:26:22, 266,698 B; 02:32:43, 266,698 B | Premium includes Customizable branding. A listed vendor feature is not a customer deployment or purchase for an embedding use case. |
+| S86 | Ona homepage: <https://ona.com> | Reviewer, curl; 02:26:22, 317,064 B | The L241 substring is in one heading across an inline line break. Cross-node is not cross-paragraph. |
+| S86 | Ona signup docs: <https://ona.com/docs/ona/getting-started> | Reviewer, curl; 02:24:58, 197,569 B | One block says signup is closed and existing organizations and new members joining them can continue; no evidence of service shutdown. |
+| S89 | LangChain open-swe: <https://github.com/langchain-ai/open-swe> | Reviewer, curl; 02:26:22, 346,621 B; 02:32:43, 346,611 B; 02:39:38, 346,615 B | README describes an open-source asynchronous coding agent; supply, not a sale. |
+| S90 | Vercel coding-agent template: <https://github.com/vercel-labs/coding-agent-template> | Reviewer, curl; 02:24:58, 436,057 B; 02:32:43, 436,044 B | GitHub README documents a coding-agent template using Vercel Sandbox. |
+| S91 | E2B repository: <https://github.com/e2b-dev/E2B> | Reviewer, curl; 02:24:58, 328,468 B | GitHub README identifies SDKs for starting and controlling sandboxes. |
+| S92 | Daytona repository: <https://github.com/daytonaio/daytona> | Reviewer, curl; 02:24:58, 289,688 B | Archive banner applies to this repository; service status is left UNVERIFIED. |
+| S101 | Linear agent platform: <https://linear.app/developers/agents> | Reviewer, curl; 02:26:22, 506,318 B; 02:32:43, 506,316 B | Documents building agents internally or for distribution to other organizations; not a conductor buyer. |
+| S102 | Third-party coding agents: <https://docs.github.com/en/copilot/concepts/agent-capabilities/about-agents/about-third-party-coding-agents> | Reviewer, curl; 02:24:58, 635,217 B; 02:32:43, 635,217 B; 02:39:38, 635,217 B | Public preview and enablement at account/org/enterprise level. Whole-word Agent HQ and self-hosted: 0 in body and main. Each runner-link label occurs once in navigation and zero times in main. |
+| S105 | Conductor 0.101.0: <https://www.conductor.build/changelog/0.101.0-multi-repo-workspaces> | Reviewer, curl; 02:26:22, 46,495 B; 02:32:42, 46,495 B; 02:39:38, 46,495 B | Nov. 25 experimental multi-repo setting and separate local-agent file/project capability; both literal fragments reproduced. |
+| S119 | Orca enterprise page: <https://orca.dev/enterprise> | Reviewer, curl; 02:24:58, 76,177 B | Documents its open-source always-on server inside the customer’s network and separates it from other surfaces. |
+| S123 | Orca settings: <https://orca.dev/docs/settings> | Reviewer, curl; 02:24:58, 190,467 B | Cloud VM setup controls are under Experimental. |
+| S123 | Orca ways to run: <https://orca.dev/docs/ways-to-run> | Reviewer, curl; 02:24:58, 147,107 B | Cloud VM is the documented per-workspace setting under Experimental; distinguish it from the examples indexed by the plugin catalog. |
+| S123 | Remote Orca Servers: <https://orca.dev/docs/remote-servers> | Reviewer, curl; 02:26:22, 177,527 B | Explicit beta for Remote Orca Servers; includes a headless Orca serve host for that use. |
+| S124 | Ona transaction announcement: <https://ona.com/stories/ona-joins-openai> | Reviewer, curl; 02:24:58, 148,103 B | Agreement dated June 11 and a separate update dating close to Aug. 10; does not tie signup closure to the transaction. |
+| S125 | Copilot cloud-agent runner article: <https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/configure-runner-for-coding-agent> | Reviewer, curl; 02:24:58, 640,589 B; 02:32:43, 640,589 B; 02:39:38, 640,589 B | Source title equals H1. Whole words third-party, Claude and Codex: 0 each in main; visible body is 1, 0, 0 respectively, with the one navigation link. |
+| S125 | Copilot code-review runner article: <https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/configure-runners> | Reviewer, curl; 02:24:58, 639,798 B; 02:32:43, 639,798 B; 02:39:38, 639,798 B | Source title equals H1. Whole words third-party, Claude and Codex: 0 each in main; visible body is 1, 0, 0 respectively, with the one navigation link. |
+| BRIEF, first edition | docs/process/BRIEF.md, L49–51 of the supplied first edition | Lead-supplied copy; local read; 4,487 B | Confirms the old schedule and phase-out description; I did not reconstruct version history. |
+| BRIEF, current | docs/process/BRIEF.md L40–54 | Repository working copy; local read; 5,377 B | Enterprise-only claim and cross-vendor wording assessed separately in B5. |
+| VISION | VISION.md L8, L15–16, L42 and L79 | Repository working copy; local read; 12,591 B | Confirmed runner target, separate preview bullet, audit split and open self-host question. |
+| R2 | docs/research/R2-technical-landscape.md L41, L44, L76–77 | Repository working copy; local read; 48,270 B | Customer execution versus vendor control/loop; needs Claude rollout qualifiers, not a new GitHub runner generalization. |
+| R3 | docs/research/R3-business-case.md L50, L55, L58, L81–85, L111–114, L147, L201–210 | Repository working copy; local read; 48,737 B | Verified the cited recipient words and affected FAQ/API, reversal, runner and demand carry-throughs. |
+| PRD-000 | docs/design/PRD-000-platform.md L12–14 and audience/Background bullets | Repository working copy; local read; 42,252 B | Source of quoted handoff strings; no PRD runner overclaim in the cited background lines. |
+| HLD-000 | docs/design/HLD-000-platform-overview.md L8, L15 and L453–455 | Repository working copy; local read; 81,506 B | Verified the approved v2 input, the GitHub clause and the §3.3 runner precedent; not the HLD §2 reuse option. |
+| PLAN-000 | docs/plans/PLAN-000-platform-alpha.md, Inputs and AI-2 | Repository working copy; local read; 87,373 B | Input status and existing comparator stay; the handoff is a spike, not validation. |
+| R1 v5 | R1 text immediately before this revision | Lead-supplied snapshot; byte compare; 159,698 B | Baseline for changed-line, old-log and retained excerpt comparisons. SHA-1 `96f8f99948d7d97c65b2d29f15226a1972848722`. |
+| R1 v6 | docs/research/R1-market-landscape.md | Repository working copy; byte compare; 180,547 B | Matches the supplied v6 snapshot byte for byte; cited line numbers refer to this copy. SHA-1 `0535249e2b8f1823a4a4f38c7fcb28049a5fde15`. |
+| Prior review | docs/research/R1-market-landscape.review.md L1263–1601 | Repository working copy; local read; 258,144 B | Used the v5 dispositions, rulings and historical dated observations; did not rerun the whole-market page census. SHA-1 `d438c8ecb27c5aadbe4f63dc00ef673c3c9cafba`. |
+| Author report | Author’s v6 report, as received and preserved by the lead | Lead-supplied report copy; local read; 22,917 B | Attribution for the author’s own checks and reasons, not a substitute for a blocking-source fetch. |
+| Quotation aid | Lead’s v6 whole-file quotation output | Lead-supplied aid; local read; 43,551 B | Reports 292 quotations on 199 lines, 18 for reading; classification and changed-line rulings addressed in B4. |
+| Structure aid | Lead’s v6 structure output and explanatory notes | Lead-supplied output and notes; local read; 3,290 B and 1,058 B | Two apparent failures were adjacent diff groups; the third matched a public signup URL as a possible path. None was accepted as a finding. |
+
+### Learnings / mistakes
+
+- Reviewer: I initially carried the local support date into the split without also retaining the wind-down; checking the first-edition brief against the archived announcement caught the omission. Verify both what a replacement adds and what it removes (rules 1 and 3).
+- Author: The VISION rationale had the Actions-based condition but the proposed edit dropped it. Check the exact recipient sentence, not just its explanation, for the same source scope (rule 1).
+- Lead check: Adjacent changes were counted by diff hunk rather than by line and a public URL matched a machine-path test. Inspect both bounds before classifying a checker failure as a document defect.
