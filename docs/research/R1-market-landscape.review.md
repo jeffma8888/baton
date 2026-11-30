@@ -850,3 +850,412 @@ Fetched 2026-11-29 Pacific. `C` = `curl --compressed -sSL`, complete decoded res
 | S117 | https://dev.meta.ai/docs/muse-code; https://dev.meta.ai/docs/muse-code/changelog | C 268,473; C 3,928,941; W 309,909 (overview) | Muse identity, workflow gate and integration limits | Both quotes exact; docs describe the gated feature, not a relationship to Conductor. |
 | Supporting S19 / S53 / S54 / S102 | https://web.archive.org/web/20260929175413/https://www.conductor.build/pricing; https://github.blog/news-insights/company-news/welcome-home-agents/; https://docs.github.com/en/copilot/concepts/agents/coding-agent/about-coding-agent; https://docs.github.com/en/copilot/concepts/agent-capabilities/about-agents/about-third-party-coding-agents | C 67,865; C 200,611; C 694,061; C 635,217 | Archived pricing and Agent HQ context | Accepted context: archived tiers; cross-vendor preview and execution not a customer-hosted GitHub control plane. |
 | Supporting S63 / S86 / S99 / S101 | https://github.com/stablyai/orca; https://ona.com; https://builders.ramp.com/post/why-we-built-our-background-agent; https://linear.app/developers/agents | C 410,279; C 317,064; C 5,654; C 506,317 | OSS substitute, governed agents, Ramp and embeddability context | Orca and Ona vendor claims; Ramp metadata only, as disclosed; Linear docs demonstrate distribution, not an R1 buyer. |
+
+## Confirmation of v4 (DRAFT v4, 2026-11-29)
+
+Reviewer: GPT-6.2 Sol. Opus 5.5 authored R1 v2, v3 and v4; I wrote the v3 re-check as GPT-6.2 Sol.
+
+### Verdict
+
+**REVISE. Keep APPROVED v2.** v4 correctly narrows the MED-confidence market hypothesis to a combined open-edition workflow, but the evidence and implementation comparison still need correction. Nine blocking and five advisory review findings follow. R1 itself still has just one `[BLOCKING]` option con, on O2a; that is separate from this review verdict.
+
+### Findings and exact fixes
+
+1. **[BLOCKING — rule 1] The scoped lack-of-overlap statement for Orca is materially incomplete.** The new L318 opening “declarative per-repo change gates and audit” lists a PR and work history, then groups Orca with Paseo under a negative about pre-merge requirements and export. The Orca sitemap lists 63 `/docs` pages including the index; I fetched all 63 plus the home, bots and enterprise pages. The hosted-review docs show GitHub auto-merge respecting checks and required reviews; its orchestration CLI has coordinator-owned gates that block tasks; its attribution docs export diff metadata. The first is GitHub enforcing GitHub rules, the second is a task gate, and the third is not a system audit log. The same orchestration page even illustrates a task question about merging into a task branch; that is not an enforced gate on merging the candidate into the target repository. The bots security/connector docs distinguish what the bot is told to do from what Orca enforces. This materially narrows the absence claim, but does not turn the combined MED gap into either a proven absence or a documented equivalent.
+
+   Append to L456, “- [S63] https://github.com/stablyai/orca”: `; Orca docs and sitemap: https://orca.dev/sitemap.xml , https://orca.dev/docs/review/github , https://orca.dev/docs/review/attribution , https://orca.dev/docs/cli/orchestration , https://orca.dev/docs/cli/reference , https://orca.dev/docs/bots/security`. Replace L318 with:
+
+   ```markdown
+     - declarative per-repo change gates and audit in an open, self-hosted edition. Overlap: Paseo Hub has repository-committed trigger YAML, sender allowlists, scoped GitHub tokens and run history; under "Keys and audit trails", its API docs describe key attribution for trigger installations, webhook rotations, manual dispatches and daemon enrollment tokens [S67]. Its GitHub-trigger docs show an agent starting when a draft pull request is marked ready for review, with pull-request write permission and a prompt to submit findings with `gh` [S120]. Orca says agent changes land in worktrees and pull requests and uses Git history, pull requests and workspace activity for attribution [S119]. Orca surfaces GitHub checks and required reviews for GitHub-enforced auto-merge, documents coordinator-owned decision gates for tasks, and can export diff attribution metadata [S63]. Coder puts AI governance in Premium; its plan table does not list audit logging for Community [S84]. On the Paseo Hub page, all 25 English Hub docs pages, all 9 English SDK docs pages and the Hub OpenAPI document, the PR example is not documented as a merge requirement, and a required candidate-change gate or exportable audit log was not found. On the 63 English Orca docs pages and its enterprise, home and bots pages, Orca-native, declarative per-repo enforcement of a candidate-change gate and an exportable system audit log were not found; host-enforced checks and diff exports are partial overlap, not equivalents (as of 2026-11-29; MED) [S63][S67][S119][S120];
+   ```
+
+   In L319, “a headless API comparable to Conductor's”, insert immediately before `Coder Agents, whose REST API` the words `Orca, whose JSON-capable CLI drives worktrees and supervised workers against a running Orca runtime, including a documented headless runtime [S63]; `. This credits an adjacent programmatic surface without asserting an equivalent HTTP contract. The fresh Hub OpenAPI lists 13 paths, none for workspace administration, session messages or transcript search; its `/projects` path is not a workspace endpoint. In L572, “| 1 (page set) | LEAD”, replace `audit 2, both in the API page's keys and attribution section` with `audit appears in the API page's "Keys and audit trails" heading and its table-of-contents link`; replace `Gaps 2 and 3 hold.` with `The Paseo-only checks support the bounded negative in gaps 2 and 3; the Orca overlap is evaluated separately in Analysis.` Replace `The O5 con is unchanged: neither Paseo Hub nor Orca documents a gate that blocks or approves the change before merge, which is still true.` with `The original O5 con did not credit Orca's host-enforced checks, task gates or diff export; see the revised gap 2 and O5 con.` Add to the [S67] Sources line beginning “- [S67] https://paseo.sh” the suffix ` ; English page-set discovery: https://paseo.sh/sitemap.xml ; Hub OpenAPI: https://hub.paseo.sh/api/openapi.json`.
+
+2. **[BLOCKING — rule 1, literal quotation] The T3 Code splice remains as an affirmative source claim in the historical log.** The §4 evidence is fixed. The v3 row L548 beginning “| 7 | ADVISORY | Applied, with wording that differs” still says the site carries a single quote ending `as your own. MIT licensed`. In my [S62] HTML the redistribution sentence crosses only `strong` inside its enclosing span; the badge belongs to a separate group outside it. The fused text is a splice; a trailing cross-reference does not make the affirmative attribution literal. In that row replace only `and "Ship your own build. Self-host it or distribute it as your own. MIT licensed"` with `and "Ship your own build. Self-host it or distribute it as your own."; a separate badge reads "MIT licensed"`. Keep the rest of the historical record and its correction pointer.
+
+3. **[BLOCKING — rule 1] Terragon is still classified as a demonstrated monetisation failure elsewhere.** The new Analysis and VISION Phase 0 handoff correctly distinguish [S75]'s stated business-model reason from [S76]'s shutdown snapshot. The subject is still misclassified in O2b and the R3 handoff. Replace L336 beginning “Cons: [ADVISORY] crowded with free tools” and L381 beginning “monetisation failures”, respectively:
+
+   ```markdown
+     - Cons: [ADVISORY] crowded with free tools and vendor bundles; [ADVISORY] Vibe Kanban's company cited its inability to find a business model, and Terragon published a shutdown snapshot without stating a reason in it [S75][S76].
+     - shutdowns: Vibe Kanban's company cited its inability to find a business model [S75]; Terragon published a shutdown snapshot [S76], not evidence of its reason;
+   ```
+
+4. **[BLOCKING — rule 4] An open-hub extension is a viable implementation alternative not actually compared.** O1 chooses an audience, not whether to build or reuse dispatch. O5 is labelled “Do not build” and assigns “zero build cost” even to a contribution. Building the missing features atop or into a Hub is materially different both from adoption as-is and from implementing dispatch independently. [S67][S118] establish the substrate/licence, not an extension point, feasibility on this project's invariants or zero cost. Under L343 beginning “**O5: Do not build” replace the O5 heading and its two bullets, plus insert the separate implementation alternative:
+
+   ```markdown
+   - **O5: Adopt an existing OSS conductor as-is** (Orca, Paseo, Herdr, Coder Community).
+     - Pros: avoids implementing a new conductor; deployment and integration still take work.
+     - Cons: [ADVISORY] Paseo Hub has self-hosted dispatch, trigger YAML and run history [S67]; Orca has host-enforced review checks, task gates and diff attribution export [S63][S119]; Coder Community does not list audit logging [S84]. These are partial substitutes, not evidence of the full open-edition combination in Analysis.
+   - **O6: Reuse an open hub's dispatch and build the missing open-edition features**, as an integration layer or upstream contribution (implementation alternative for O1 or O2b).
+     - Pros: starts with documented self-hosted cross-vendor dispatch and shared run history in Apache-2.0 Paseo Hub [S67][S118]; concentrates new work on per-repo candidate-change gates, audit and the headless interface.
+     - Cons: [ADVISORY] extension boundaries, authority over the merge path, audit completeness, the API contract and upkeep against upstream changes need a spike before committing to reuse.
+   ```
+
+   In L347, “**Verdict (from BLOCKING items alone):**”, change `O1, O2b, O3, O4 and O5` to `O1, O2b, O3, O4, O5 and O6`; leave all other verdict wording and the sole bracketed blocking con on O2a intact. Replace L349, “**Advisory preference (overrulable):**”, with `**Advisory preference (overrulable):** make O1's needs the design centre (self-hosted control plane, cross-vendor adapters, policy-as-config, audit). Compare an existing open hub with new dispatch plumbing against the same gate, audit, API and OSS installation requirements (one product binary plus Postgres in one Compose file) before choosing the implementation. Use O2b teams as the adoption funnel. Treat O3 as a hypothesis to test with interviews before building multi-tenant or white-label features.`
+
+5. **[ADVISORY] Make the combined gap and the recipient-specific handoffs explicit.** The new L317's opening reads as if bare cross-vendor dispatch still needed to be demonstrated. The VISION handoff needs a literal replacement; the PRD and HLD lines are the gates/audit subset of the R1 conjunction, not identical to the three-part conjunction. R1's research screen for export is not an instruction to move export from Enterprise into the open core. In L317, opening “open, self-hosted, cross-vendor dispatch is covered in part”, replace the first sentence with `combined open-edition workflow (coverage in part): open, self-hosted, cross-vendor dispatch is documented for event-, schedule- and webhook-triggered work.` Replace `Coder Community self-hosts only Coder's native agent and its API [S83][S84]` with `Coder Community can host workspaces for third-party tools, but the self-hosted Coder Agents loop and API serve Coder's native agent [S83][S84]`. In L559, “| 1 | BLOCKING | Applied, with my wording”, replace `Coder Community runs only its native agent.` with `Coder Community hosts workspaces for third-party tools, but the Coder Agents loop and API serve its native agent [S83][S84].` In L560, “| 8 | BLOCKING | Applied”, replace its last sentence with `Gap 1 distinguishes the third-party workspace tools from the Coder Agents loop and API [S83][S84].`
+
+   In L370, “**VISION.md (maintainer), new in v3, revised in v4:**”, replace its last sentence with `Replace the thesis sentence beginning "The gap is narrower than" with: The MED-confidence gap is the combination in one open edition: customer-hosted cross-vendor dispatch, declarative per-repo candidate-change gates and local audit, and a headless API comparable to Conductor's (R1 Analysis; R3 §C). Keep audit export in the existing Enterprise scope.` In L388 and L389, “**docs/design/PRD-000-platform.md (owner):**” and “**docs/design/HLD-000-platform-overview.md (owner):**”, respectively, replace `They match v4's combined gap, which stays MED, provided` with `They match the gates-and-audit subset of v4's combined MED gap; keep the wording provided` and `matches v4's combined gap, which stays MED.` with `matches the gates-and-audit subset of v4's combined MED gap; retain it.` In L387, “R3 §C quotes the older gap”, replace the last sentence with `Qualify those two competitiveness statements: Paseo Hub documents run history, key attribution and an agent PR-review example [S67][S120], and Orca documents GitHub-enforced checks, task gates and exportable diff attribution [S63][S119]. The MED hypothesis concerns the combined open-edition workflow, not absence of all checks or audit trails.` In L386, “ownership and vendor-access risk”, append ` OpenAI’s 2026-11-12 update says it temporarily extended access beyond that date [S110].` after changing `window [S110].` to `window and proposing November 12, 2026 as the shutoff date [S110].` In L368, “**VISION.md (maintainer):**”, append ` In VISION’s opening thesis, replace "every agent vendor ships a surface for its own agent (R1 §3a, §4)" with "several agent vendors document their own surfaces, with availability varying by product and rollout (R1 §3a, §4)".` Add the same action to L389 for the HLD Background clause beginning "each vendor ships a surface".
+
+6. **[BLOCKING — rule 1, literal quotation] The moved Orca registry does not use the quoted label “machine plugins”.** The current category is “VM recipes” [S65]. Instabox says each selected workspace gets its own cloud machine; Anona and Runzivo describe per-workspace cloud microVMs; Multipass is a disposable VM recipe. These are optional placements, not a claim that all workspaces use VMs or that Orca bundles or operates each provider. Replace L167, “Orca (YC): bots triggered”, with:
+
+   ```markdown
+   - As of 2026-11-29, Orca documents bots that start work from Slack, Linear or GitHub [S64].
+   - As of 2026-11-29, Orca offers companion apps for iOS and Android [S64].
+   - As of 2026-11-29, Orca's plugin registry lists "VM recipes" for individual workspaces, including a cloud machine, a cloud microVM and a local Multipass VM [S65].
+   ```
+
+   In L242, “| Orca [S63]–[S65]”, set only Isolation model to `Worktree per agent; optional VM recipes per workspace (as of 2026-11-29)`. Add to [S65], ` ; Multipass example: https://orca.dev/plugins/stablyai/orca-plugins/orca-multipass-recipes ; local VM runtime: https://canonical.com/multipass/docs/latest/`. Add an R3 handoff after “R3 §C quotes the older gap”: `  - In R3 §C's "Open-source conductors" bullet, replace "Orca's machine plugins run agents on your own cloud" with "Orca documents an open-source server that can run inside the customer's network and lists optional per-workspace VM recipes, including cloud and local VM examples (R1 table 3e; [S65][S119])".` Expand the citations for the receiving document if it does not use R1's numbering.
+
+7. **[BLOCKING — rule 3] The revised Facts still combine independent assertions.** Most old finding 7 edits pass, including the one-line Show HN title and the dated report rather than a fetch-date claim. The two ways to configure triggers and the per-step permissions were introduced in part 1; so were the npm history/licence/pricing bundles. Factory's two execution choices are separable. §5 is still under Facts: break the edited Audience 1 comparison into dated evidence, not just a longer For clause. Replace L176 “As of 2026-11-29, Hub triggers can be set up”, L178 “As of 2026-11-29, Hub "mints scoped GitHub tokens"”, L185 “As of 2026-11-29, the npm registry record”, L186 “As of 2026-11-29, Hub pricing” and L161 “As of 2026-11-29, Factory documents "local machine access"” respectively:
+
+   ```markdown
+   - As of 2026-11-29, Hub triggers can be set up in the browser [S67].
+   - As of 2026-11-29, trigger YAML files committed to the repository can be deployed from the CLI [S67].
+   ```
+
+   ```markdown
+   - As of 2026-11-29, Hub "mints scoped GitHub tokens" [S67].
+   - As of 2026-11-29, GitHub permissions can be set for each step of a trigger [S67].
+   ```
+
+   ```markdown
+   - The npm registry records 2026-08-20 as the publication date of `@getpaseo/hub` 0.5.0, its first published version [S118].
+   - As of 2026-11-29, the npm registry lists `@getpaseo/hub` as Apache-2.0 [S118].
+   - As of 2026-11-29, the latest `@getpaseo/hub` version listed in the registry is 0.12.0, published 2026-11-26 [S118].
+   ```
+
+   ```markdown
+   - As of 2026-11-29, Paseo Hub is free to self-host under Apache 2.0 [S67].
+   - As of 2026-11-29, Paseo Hosted Free is $0 per month for 50 agent runs per month and one seat [S67].
+   - As of 2026-11-29, Paseo Hosted Pro is $15 per seat per month with unlimited agent runs [S67].
+   ```
+
+   ```markdown
+   - As of 2026-11-29, Factory documents "local machine access" for its Factory App [S58].
+   - As of 2026-11-29, Factory documents "Factory-managed cloud computers" for its Factory App [S58].
+   ```
+
+   For L295 “For: Stripe, Ramp and Spotify” and L296 “Against: the in-house builders”, use the following dated splits, including the finding 10 correction. Keep “Onboard-and-customize” below these. In L360, “Will Anthropic, OpenAI and Cursor let third-party control planes”, append ` A neutral control plane may need vendor cooperation (inference from the vendor-hosted portions of [S35][S47], not documented permission).`
+
+   ```markdown
+   **For**
+   - 2026-02-09: Stripe describes its homegrown Minions [S98].
+   - As of 2026-11-29, Ramp's article metadata says it built its own coding agent [S99].
+   - 2025-11-06: Spotify describes its in-house Honk agent [S100].
+   - As of 2026-11-29, Claude Code documents customer-run execution for cloud sessions through self-hosted environments [S35].
+   - As of 2026-11-29, Cursor documents customer-run tool execution through Self-Hosted Machines [S47].
+   - As of 2026-11-29, Factory advertises "On-premise deployment options" among Enterprise features [S57].
+   - As of 2026-11-29, Conductor's Cloud FAQ still says it is building a self-hosted cloud offering as part of an Enterprise plan [S17].
+   - As of 2026-11-29, Coder lists AI governance in Premium [S84].
+   - As of 2026-11-29, Ona advertises governed background agents [S86]; see the signup limitation below.
+
+   **Against**
+   - 2026-02-09: Stripe cites its own codebase and libraries as reasons to build [S98].
+   - As of 2026-11-29, Coder offers paid AI governance for self-hosted workspaces [S84].
+   - As of 2026-11-29, Ona's docs say new customer signup is closed; existing customers and new members of existing organizations can continue using Ona [S86].
+   - As of 2026-11-29, GitHub Agent HQ offers enterprise AI controls for third-party coding agents in public preview [S53][S102].
+   - As of 2026-11-29, the GitHub Copilot coding agent documents self-hosted Actions runners [S54].
+   - As of 2026-11-29, Claude Code's control plane remains Anthropic-hosted when using self-hosted runners [S35].
+   - As of 2026-11-29, Cursor retains its hosted agent loop when using a customer worker [S47].
+   ```
+
+8. **[BLOCKING — rule 1] The Antigravity log attributes local agents to the wrong page.** The actual issue is the attribution in L568, not Antigravity availability. “Local agents” belongs to [S113] and [S114], not the checked enterprise page. The enterprise docs refer to the organization's Google Cloud project for model access, not a control plane run by the customer. In L568 “| 10 | ADVISORY | Applied, with my wording.” replace the last sentence with `The self-host and licence cells stay UNVERIFIED: [S113] and [S114] describe local agents; the enterprise setup docs describe access to models hosted within an organization's Google Cloud infrastructure. Those are not evidence of a customer-operated control plane.` Add the enterprise URL `https://antigravity.google/docs/enterprise/` to [S114]. In L237 “| Google Antigravity” set only Maturity to `Shipping: public app download and Google Cloud access on eligible plans are documented. The pricing page labels its For Individuals offer "Generally Available"; GA for the other offers and a product-wide GA date are unverified (as of 2026-11-29).` The badge sits on the no-subscription offer, so “offer” is more exact than “plan”.
+
+9. **[BLOCKING — rule 1] The O2b price pro conflates billing units and listing with payment.** Devin says its Teams price is a flat $80 per month, not per seat. The Conductor and Paradev listings are $60 per user per month (Conductor's is archived); HN has a self-reported purchase and planned refund, not a paid-price observation. Replace L335 “Pros: demonstrated willingness to pay”, the R3 handoff at L382 “price anchors”, and L353 “Audience 2 engineering teams” respectively:
+
+   ```markdown
+     - Pros: team pricing anchors are $60 per user per month for archived Conductor Teams and Paradev Team at monthly billing, and a flat $80 per month for Devin Teams [S19][S71][S55]. One HN commenter reports an organisation purchase of Conductor Cloud and a planned refund (50370063 [S24]); the amount paid is not stated. OSS install as the funnel.
+     - price anchors: archived Conductor Teams and Paradev Team list $60 per user per month [S19][S71]; Devin Teams lists a flat $80 per month [S55]; Superconductor prices by credits without a per-seat fee [S81];
+   - Audience 2 engineering teams: **real but contested** — MED, because vendors list commercial team plans [S19][S71][S55] and one user reports a team purchase and a planned refund [S24]; free OSS and vendor bundles put pressure on price, and the original refugee premise is gone [S27].
+   ```
+
+   Also replace L300, “For: team plans existed or exist at $50–80”, with these dated observations; the two comments show examples of needs, not a count of the most common losses.
+
+   ```markdown
+   **For**
+   - As of 2026-11-29, Conductor's archived Teams plan lists $60 per user per month [S19].
+   - As of 2026-11-29, Paradev's Team plan lists $60 per user per month at monthly billing [S71].
+   - As of 2026-11-29, Devin's Teams plan lists a flat $80 per month [S55].
+   - 2026-11-04: one HN commenter reports buying Conductor Cloud for an organisation and planning a refund (50370063 [S24]); no paid amount is stated.
+   - 2026-11-04: one HN commenter requests cloud webhooks, workspace/session API and isolated VMs (50370446 [S24]).
+   - 2026-11-04: one HN commenter reports moving for multi-machine and remote control (50369888 [S24]).
+   ```
+
+   Add `; purchase/refund report: https://hacker-news.firebaseio.com/v0/item/50370063.json` to the [S24] source line. Append to L369 ` In VISION’s Phase 0 bullet beginning "Teams still pay", replace "Teams still pay" with "Listed team prices"; mark Conductor's price as archived and do not present list prices as payments.`
+
+10. **[BLOCKING — rule 1] The edited Audience 1 evidence treats Ona as open to new sales.** Ona's own docs close new customer signup while allowing existing customers and new members of existing organizations to continue. The homepage shows the product and summit, not that it is accepting new customers. Use finding 7's L295–296 replacement. Add to [S86] ` ; signup status: https://ona.com/docs/ona/getting-started`. Replace L267 “Ona sells governed background agents” with three dated bullets: `- As of 2026-11-29, Ona's homepage promotes governed background agents [S86].`, `- As of 2026-11-29, Ona's Background Agents Summit lists talks from Stripe, Uber, Harvey, Cloudflare and Genentech [S86].`, and `- As of 2026-11-29, Ona's docs say new customer signup is closed; existing customers and new members joining existing organizations can continue [S86].` In the L253 Ona row set only Maturity to `Closed to new customer signup; existing organisations can continue (as of 2026-11-29)`. In L329 “Cons: [ADVISORY] Coder, Ona” replace `Coder, Ona and GitHub Agent HQ incumbents` with `Coder and GitHub Agent HQ incumbents (Ona is closed to new customer signup [S86])`. In L363 “What are the prices for Coder Premium AI governance” replace the full bullet with `- What are the prices for Coder Premium AI governance, Orca and Emdash? These were not retrieved. Ona is closed to new customer signup as of 2026-11-29 [S86].` Do not infer a shutdown of existing Ona service or that the Audience 1 MED verdict changes.
+
+11. **[ADVISORY] Mark HN dates as Pacific and separate reports from shipped migration tooling.** As an explicit convention, keep L90's 2026-11-04 Pacific date. Existing labelled dates match Pacific, but only this comment among the compared timestamps distinguishes it from UTC; there was no stated convention. Append to L73 “Sources are the HN threads” the sentence `HN dates in this report use America/Los_Angeles (Pacific time).` Replace L86 “**Migration tooling shipped within a day**” with `**Migration tooling and self-reported rebuilds**`. Keep the literal title and qualify the first observation in L89 “As of 2026-11-29, the repository linked” as `- As of 2026-11-29, the repository linked from the Show HN returns HTTP 404 [S31]; the earlier draft reports a 2026-11-23 check with the same result.` For the date provenance append ` ; comment timestamp: https://hacker-news.firebaseio.com/v0/item/50374304.json` to [S24] and ` ; item metadata and repository link: https://hacker-news.firebaseio.com/v0/item/50407925.json` to [S31]. Neither the 404 nor a thread establishes the rebuild.
+
+12. **[ADVISORY] Make the AI-2 handoff a testable action.** The HLD's Option 4 is for workspace execution, not Coder's native agent loop, so the primary comparator is the workspace API. Replace L390 “**docs/plans/ (owner):**” with `- **docs/plans/ (owner):** in coordination with the HLD owner, update PLAN-000 AI-2 and the source HLD open item to name Coder's Workspace REST API (https://coder.com/docs/reference/api/workspaces) as the execution-substrate comparator with a Paseo-class daemon. Test the documented workspace lifecycle against leases, fencing, outbound-only runners and I2 rather than assuming these properties. Do not use the removed Tasks API [S83] or treat the native Coder Agents API as third-party orchestration [S82][S83]. Keep the same owner, choice and approval dependencies. PLAN-000 cites R1 only through the HLD Inputs line, which correctly names approved v2 while v4 is a draft. No other changed R1 assertion was found in docs/plans/.` Under the existing HLD handoff in L389 add `The HLD's Option 3 reuses daemon plumbing under a baton server; if the hub-reuse alternative is retained, compare it separately against the same requirements.`
+
+13. **[ADVISORY] Finish the moved-source notes for the current Codex and Vibe Kanban references.** The seven listed redirects check out. The extra [S41] URL leads to a legacy-environment page; that page points to the current sharing, network and secret settings. The Vibe Kanban GitHub blob was unavailable in my check, but the same file on GitHub's raw service was readable. Replace L434 “- [S41] https://developers.openai.com/codex/cloud/environments” with `- [S41] https://developers.openai.com/codex/cloud/environments (as of 2026-11-29 redirects with HTTP 308 to the legacy-environment docs at https://learn.chatgpt.com/docs/environments/cloud-environment); current Cloud environments guide: https://learn.chatgpt.com/docs/environments/cloud-environments`. Append ` ; same checked-in guide in raw form: https://raw.githubusercontent.com/BloopAI/vibe-kanban/main/docs/self-hosting/deploy-docker.mdx` to L509, “- [S116] Vibe Kanban self-hosting guide”. In L572 after the seven redirect notes add `The [S41] destination is for legacy environments; the current network and secret settings are documented on the successor guide listed under [S41]. Emdash Classic's worktrees are documented in [S72]; [S73] now describes Emdash 2.0 and links to Classic.`
+
+14. **[ADVISORY] Align Factory's tier name in the comparison table with its source.** In L240 “| Factory [S57][S58]” replace only `≤10 seats Team` with `≤10 seats on Teams`. Keep the correctly attributed Enterprise on-premises claim unchanged. The site's [S57] card is Teams, not Team.
+
+### Rulings on A, B and C
+
+| Item | Ruling and evidence |
+|---|---|
+| A1 | Accept “dispatch” and “agents on customer-run daemons”. [S67] locates execution and describes what triggers; it does not promise where each provider performs orchestration or inference. My v3 proposed “agent loops” wording was stronger than needed. |
+| A2 | Accept the Facts cross-reference rather than duplicate bullets. [S22], [S109] and [S110] support the three dated announcements/notice statements already in Facts; vendor feature overlap has its own documentation and the HN comment is explicitly one person's view. |
+| A3 | Keep the combined gap with partial coverage, not a third standalone gap for dispatch and not just two unrelated gaps. VISION needs the combined wording; PRD and HLD already state the gates/audit subset, not the headless-API conjunction. Use finding 5's handoff; do not turn audit export into an open-edition requirement. |
+| B1 | Yes, split the bullet, but treat the recipes as optional per-workspace placements. [S64] documents Slack/Linear/GitHub bots and mobile apps; [S65] lists the “VM recipes” category and cloud machine/microVM/Multipass examples. Use finding 6's Facts and Isolation cell. |
+| B2 | Yes: change “≤10 seats Team” to “≤10 seats on Teams”. [S57] says Teams and lists up to 10 seats; the Enterprise self-hosting attribution stays. |
+| B3 | Yes in substance. [S115]'s “Generally Available” label belongs to the no-subscription For Individuals offer; [S113] and [S115] show shipping/access. It supplies neither a product-wide GA date nor formal GA of organization offers. Call it an offer, not a subscription plan. |
+| B4 | Yes: [S37] says Team/Enterprise, then gives explicit exclusions, so replace my loose “eligible … customers” with plan scope and, if needed, the documented exclusions. “Approval-policy check” is accurate. [S52] documents autonomous work and a VM, not the exact “asynchronous” description I proposed. |
+| B5 | Yes. AI-2 should name the Workspace REST API as HLD Option 4's execution-substrate comparator and explicitly exclude removed Tasks/native Agents for that test. Keep the HLD and PLAN text in sync; this review does not edit either. |
+| B6 | Yes. L295 mixes independently dateable claims, and L296 mixes evidence with inference. Split and date both; source Ona's actual availability, and separate vendor control-plane evidence from the cooperation inference. |
+| C1 | Accept the Paseo PR example and retain MED for a bounded native gate/system-audit gap. A posted review with write permission is not required approval or a merge check. No documented Paseo enforcement was found on the complete English set. Orca prevents the joint negative as written: GitHub enforces required reviews/checks, Orca tasks have decision gates, and diff attribution is exportable. Credit each without confusing it with the combined gap. |
+| C2 | Yes: use the exact heading “Keys and audit trails” and describe the four attributed actions, not an exportable audit log. The apparent two hits are the same heading in content and TOC; see finding 1 for exact wording. |
+| C3 | Not supported by that page. [S113] and [S114] say “local agents”; the enterprise page documents access to models in an organization's Google Cloud infrastructure. Neither is proof of a customer-run control plane; exact replacement in finding 8. |
+| C4 | Keep November 4 if Pacific is declared: item 50374304 is Nov 4 at 18:21:29 Pacific, Nov 5 at 02:21:29 UTC. HN launch, announcement, Show HN and reversal dates checked also match Pacific, but do not distinguish the two conventions. The draft did not explicitly state one. |
+| C5 | Use the registry's “VM recipes”, not “machine plugins”; the moved registry, home page and README give zero whole-phrase hits for the latter in the fetched text. Replace the R3 phrase as in finding 6: local server is separate from optional cloud or local VM placement. |
+| C6 | L88 is one quoted title. All new/edited primary Facts assertions have a bullet, section or reported date, but L295 explicitly dates only Factory; L296 needs its linked split. Also split the independent terms in L161, L176, L178, L185 and L186; don't split a feature list within a literal quotation or the terms of a single tier. |
+| C7 | Add O6 (build the missing gates, audit and headless interface atop or into an existing open hub). O5 as written conflates adopting with engineering an extension and its “zero build cost” does not travel. Keep the O1 audience preference but compare substrates before choosing; keep O2a the sole bracketed blocking con and only elimination. |
+| C8 | Keep the Nov 29 draft date, Nov 23 baseline, v2 approval and MED/MED/LOW audience confidence. Fix audience 2's price evidence, Ona signup availability, the AI-2/HLD handoff, Orca vocabulary and R3 price/gap copy; the split runner/model questions stand. The seven redirects are correct; add the independently seen [S41] legacy/current split, [S116] raw fallback, and distinguish [S73] from Classic [S72]. The R3 ownership-risk bullet should mention the temporary extension so the notice is not the latest apparent state. |
+
+### Disposition of v3 re-check findings
+
+| v3 finding | Status | Evidence and scope |
+|---|---|---|
+| 1 | Partly | Paseo coverage, fees, scoped dispatch and removal of LOW confirmed; revise the analysis for Orca and state handoff scope exactly. |
+| 2 | Partly | The two live §4 quotes are valid; the reaffirmed historical log still prints the fused quotation. |
+| 3 | Closed | Features separated from acquisitions and model access; dated source facts suffice. |
+| 4 | Closed | [S13] supports the adjacent SDK terms/pause; [S110] covers model supply and temporary extension, not runner permissions. |
+| 5 | Closed | [S112] says the relay claims the session and requests provisioning; the provider worker runs the tool calls, with orchestration/inference provider-side. |
+| 6 | Partly | HIGH for basic local substitutability now has concrete support [S61][S66][S70][S74][S78], but the two monetisation failures survive in O2b and the R3 handoff. |
+| 7 | Partly | The original title, pricing and product groups were mostly split; dated HN wording is valid in Pacific time. New Hub bundles and the edited Factory/Audience 1 bullets still need rule 3 fixes. |
+| 8 | Closed | [S83] redirects to Agents and linked migration confirms deprecation and removal of Tasks and its API. Facts/table distinguish Agents, third-party workspace tools and Relay. |
+| 9 | Closed | Enterprise deployment wording in §3a, §5 and 3e is clearly an advertised option, not proof of a shipped on-premises control plane. Correct the separate tier-name nit. |
+| 10 | Partly | Maturity now has the documented individual-offer GA badge and distinguishes broader status. The updated review log cites the wrong page for local agents; retain UNVERIFIED on control plane/licence. |
+| 11 | Closed | The visible YC badge says “Acquired”; the Conductor homepage link corroborates the joining announcement, not legal close terms or a new event. |
+| 12 | Closed | Meta conditions Workflows on both engine and rollout; no unsupported standalone row. T3's raw README confirms the exact integrations list; Superconductor's card lists the Muse plan separately from its API-key providers. |
+| 13 | Closed | §3's baseline and exceptions are explicit. A refreshed star snapshot is not needed to check the original observation. |
+
+### Source audit
+
+All evidence rows below are my own `curl -LsS --compressed` fetches on 2026-11-29; sizes are decoded response bytes, not wire lengths. Lead copies and checks were comparison aids, not substitutes for the rows below. A 404 or 503 is classified only as that HTTP observation. The two doc inventories are exact English sitemap path matches: 25/25 Hub (11 nested), 9/9 SDK and 63/63 Orca `/docs` pages (including `/docs` itself). The Hub landing page is outside its 25-doc count, making 26 Hub inputs; adding nine SDK pages gives 35, with OpenAPI separate. Orca's home, bots and enterprise pages are three supplemental inputs. Search used visible text, whole-word and phrase patterns (including merge variants, approvals, checks, audit, export, transcript and branch protection), with full HTML/official Markdown and surrounding hits for disputed claims. These are documentation results, not deployment tests or proof a capability could not be configured.
+
+| Source | Requested URL or verified official destination | Copy / tool | HTTP / decoded bytes | Checked | Result |
+|---|---|---|---:|---|---|
+| S1 | <https://www.ycombinator.com/companies/conductor> | Reviewer / curl compressed | 200, 124,827 B | YC description and badge | Mac description; Acquired is YC’s label, not deal terms |
+| S2 | <https://hacker-news.firebaseio.com/v0/item/44594584.json> | Reviewer / curl compressed | 200, 960 B | Original Show HN timestamp | Jul 17 PT and UTC |
+| S3 | <https://www.conductor.build/changelog> | Reviewer / curl compressed | 200, 109,992 B | Conductor changelog | Releases continued after the reversal |
+| S6 | <https://www.conductor.build> → <https://www.conductor.build/> | Reviewer / curl compressed | 200, 109,437 B | Title and announcement link | Cloud title and link corroborate different statements |
+| S13 | <https://www.conductor.build/blog/claude-subscription-update> | Reviewer / curl compressed | 200, 38,639 B | Claude Agent SDK subscription policy | Conductor said it applied; changes delayed, not runner permission |
+| S15 | <https://www.conductor.build/changelog/0.78.0-introducing-conductor-cloud> | Reviewer / curl compressed | 200, 61,091 B | Cloud API examples | Vendor says people built UI clients and internal tools |
+| S17 | <https://www.conductor.build/docs/cloud/faq> | Reviewer / curl compressed | 200, 150,038 B | Cloud self-host scope | FAQ says Enterprise offering is still being built |
+| S19 | <http://web.archive.org/web/20260929175413/https://www.conductor.build/pricing> | Reviewer / curl compressed | 200, 67,843 B | Archived Teams price | $60 per user per month, not proof of payment |
+| S20 | <https://docs.conductor.build/api> → <https://www.conductor.build/docs/api> | Reviewer / curl compressed | 200, 260,683 B | Cloud API scope | Workspace/session endpoints, read-only SQL search and MCP |
+| S22 | <https://www.conductor.build/changelog/0.93.0-conductor-is-joining-meta> | Reviewer / curl compressed | 200, 41,980 B | Public joining announcement | 0.93.0 records the Nov 4 announcement, not closing terms |
+| S23 | <http://web.archive.org/web/20261106225120/https://www.conductor.build/announcement> | Reviewer / curl compressed | 200, 60,688 B | Archived announcement | Original shutdown schedule, not what actually happened |
+| S24 | <https://news.ycombinator.com/item?id=50369503> | Reviewer / curl compressed | 200, 294,974 B | Announcement thread | Comments are self-reports |
+| S24 | <https://hacker-news.firebaseio.com/v0/item/50374171.json> | Reviewer / curl compressed | 200, 191 B | Desktop comparison | One comment’s opinion |
+| S24 | <https://hacker-news.firebaseio.com/v0/item/50369503.json> | Reviewer / curl compressed | 200, 835 B | Announcement timestamp | Nov 4 PT and UTC |
+| S24 | <https://hacker-news.firebaseio.com/v0/item/50374304.json> | Reviewer / curl compressed | 200, 312 B | Comment body, author’s report, timestamp | Nov 4 PT / Nov 5 UTC; not verified rebuild |
+| S24 | <https://hacker-news.firebaseio.com/v0/item/50370063.json> | Reviewer / curl compressed | 200, 369 B | Team Cloud purchase and refund report | No disclosed price |
+| S27 | <https://www.conductor.build/changelog/0.94.2-conductor-is-back> | Reviewer / curl compressed | 200, 37,068 B | Reversal | Official 0.94.2 confirms Conductor is back |
+| S29 | <https://news.ycombinator.com/item?id=50473888> | Reviewer / curl compressed | 200, 27,929 B | Reversal thread | Audience context, not adoption statistics |
+| S29 | <https://hacker-news.firebaseio.com/v0/item/50473888.json> | Reviewer / curl compressed | 200, 344 B | Reversal thread date | Nov 12 PT and UTC |
+| S29 | <https://hacker-news.firebaseio.com/v0/item/50477646.json> | Reviewer / curl compressed | 200, 234 B | Owner/trust objections | Self-reported; a residual pitch is not a shutdown |
+| S30 | <https://docs.paradev.com/migrate-from-conductor> | Reviewer / curl compressed | 200, 583,660 B | Migration docs | Exact cited URL confirms import/mappings; not proof of ship time |
+| S31 | <https://news.ycombinator.com/item?id=50407925> | Reviewer / curl compressed | 200, 6,761 B | Show HN | Submission exists; its title is its author’s claim |
+| S31 | <https://hacker-news.firebaseio.com/v0/item/50407925.json> | Reviewer / curl compressed | 200, 1,276 B | Title, timestamp and actual repository URL | Exact title prefixed by Show HN; Nov 7 PT and UTC |
+| S31 | <https://github.com/jahala/conducted/> | Reviewer / curl compressed | 404, 223,271 B | Open the linked repository | Exact linked repo returned 404; rebuild remains unverified |
+| S34 | <https://code.claude.com/docs/en/claude-code-on-the-web> | Reviewer / curl compressed | 200, 433,664 B | Cloud execution | Isolated managed VM; customer setup is separate |
+| S35 | <https://code.claude.com/docs/en/self-hosted-environments> | Reviewer / curl compressed | 200, 280,107 B | Runner boundary | Customer executes; Anthropic keeps the hosted control plane |
+| S36 | <https://code.claude.com/docs/en/desktop> | Reviewer / curl compressed | 200, 1,377,545 B | Desktop sessions and diff/PR features | Parallel sessions with optional worktree isolation |
+| S37 | <https://code.claude.com/docs/en/claude-ship> | Reviewer / curl compressed | 200, 253,618 B | Plans and feature status | Team/Enterprise, GA review, beta Steward and Approvals |
+| S37 | <https://code.claude.com/docs/en/claude-ship.md> | Reviewer / curl compressed | 200, 7,884 B | Exact policy and exclusions | Pull-request policy check; ZDR, HIPAA and key exclusions stated |
+| S38 | <https://code.claude.com/docs/en/common-workflows> | Reviewer / curl compressed | 200, 579,807 B | Scheduled tasks | Cloud routines documented |
+| S39 | <https://github.com/anthropics/claude-code> | Reviewer / curl compressed | 200, 266,285 B | License location | Use the raw license for the text |
+| S39 | <https://raw.githubusercontent.com/anthropics/claude-code/main/LICENSE.md> | Reviewer / curl compressed | 200, 150 B | License text | All rights reserved |
+| S40 | <https://developers.openai.com/codex/cloud> → <https://learn.chatgpt.com/docs/cloud> | Reviewer / curl compressed | 200, 417,230 B | Codex Cloud and review | 308 then 200; own workspace; GitHub/GitLab and review documented |
+| S41 | <https://developers.openai.com/codex/cloud/environments> → <https://learn.chatgpt.com/docs/environments/cloud-environment> | Reviewer / curl compressed | 200, 396,459 B | Former Codex environments link | 308 then 200; legacy guide explicitly links the current one |
+| S41 | <https://learn.chatgpt.com/docs/environments/cloud-environments> | Reviewer / curl compressed | 200, 524,356 B | Current Codex cloud environments | Published environments, network access and secrets documented |
+| S42 | <https://developers.openai.com/codex/app/worktrees> → <https://learn.chatgpt.com/docs/environments/git-worktrees> | Reviewer / curl compressed | 200, 435,307 B | Worktrees and mobile control | 308 then 200; connected computer/remote environment |
+| S46 | <https://cursor.com/docs/cloud-agent> | Reviewer / curl compressed | 200, 320,357 B | Cursor cloud isolation and parallel runs | Isolated VMs and parallel execution |
+| S47 | <https://cursor.com/docs/cloud-agent/self-hosted> | Reviewer / curl compressed | 200, 445,556 B | Customer-hosted worker | Provider retains inference/planning/agent loop |
+| S48 | <https://cursor.com/pricing> | Reviewer / curl compressed | 200, 332,593 B | Pricing table | Teams $30+/user/month; custom Enterprise |
+| S49 | <https://geminicli.com/docs/core/subagents> → <https://geminicli.com/docs/core/subagents/> | Reviewer / curl compressed | 200, 195,250 B | Gemini CLI subagents | Documented |
+| S50 | <https://geminicli.com/docs/cli/git-worktrees> → <https://geminicli.com/docs/cli/git-worktrees/> | Reviewer / curl compressed | 200, 112,694 B | Gemini CLI worktrees | Experimental |
+| S51 | <https://github.com/google-gemini/gemini-cli> | Reviewer / curl compressed | 200, 435,182 B | Gemini CLI license | Apache-2.0 |
+| S52 | <https://jules.google/docs> | Reviewer / curl compressed | 200, 39,069 B | Jules description and VM | Experimental and autonomous; not the proposed async wording |
+| S52 | <https://jules.google/> | Reviewer / curl compressed | 200, 35,507 B | Jules homepage vs docs | Use the docs for the description/VM |
+| S53 | <https://github.blog/news-insights/company-news/welcome-home-agents/> | Reviewer / curl compressed | 200, 200,611 B | Agent HQ announcement | Cross-vendor announcement is not broad GA |
+| S54 | <https://docs.github.com/en/copilot/concepts/agents/coding-agent/about-coding-agent> → <https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github> | Reviewer / curl compressed | 200, 694,061 B | GitHub agent environment | 301 then 200; Copilot coding agent supports self-hosted Actions runners; do not generalize to every preview integration |
+| S55 | <https://devin.ai/pricing> | Reviewer / curl compressed | 200, 281,809 B | Devin prices and concurrency | Teams is flat $80/month; up to 100; session limits described |
+| S56 | <https://docs.devin.ai/enterprise/vpc/overview> → <https://docs.devin.ai/enterprise/deployment/overview> | Reviewer / curl compressed | 200, 518,218 B | Devin hosted network boundary | 308 then 200; VPC/PrivateLink/IPSec; Cognition retains brain |
+| S57 | <https://factory.ai/pricing> → <https://factory.com/pricing> | Reviewer / curl compressed | 200, 368,773 B | Factory plan cards | Teams, up to 10; Business audit; Enterprise advertises on-premises |
+| S58 | <https://docs.factory.ai/web/getting-started/overview> → <https://docs.factory.com/factory-app/overview> | Reviewer / curl compressed | 200, 182,014 B | Factory App docs | Two 308s then 200; local/cloud computers and Workstreams documented |
+| S61 | <https://github.com/pingdotgg/t3code> | Reviewer / curl compressed | 200, 347,688 B | T3 repository | Worktrees and open code; use raw README for exact agents |
+| S61 | <https://raw.githubusercontent.com/pingdotgg/t3code/main/README.md> | Reviewer / curl compressed | 200, 6,678 B | T3 list | Exact sequence, including Muse Code, fx and any ACP agent |
+| S62 | <https://t3.codes> → <https://t3.codes/> | Reviewer / curl compressed | 200, 90,756 B | T3 quote continuity | Redistribution line crosses only inline strong; MIT badge separate |
+| S63 | <https://github.com/stablyai/orca> | Reviewer / curl compressed | 200, 410,279 B | Orca repo | Worktrees, bots, mobile and runtime; not the machine-plugins phrase |
+| S63 | <https://orca.dev/docs/activity> | Reviewer / curl compressed | 200, 122,368 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/agents/claude-code> | Reviewer / curl compressed | 200, 120,337 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/agents/codex> | Reviewer / curl compressed | 200, 127,945 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/agents/codex-hot-swap> | Reviewer / curl compressed | 200, 121,485 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/agents/cursor-cli> | Reviewer / curl compressed | 200, 117,461 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/agents/glm-agent> | Reviewer / curl compressed | 200, 154,186 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/agents/hibernation> | Reviewer / curl compressed | 200, 127,647 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/agents/hooks-memory> | Reviewer / curl compressed | 200, 120,368 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/agents/native-chat> | Reviewer / curl compressed | 200, 179,073 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/agents/session-history> | Reviewer / curl compressed | 200, 135,746 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/agents/supported> | Reviewer / curl compressed | 200, 137,600 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/agents/usage-tracking> | Reviewer / curl compressed | 200, 126,592 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/android-apk> | Reviewer / curl compressed | 200, 119,050 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/bots> | Reviewer / curl compressed | 200, 145,035 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/bots/connectors> | Reviewer / curl compressed | 200, 143,061 B | Orca code-host connector | Distinguishes prompted approval/merge from what Orca enforces |
+| S63 | <https://orca.dev/docs/bots/import> | Reviewer / curl compressed | 200, 126,146 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/bots/security> | Reviewer / curl compressed | 200, 144,834 B | Orca security | Separate prompt-level bot directions from enforced boundaries |
+| S63 | <https://orca.dev/docs/bots/use-cases> | Reviewer / curl compressed | 200, 157,078 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/browser/design-mode> | Reviewer / curl compressed | 200, 121,211 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/browser/overview> | Reviewer / curl compressed | 200, 141,918 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/browser/profiles> | Reviewer / curl compressed | 200, 121,765 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/cli/automations> | Reviewer / curl compressed | 200, 188,351 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/cli/computer-use> | Reviewer / curl compressed | 200, 154,040 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/cli/orchestration> | Reviewer / curl compressed | 200, 244,535 B | Orca orchestration | Coordinator decision blocks a task; supervised workers and JSON interface |
+| S63 | <https://orca.dev/docs/cli/overview> | Reviewer / curl compressed | 200, 150,043 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/cli/reference> | Reviewer / curl compressed | 200, 449,363 B | Orca CLI reference | Running runtime, including headless; do not equate with Conductor REST |
+| S63 | <https://orca.dev/docs/cli/skills> | Reviewer / curl compressed | 200, 184,350 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/cli/worktree-checkpoints> | Reviewer / curl compressed | 200, 128,450 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/editing/file-explorer> | Reviewer / curl compressed | 200, 124,305 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/editing/markdown> | Reviewer / curl compressed | 200, 129,719 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/editing/monaco> | Reviewer / curl compressed | 200, 125,403 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/editing/viewers> | Reviewer / curl compressed | 200, 129,896 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/first-session> | Reviewer / curl compressed | 200, 125,848 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/github-errors> | Reviewer / curl compressed | 200, 157,622 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/install> | Reviewer / curl compressed | 200, 130,691 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/migrate-from-conductor> | Reviewer / curl compressed | 200, 165,656 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/mobile> | Reviewer / curl compressed | 200, 165,080 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/model/agents-sessions> | Reviewer / curl compressed | 200, 132,924 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/model/quick-open> | Reviewer / curl compressed | 200, 128,124 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/model/session-restore> | Reviewer / curl compressed | 200, 125,172 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/model/tabs-panes-splits> | Reviewer / curl compressed | 200, 126,519 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/model/worktrees> | Reviewer / curl compressed | 200, 171,480 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/notifications> | Reviewer / curl compressed | 200, 121,837 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/recipes/design-mode-fix> | Reviewer / curl compressed | 200, 117,056 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/recipes/jump-worktrees> | Reviewer / curl compressed | 200, 117,161 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/recipes/parallel-agents> | Reviewer / curl compressed | 200, 117,503 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/recipes/remote-worktrees> | Reviewer / curl compressed | 200, 117,888 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/recipes/review-ai-diff> | Reviewer / curl compressed | 200, 116,969 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/remote-servers> | Reviewer / curl compressed | 200, 177,527 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/review/annotate-ai-diff> | Reviewer / curl compressed | 200, 121,121 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/review/attribution> | Reviewer / curl compressed | 200, 116,562 B | Orca diff attribution | Can export diff metadata; not a system audit export |
+| S63 | <https://orca.dev/docs/review/commit-push> | Reviewer / curl compressed | 200, 136,250 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/review/diff-viewer> | Reviewer / curl compressed | 200, 122,107 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/review/github> | Reviewer / curl compressed | 200, 136,730 B | Orca hosted PR review | GitHub applies required checks/reviews for auto-merge |
+| S63 | <https://orca.dev/docs/review/jira> | Reviewer / curl compressed | 200, 127,921 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/review/linear> | Reviewer / curl compressed | 200, 124,681 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/settings> | Reviewer / curl compressed | 200, 190,467 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/ssh> | Reviewer / curl compressed | 200, 151,094 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/telemetry> | Reviewer / curl compressed | 200, 132,747 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/terminal> | Reviewer / curl compressed | 200, 151,619 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/troubleshooting> | Reviewer / curl compressed | 200, 134,629 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/docs/ways-to-run> | Reviewer / curl compressed | 200, 147,107 B | Full Orca English documentation search | Included in bounded scan; see decisive pages separately |
+| S63 | <https://orca.dev/sitemap.xml> | Reviewer / curl compressed | 200, 120,052 B | Orca page inventory | 63 English /docs URLs including index; all fetched |
+| S63 | <https://orca.dev/bots> | Reviewer / curl compressed | 200, 315,742 B | Orca bots product page | Separate product page; provider, workspace and trigger overlap |
+| S63 | <https://orca.dev/docs> | Reviewer / curl compressed | 200, 121,132 B | Orca documentation index | Included in complete English Orca docs scan |
+| S63 | <https://raw.githubusercontent.com/stablyai/orca/main/README.md> | Reviewer / curl compressed | 200, 21,678 B | Orca raw README | Supports product concepts; not the disputed phrase |
+| S64 | <https://www.onorca.dev> → <https://orca.dev/?__orca_moved=1&> | Reviewer / curl compressed | 200, 722,129 B | Orca home | 307 then 200; worktrees, bots, iOS and Android |
+| S65 | <https://www.onorca.dev/plugins?kind=machines> → <https://orca.dev/plugins?__orca_moved=1&kind=machines> | Reviewer / curl compressed | 200, 3,943,167 B | Orca moved registry | 307 then 200; VM recipes, cloud machine and microVM; no machine-plugins phrase |
+| S65 | <https://canonical.com/multipass/docs/latest/> | Reviewer / curl compressed | 200, 54,750 B | Multipass VM documentation | Local virtual-machine runtime |
+| S65 | <https://orca.dev/plugins/stablyai/orca-plugins/orca-multipass-recipes> | Reviewer / curl compressed | 200, 120,383 B | Orca Multipass recipe | Disposable Multipass workspace option |
+| S65 | <https://orca.dev/plugins?kind=machines> | Reviewer / curl compressed | 200, 3,943,794 B | Canonical Orca registry | Same category and cloud recipe evidence |
+| S66 | <https://github.com/getpaseo/paseo> | Reviewer / curl compressed | 200, 379,723 B | Paseo repo | Daemon, worktrees and current integrations |
+| S66 | <https://raw.githubusercontent.com/getpaseo/paseo/main/LICENSE> | Reviewer / curl compressed | 200, 11,708 B | Paseo license | Apache-2.0 |
+| S66 | <https://raw.githubusercontent.com/getpaseo/paseo/main/README.md> | Reviewer / curl compressed | 200, 10,499 B | Paseo raw README | Multiple providers plus per-worktree sessions |
+| S67 | <https://paseo.sh/sitemap.xml> | Reviewer / curl compressed | 200, 112,346 B | Paseo page inventory | 25 English Hub docs, 11 nested; 9 English SDK docs; all fetched; decoded sitemap retained without header |
+| S67 | <https://paseo.sh/> | Reviewer / curl compressed | 200, 491,541 B | Paseo home | MCP/CLI/SDK; do not reinsert the unsupported 35+ count |
+| S67 | <https://paseo.sh/hub> | Reviewer / curl compressed | 200, 168,492 B | Hub and pricing | Customer daemons, dispatch and shared runs; free self-hosted; hosted Free and $15 Pro |
+| S67 | <https://paseo.sh/docs/hub/activity> | Reviewer / curl compressed | 200, 53,705 B | Full English Hub documentation search | Included in bounded scan; relevant matches assessed in context |
+| S67 | <https://paseo.sh/docs/hub/api> | Reviewer / curl compressed | 200, 60,739 B | Hub API scope and audit wording | Key attribution; audit heading plus TOC repeat only |
+| S67 | <https://paseo.sh/docs/hub/concepts> | Reviewer / curl compressed | 200, 55,709 B | Full English Hub documentation search | Included in bounded scan; relevant matches assessed in context |
+| S67 | <https://paseo.sh/docs/hub/configuration> | Reviewer / curl compressed | 200, 55,282 B | Full English Hub documentation search | Included in bounded scan; relevant matches assessed in context |
+| S67 | <https://paseo.sh/docs/hub/configuration/reference> | Reviewer / curl compressed | 200, 63,820 B | Full English Hub documentation search | Included in bounded scan; relevant matches assessed in context |
+| S67 | <https://paseo.sh/docs/hub/daemons> | Reviewer / curl compressed | 200, 57,953 B | Full English Hub documentation search | Included in bounded scan; relevant matches assessed in context |
+| S67 | <https://paseo.sh/docs/hub/faq> | Reviewer / curl compressed | 200, 57,773 B | Full English Hub documentation search | Included in bounded scan; relevant matches assessed in context |
+| S67 | <https://paseo.sh/docs/hub/github> | Reviewer / curl compressed | 200, 54,908 B | Full English Hub documentation search | Included in bounded scan; relevant matches assessed in context |
+| S67 | <https://paseo.sh/docs/hub/hosted> | Reviewer / curl compressed | 200, 49,683 B | Full English Hub documentation search | Included in bounded scan; relevant matches assessed in context |
+| S67 | <https://paseo.sh/docs/hub> | Reviewer / curl compressed | 200, 53,041 B | Full English Hub documentation search | Included in bounded scan; relevant matches assessed in context |
+| S67 | <https://paseo.sh/docs/hub/quickstart> | Reviewer / curl compressed | 200, 56,477 B | Full English Hub documentation search | Included in bounded scan; relevant matches assessed in context |
+| S67 | <https://paseo.sh/docs/hub/security> | Reviewer / curl compressed | 200, 58,830 B | Full English Hub documentation search | Included in bounded scan; relevant matches assessed in context |
+| S67 | <https://paseo.sh/docs/hub/self-hosting> | Reviewer / curl compressed | 200, 60,686 B | Full English Hub documentation search | Included in bounded scan; relevant matches assessed in context |
+| S67 | <https://paseo.sh/docs/hub/self-hosting/discord-app> | Reviewer / curl compressed | 200, 52,947 B | Full English Hub documentation search | Included in bounded scan; relevant matches assessed in context |
+| S67 | <https://paseo.sh/docs/hub/self-hosting/github-app> | Reviewer / curl compressed | 200, 55,623 B | Full English Hub documentation search | Included in bounded scan; relevant matches assessed in context |
+| S67 | <https://paseo.sh/docs/hub/self-hosting/linear-app> | Reviewer / curl compressed | 200, 53,469 B | Full English Hub documentation search | Included in bounded scan; relevant matches assessed in context |
+| S67 | <https://paseo.sh/docs/hub/self-hosting/slack-app> | Reviewer / curl compressed | 200, 54,671 B | Full English Hub documentation search | Included in bounded scan; relevant matches assessed in context |
+| S67 | <https://paseo.sh/docs/hub/tools> | Reviewer / curl compressed | 200, 55,156 B | Full English Hub documentation search | Included in bounded scan; relevant matches assessed in context |
+| S67 | <https://paseo.sh/docs/hub/triggers> | Reviewer / curl compressed | 200, 65,338 B | Full English Hub documentation search | Included in bounded scan; relevant matches assessed in context |
+| S67 | <https://paseo.sh/docs/hub/triggers/discord> | Reviewer / curl compressed | 200, 54,934 B | Full English Hub documentation search | Included in bounded scan; relevant matches assessed in context |
+| S67 | <https://paseo.sh/docs/hub/triggers/linear> | Reviewer / curl compressed | 200, 58,540 B | Full English Hub documentation search | Included in bounded scan; relevant matches assessed in context |
+| S67 | <https://paseo.sh/docs/hub/triggers/schedules> | Reviewer / curl compressed | 200, 57,339 B | Full English Hub documentation search | Included in bounded scan; relevant matches assessed in context |
+| S67 | <https://paseo.sh/docs/hub/triggers/slack> | Reviewer / curl compressed | 200, 55,334 B | Full English Hub documentation search | Included in bounded scan; relevant matches assessed in context |
+| S67 | <https://paseo.sh/docs/hub/triggers/webhooks> | Reviewer / curl compressed | 200, 58,141 B | Full English Hub documentation search | Included in bounded scan; relevant matches assessed in context |
+| S67 | <https://paseo.sh/pricing> | Reviewer / curl compressed | 404, 25,965 B | Off-path price probe | 404 is not absence; use the Hub landing page |
+| S67 | <https://paseo.sh/docs/sdk/agents> | Reviewer / curl compressed | 200, 62,899 B | Full English SDK documentation search | Included in bounded scan; daemon SDK is not Hub API |
+| S67 | <https://paseo.sh/docs/sdk/events> | Reviewer / curl compressed | 200, 60,723 B | Full English SDK documentation search | Included in bounded scan; daemon SDK is not Hub API |
+| S67 | <https://paseo.sh/docs/sdk> | Reviewer / curl compressed | 200, 51,107 B | Full English SDK documentation search | Included in bounded scan; daemon SDK is not Hub API |
+| S67 | <https://paseo.sh/docs/sdk/provider-options> | Reviewer / curl compressed | 200, 60,058 B | SDK merge/gate matches | Config merges and shell permission gate, not candidate-change gates |
+| S67 | <https://paseo.sh/docs/sdk/providers> | Reviewer / curl compressed | 200, 55,106 B | Full English SDK documentation search | Included in bounded scan; daemon SDK is not Hub API |
+| S67 | <https://paseo.sh/docs/sdk/quickstart> | Reviewer / curl compressed | 200, 53,814 B | Full English SDK documentation search | Included in bounded scan; daemon SDK is not Hub API |
+| S67 | <https://paseo.sh/docs/sdk/recipes> | Reviewer / curl compressed | 200, 54,324 B | Full English SDK documentation search | Included in bounded scan; daemon SDK is not Hub API |
+| S67 | <https://paseo.sh/docs/sdk/reference> | Reviewer / curl compressed | 200, 80,420 B | Full English SDK documentation search | Included in bounded scan; daemon SDK is not Hub API |
+| S67 | <https://paseo.sh/docs/sdk/workspaces> | Reviewer / curl compressed | 200, 57,175 B | SDK workspace scope | Daemon-owned workspace, not a Hub REST workspace endpoint |
+| S67 | <https://hub.paseo.sh/api/openapi.json> | Reviewer / curl compressed | 200, 36,927 B | Hub OpenAPI paths | 13 paths; no workspace admin, session messages or transcript query |
+| S68 | <https://github.com/herdrdev/herdr> | Reviewer / curl compressed | 200, 312,987 B | Herdr repository | Product context for as-is option; not proof of the complete conjunction |
+| S70 | <https://github.com/ParadevAI/Paradev> | Reviewer / curl compressed | 200, 421,765 B | Paradev repo | Local worktrees and platform context |
+| S70 | <https://raw.githubusercontent.com/ParadevAI/Paradev/main/README.md> | Reviewer / curl compressed | 200, 28,063 B | Paradev raw README | Multi-agent worktrees and automation interfaces |
+| S71 | <https://paradev.com/pricing> | Reviewer / curl compressed | 200, 620,429 B | Paradev pricing and FAQ | Monthly Team $60/user; cloud quota and enterprise controls; reviewed self-host claim |
+| S72 | <https://github.com/generalaction/emdash> | Reviewer / curl compressed | 200, 303,844 B | Emdash Classic repo | Isolated Git worktrees documented in Classic |
+| S73 | <https://emdash.sh> → <https://emdash.com/> | Reviewer / curl compressed | 200, 54,528 B | Emdash destination | 301 then 200; 2.0 early access and separate Classic; no worktree test expected here |
+| S74 | <https://github.com/BloopAI/vibe-kanban> | Reviewer / curl compressed | 200, 347,911 B | Vibe Kanban repo | Sunsetting banner and multi-agent/local worktree product |
+| S74 | <https://raw.githubusercontent.com/BloopAI/vibe-kanban/main/README.md> | Reviewer / curl compressed | 200, 8,588 B | Vibe Kanban raw README | Banner and documented developer workflow |
+| S75 | <http://web.archive.org/web/20261027005909/https://www.vibekanban.com/blog/shutdown> | Reviewer / curl compressed | 200, 43,344 B | Archived Vibe Kanban company shutdown notice | Business-model reason expressly stated; project continuing |
+| S76 | <https://github.com/terragon-labs/terragon-oss> | Reviewer / curl compressed | 200, 275,630 B | Terragon repo | Shutdown snapshot; inspected README does not state the cause |
+| S78 | <https://github.com/smtg-ai/claude-squad> | Reviewer / curl compressed | 200, 315,406 B | Claude Squad repo | Multiple agent CLIs and per-task isolation; AGPL |
+| S81 | <https://superconductor.com/pricing> → <https://www.superconductor.com:443/pricing> | Reviewer / curl compressed | 200, 303,243 B | Superconductor pricing | Muse plan; separate list of eight key providers; credits, not per seat |
+| S82 | <https://coder.com/docs/ai-coder> | Reviewer / curl compressed | 200, 188,379 B | Coder AI product and Relay boundary | Separate Agent API, hosted provider orchestration and workspace execution |
+| S83 | <https://coder.com/docs/ai-coder/agents> | Reviewer / curl compressed | 200, 244,111 B | Coder Agents docs | Native, self-hosted loop and API; not a multi-provider CLI wrapper |
+| S83 | <https://coder.com/docs/ai-coder/tasks> → <https://coder.com/docs/ai-coder/agents> | Reviewer / curl compressed | 200, 244,111 B | Former Coder Tasks URL | Redirects; does not make Tasks current |
+| S83 | <https://coder.com/docs/ai-coder/agents/tasks-to-chats-migration/> | Reviewer / curl compressed | 200, 475,366 B | Coder Tasks migration | Explicitly deprecated and removed, including API |
+| S83 | <https://coder.com/docs/reference/api/workspaces> | Reviewer / curl compressed | 200, 401,351 B | Coder Workspace REST reference | Distinct workspace lifecycle surface, not a spike result |
+| S84 | <https://coder.com/pricing> | Reviewer / curl compressed | 200, 266,698 B | Coder plan comparison | Third-party workspace CLIs and Premium governance; Community audit logging not listed |
+| S85 | <https://github.com/coder/coder> | Reviewer / curl compressed | 200, 422,929 B | Coder repo | Community AGPL-3.0 basis |
+| S86 | <https://ona.com> → <https://ona.com/> | Reviewer / curl compressed | 200, 317,064 B | Ona product/summit | Product and event evidence, not new-customer eligibility |
+| S86 | <https://ona.com/docs> → <https://ona.com/docs/ona/getting-started> | Reviewer / curl compressed | 200, 197,569 B | Ona signup docs | Closed to new customer signup; existing orgs can continue |
+| S86 | <https://ona.com/stories/ona-joins-openai> | Reviewer / curl compressed | 200, 148,203 B | Ona acquisition statement | Separately dated closing statement; not substitute for availability notice |
+| S98 | <https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents> | Reviewer / curl compressed | 200, 79,299 B | Stripe Minions | Vendor’s own build evidence and attributed weekly count |
+| S99 | <https://builders.ramp.com/post/why-we-built-our-background-agent> | Reviewer / curl compressed | 200, 5,654 B | Ramp meta description | Own-agent and early-access wording; article body not relied on |
+| S100 | <https://engineering.atspotify.com/2025/11/spotifys-background-coding-agent-part-1> | Reviewer / curl compressed | 200, 111,714 B | Spotify Honk | Vendor’s own build evidence and attributed merged-PR count |
+| S102 | <https://docs.github.com/en/copilot/concepts/agent-capabilities/about-agents/about-third-party-coding-agents> | Reviewer / curl compressed | 200, 635,217 B | GitHub third-party agents | Public preview and administrative enablement |
+| S109 | <https://cursor.com/blog/joining-spacex> | Reviewer / curl compressed | 200, 141,745 B | Cursor ownership announcement | Date of announcement, not independently verified closing |
+| S110 | <https://openai.com/index/our-decision-on-cursor-following-its-acquisition-by-spacex/> | Reviewer / curl compressed | 200, 356,989 B | OpenAI supply notice and update | Change-of-control rationale and temporary extension; not runner permission |
+| S111 | <https://cursor.com> → <https://cursor.com/> | Reviewer / curl compressed | 200, 585,924 B | Cursor homepage model list | Vendors offered on page; not a contract guarantee |
+| S112 | <https://coder.com/docs/ai-coder/agent-relay> | Reviewer / curl compressed | 200, 197,471 B | Coder Agent Relay | Relay claims/requisitions; provider worker executes calls; beta/Premium and provider tiers |
+| S113 | <https://antigravity.google> → <https://antigravity.google/> | Reviewer / curl compressed | 200, 219,391 B | Antigravity home | Public download and local agents |
+| S114 | <https://antigravity.google/docs/overview> | Reviewer / curl compressed | 200, 336,087 B | Antigravity overview | Isolated Git worktrees and local agents; customer-run control plane not established |
+| S114 | <https://antigravity.google/docs/enterprise/> | Reviewer / curl compressed | 200, 223,998 B | Antigravity enterprise setup | Org Cloud model access; zero visible exact local-agents phrase |
+| S115 | <https://antigravity.google/pricing> | Reviewer / curl compressed | 200, 188,088 B | Price and availability cards | GA badge scoped to no-subscription For Individuals; organization offers separate |
+| S116 | <https://github.com/BloopAI/vibe-kanban/blob/main/docs/self-hosting/deploy-docker.mdx> | Reviewer / curl compressed | 503, 56,635 B | Vibe Kanban GitHub blob | 503; no substantive evidence from this response |
+| S116 | <https://raw.githubusercontent.com/BloopAI/vibe-kanban/main/docs/self-hosting/deploy-docker.mdx> | Reviewer / curl compressed | 200, 12,934 B | Same checked-in Docker guide | Documents hosted cloud ending and self-hosted organisations/projects/issues |
+| S117 | <https://dev.meta.ai/docs/muse-code> | Reviewer / curl compressed | 200, 309,810 B | Muse docs | Engine and rollout conditions are explicit |
+| S118 | <https://registry.npmjs.org/@getpaseo/hub> | Reviewer / curl compressed | 200, 53,834 B | Hub npm package record | First publish, Apache-2.0 and latest version on the fetched record |
+| S119 | <https://orca.dev/enterprise> | Reviewer / curl compressed | 200, 76,177 B | Orca Enterprise page | Customer-hostable open server, PRs and activity attribution claims |
+| S120 | <https://paseo.sh/docs/hub/triggers/github> | Reviewer / curl compressed | 200, 61,807 B | GitHub-ready-for-review example | Scoped write access to post review; no required approval/merge mechanism in example |
+| S120 | <https://paseo.sh/docs/hub/triggers/github.md> | Reviewer / curl compressed | 200, 8,247 B | Same PR recipe, official Markdown | Confirmed permission and prompt in YAML context |
+
+### Learnings / mistakes
+
+- My v3 “customer-side agent loops”, “eligible … customers” and “asynchronous” replacements were stronger or less precise than the primary pages; verify replacements as strictly as the text under review.
+- My first-pass Hub main-content extraction counted the heading once; raw HTML resolves the second visible hit as a table-of-contents link, not evidence of a second audit surface.
+- An extra off-path Paradev lookup returned 404. The actual cited migration URL returned 200; a guessed URL does not test the claim.
+- The Show HN linked repository must come from the item JSON. I rechecked that exact URL rather than counting an unrelated repository 404, and the timestamp is not the event's independent verification.
+- Sitemap enumeration turned up nested docs and competitor functionality the first audit omitted; read context around matches and distinguish host-enforced merge rules, task gates, attribution export and system audit.
+- The author fixed the live T3 quotation but left the old affirmative splice in the response log; a pointer is not a correction of literal attribution.
+- Review-log statements need the same evidence check as their target cells: an enterprise model-access page does not become evidence for local execution.
+- The lead's T3-list and Emdash-worktree failed probes used the wrong extraction or surface; the raw README and the separate Classic repo resolve them.
+- Quoted plan prices are not amounts paid, and a team-flat price cannot become a seat-price anchor.
