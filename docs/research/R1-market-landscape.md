@@ -17,7 +17,8 @@ Facts as of 2026-11-23 unless stamped; later releases are under "Post-draft chan
 - 2026-03-30: $22M Series A (Spark, Matrix); claims 10x user growth since January 2026; ambition: "the platform for managing huge AI organizations, available everywhere from your phone to your VPC." [S4]
 - 2026-04-02: acqui-hired the founder of "cmd" (AI in Xcode). [S5]
 - Homepage (fetched 2026-11-23) claims "Trusted by 100k+ builders" and shows large-company logos. This is a vendor claim, not independently verified. [S6]
-- As of 2026-11-29, the homepage title reads "Conductor - Run a team of coding agents in the cloud" [S6], while the YC profile still reads "Run a team of coding agents on your Mac" [S1].
+- As of 2026-11-29, Conductor's homepage title reads "Conductor - Run a team of coding agents in the cloud" [S6].
+- As of 2026-11-29, its YC profile still reads "Run a team of coding agents on your Mac" [S1].
 
 **Product (as of 2026-11-23)**
 - Docs: "Conductor lets you run Claude Code, Codex, Cursor, and OpenCode in parallel. Each task gets its own workspace, branch, files, terminal, diff, and review path". [S7]
@@ -54,6 +55,8 @@ Facts as of 2026-11-23 unless stamped; later releases are under "Post-draft chan
 
 **Meta, shutdown, reversal**
 - 2026-11-04 (0.93.0 + announcement): "Conductor is joining Meta." Original timeline: Nov 4 no new sign-ups; Nov 13 Cloud read-only with refunds; Nov 20 Cloud shuts down and data deletion begins; local app fixes "until early 2027"; "We'll have something new for you to use early next year." [S22][S23]
+- As of 2026-11-29, YC lists Conductor's status as "Acquired" [S1].
+- As of 2026-11-29, Conductor's homepage still links "Conductor is joining Meta" [S6].
 - 2026-11-12: co-founder on X: "Announcement: CONDUCTOR IS BACK. We've decided to continue development of Conductor! Reports of our death have been greatly exaggerated (by us). Regularly scheduled updates will resume next week!" [S25] Asked whether the acquisition had fallen through ("Did acquisition fall through?"), the co-founder replied: "nope, we're doing it here at Meta!!" [S26] The founder's X bio reads "Conducting @meta". [S25]
 - 2026-11-13 (0.94.2): "Conductor isn't shutting down. It's back, and we're building again"; the Cloud shutdown banner was removed. [S27][S3]
 - The live announcement page now carries "Plans have changed! We'll still be developing Conductor." and the timeline is gone. [S28]
@@ -82,7 +85,9 @@ Sources are the HN threads on the announcement [S24] and the reversal [S29]. Num
 
 **Migration tooling shipped within a day**
 - Paradev published "Migrate from Conductor": adopts Conductor worktrees in place, maps `conductor.json`/`.conductor/settings.toml` to `.paradev/config.json`, maps env vars, maps Cloud/iOS/API to its own equivalents. [S30]
-- 2026-11-07 Show HN "Conductor sold to Meta. Rebuilding the app (3 days, $170) (MIT)" [S31]; the linked repo returns HTTP 404 (checked 2026-11-23 and again 2026-11-29). A team reports it "forked + reverse engineered the whole project" in an afternoon (50374304).
+- 2026-11-07 Show HN: "Conductor sold to Meta. Rebuilding the app (3 days, $170) (MIT)" [S31].
+- As of 2026-11-29, the repository linked from the Show HN still returns HTTP 404, as on 2026-11-23 [S31].
+- 2026-11-04: another team reports it "forked + reverse engineered the whole project" in an afternoon (50374304 [S24]).
 
 **What users say they value or miss**
 - Conductor Cloud specifically: "cloud webhooks + workspace/session API + isolated VMs ... Does anyone have suggestions for products that can match Conductor Cloud, not just Conductor Local?" (50370446).
@@ -95,36 +100,50 @@ Sources are the HN threads on the announcement [S24] and the reversal [S29]. Num
 **Coverage gaps**
 - Reddit returned HTTP 403 and public web search was down all session, so Reddit, X threads (beyond the founder posts) and blog posts were NOT collected. No public Conductor issue tracker was found (UNVERIFIED).
 
-### 3. Alternatives (as of 2026-11-23; items re-checked 2026-11-25 are stamped)
+### 3. Alternatives (baseline 2026-11-23; later facts carry their own dates)
 
-Stars, licences and dates as of 2026-11-23 (GitHub API; popularity, not usage).
+Unless individually stamped, GitHub API star counts and other repository metadata are as of 2026-11-23; newer checks are individually stamped. GitHub stars are a popularity signal, not usage.
 
 **3a. Agent-vendor-native**
 - Claude Code runs sessions in isolated git worktrees (`--worktree`) [S32] and has experimental "agent teams" [S33].
 - Claude Code cloud sessions run on vendor VMs [S34] or on customer runners via "self-hosted environments" [S35].
 - As of 2026-11-25, cloud cloning and PR creation require GitHub; GitLab/Bitbucket repos go only as a local bundle that cannot push back [S34].
 - Claude Desktop: parallel sessions, diff review, PR/CI status, local/cloud/SSH targets; a session can message or archive other sessions [S36].
-- Claude Ship (Team/Enterprise): Code Review (generally available), PR Steward and "Claude Approvals" policy file (both public beta, as of 2026-11-29) [S37]; routines [S38]; repo has no OSS licence [S39].
+- As of 2026-11-29, Claude Ship is for organizations on Team and Enterprise plans [S37].
+- As of 2026-11-29, Claude Ship's Code Review is generally available [S37].
+- As of 2026-11-29, Claude Ship's PR Steward is in public beta [S37].
+- As of 2026-11-29, Claude Ship's approval-policy check, "Claude Approvals", is in public beta [S37].
+- As of 2026-11-29, Claude Code's docs describe scheduled tasks, including cloud scheduled tasks configured at claude.ai/code/routines [S38].
+- As of 2026-11-29, the Claude Code repository's licence file says "All rights reserved", not an open-source licence [S39].
 - Codex Cloud gives each task its own cloud workspace, works with GitHub or GitLab, and has published environments and network/secret controls [S40][S41].
 - Codex app uses worktrees; mobile controls a connected computer [S42]; enterprise managed config [S43]; part of ChatGPT plans [S44]; CLI Apache-2.0 [S45].
 - Cursor Cloud Agents: isolated VMs, "unlimited" parallel agents, multi-repo, four code hosts; started from Slack, Linear, API or iOS [S46].
 - Cursor Self-Hosted Machines: the customer's worker runs the tools while Cursor runs the agent loop. Partner hosts include E2B, Daytona, Modal, Vercel and Coder (eleven partner guides as of 2026-11-25) [S47][S48].
 - 2026-08-14: Cursor's blog states "Cursor has officially been acquired by SpaceX" [S109].
 - 2026-08-28: OpenAI notified SpaceX that it intends "to wind down our contract providing OpenAI models to Cursor, with a proposed shutoff date of November 12, 2026" [S110].
-- OpenAI states that its "custom agreement with Cursor gives us a limited time window to cancel it after a change of control" [S110].
-- OpenAI states as its reason that it "cannot be confident that SpaceX will use our technology within our terms of service" [S110].
-- 2026-11-12: OpenAI updated the page to say it has "temporarily extended" Cursor's access to its models beyond November 12; no further update as of 2026-11-29 [S110].
+- 2026-08-28: OpenAI stated that its "custom agreement with Cursor gives us a limited time window to cancel it after a change of control" [S110].
+- 2026-08-28: OpenAI stated as its reason that it "cannot be confident that SpaceX will use our technology within our terms of service" [S110].
+- 2026-11-12: OpenAI updated the page to say it had "temporarily extended" Cursor's access to its models beyond November 12 [S110].
+- As of 2026-11-29, the extension remained the latest update on that page [S110].
 - As of 2026-11-29, Cursor's homepage offers models from "OpenAI, Anthropic, Gemini, SpaceXAI, and Cursor" [S111].
 - As of 2026-11-29, Cursor's pricing page is one plan table covering Cursor, Grok and X features [S48].
-- As of 2026-11-29, that page lists Cursor Teams at "$30+/user/month" and Enterprise as "Custom" [S48].
-- Gemini CLI: subagents [S49], experimental worktrees [S50], Apache-2.0 [S51]. Jules: an experimental async agent that runs in a virtual machine (as of 2026-11-29) [S52].
+- As of 2026-11-29, Cursor quotes Teams at "$30+/user/month" [S48].
+- As of 2026-11-29, Cursor lists Enterprise as "Custom" [S48].
+- As of 2026-11-29, Gemini CLI documents subagents [S49].
+- As of 2026-11-29, Gemini CLI's worktrees are experimental [S50].
+- As of 2026-11-29, Gemini CLI is Apache-2.0 licensed [S51].
+- As of 2026-11-29, Jules's docs describe it as "an experimental coding agent" that "works autonomously" [S52].
+- As of 2026-11-29, Jules runs in a virtual machine [S52].
 - Google Antigravity App (as of 2026-11-29): "Your command center to manage multiple local agents in parallel" [S113].
-- Antigravity also ships a CLI that can "manage background subagents", an IDE "with the agent manager" and a Python SDK (as of 2026-11-29) [S113].
+- As of 2026-11-29, Antigravity's CLI can "manage background subagents" [S113].
+- As of 2026-11-29, Antigravity offers an IDE "with the agent manager" [S113].
+- As of 2026-11-29, Antigravity offers an SDK for prototyping custom agents with "Simple Python scripts" [S113].
 - Antigravity's docs say background tasks go to concurrent subagents "working across isolated Git worktrees" (as of 2026-11-29) [S114].
 - Antigravity's homepage says "Available at no charge" (as of 2026-11-29) [S113].
 - For eligible Gemini Enterprise customers, Antigravity's pricing page lists "Standard/Plus plans starting at $30 USD per seat per month" (as of 2026-11-29) [S115].
 - The same page lists "Centralized administrative controls with eligible subscription plans" (as of 2026-11-29) [S115].
-- The three fetched Antigravity pages document neither a licence nor a self-hosted option, so both are UNVERIFIED [S113][S114][S115].
+- As of 2026-11-29, an open-source licence for Antigravity is not documented on the pages fetched [S113][S114][S115], so it is UNVERIFIED.
+- As of 2026-11-29, a self-hosted Antigravity control plane is not documented on the pages fetched [S113][S114][S115], so it is UNVERIFIED.
 - As of 2026-11-29, Meta's developer docs describe Muse Code as "Meta's coding agent for the terminal and CI, built for Muse Spark" [S117].
 - The same page says "Workflows coordinate parallel and staged agent work when the installed build includes the workflow engine and the rollout is enabled" (as of 2026-11-29) [S117].
 - As of 2026-11-29, T3 Code's README lists Muse Code among the agents it works with [S61].
@@ -135,7 +154,12 @@ Stars, licences and dates as of 2026-11-23 (GitHub API; popularity, not usage).
 - The coding agent runs in a GitHub cloud sandbox, on GitHub Actions (self-hosted runners supported) or in a "Remote" custom environment [S54].
 - Devin (as of 2026-11-25): Teams $80/mo for up to 100 users, multiplayer sessions, SAML/OIDC SSO; Enterprise adds SCIM, RBAC and a "Dedicated deployment option" [S55].
 - Devin's Customer Dedicated Deployment is hosted by Cognition in a single-tenant VPC that connects to the customer's VPC via AWS PrivateLink or IPSec; the "brain" always stays in Cognition's cloud and Cognition manages the Devbox infrastructure [S56].
-- Factory: bring-your-own inference, Team up to 10 seats, Enterprise on-prem options and audit logs [S57]. "Workstreams" run agents on local or vendor cloud computers [S58].
+- As of 2026-11-29, Factory's Free plan lists "Bring your own inference" [S57].
+- As of 2026-11-29, Factory's Teams plan lists "Up to 10 seats with centralized billing" [S57].
+- As of 2026-11-29, Factory's Business plan lists "Audit logging and activity trails" [S57].
+- Factory advertises "On-premise deployment options" among Enterprise features (as of 2026-11-29) [S57].
+- As of 2026-11-29, Factory documents "local machine access" and "Factory-managed cloud computers" for its Factory App [S58].
+- As of 2026-11-29, Factory's docs offer Workstreams to "hand a large project to a team of agents" [S58].
 - Open harnesses that the independent tools wrap: OpenCode (MIT, 228,834★) [S59] and OpenHands (MIT, 94,180★) [S60].
 
 **3b. Independent tools (fields in table 3e)**
@@ -163,9 +187,12 @@ Stars, licences and dates as of 2026-11-23 (GitHub API; popularity, not usage).
 - Herdr: reaches your own machines over SSH or Tailscale; no account needed; 576 "mods" [S68][S69].
 - Paradev (formerly Superset): a worktree per task; CLI, TS SDK, MCP; paid cloud workspaces [S70][S71].
 - Emdash (YC): "Run ... on your own infrastructure or Emdash cloud"; ACP agents; SSO/roles, spend limits, shared secrets/MCP. The OSS "Emdash Classic" is in maintenance only [S72][S73].
-- Vibe Kanban: the company shut down because the "vast majority are free users and we couldn't find a business model". The project is now community-maintained, and its hosted remote services were removed [S74][S75].
+- 2026-04-10: Vibe Kanban's company announced that it was shutting down because the "vast majority are free users and we couldn't find a business model" [S75].
+- 2026-04-10: the company said Vibe Kanban would continue as an open-source, community-maintained project [S75].
+- As of 2026-11-29, the Docker Compose guide says Vibe Kanban no longer uses the hosted cloud [S116].
 - As of 2026-11-29, the Vibe Kanban README carries the heading "Vibe Kanban is sunsetting." above its Overview [S74].
-- As of 2026-11-29, the repo's Docker Compose guide says a self-hosted server gives Vibe Kanban "its team features: organisations, projects, issues", and that "a server you run is the only way to use these features" [S116].
+- As of 2026-11-29, the repo's Docker Compose guide says a self-hosted server gives Vibe Kanban "its team features: organisations, projects, issues" [S116].
+- As of 2026-11-29, the guide says "a server you run is the only way to use these features" [S116].
 - Terragon (cloud, one container per agent) shut down; an "open-source snapshot" was published 2026-01-16 [S76].
 - Crystal is "now Nimbalyst" (last push 2026-02-26) [S77]. Claude Squad is tmux plus a worktree per task [S78].
 - Long tail: Termic ("Open-source Conductor.build alternative"), bb, Sculptor, Juggler, ouijit, Silo, malini (11–5,936★) [S79].
@@ -184,10 +211,13 @@ Stars, licences and dates as of 2026-11-23 (GitHub API; popularity, not usage).
 - As of 2026-11-29, Coder's pricing FAQ says "AI Premium includes all Premium features and removes the concurrent-agent cap, letting you run unlimited Coder Agents instead of the 5 agent limit on Community and Premium" [S84].
 - Coder Agents runs its own agent loop in the self-hosted control plane; it "is not a wrapper around third-party agent tools like Claude Code or Codex" (as of 2026-11-29) [S83].
 - Coder Agent Relay "connects a supported cloud-hosted AI agent provider's hosted sessions to self-hosted Coder workspaces" (as of 2026-11-29) [S82].
-- With Agent Relay, "The provider's orchestration and AI inference stay cloud-hosted"; a worker process in the workspace runs the agent's tool calls (as of 2026-11-29) [S82].
+- With Agent Relay, "The provider's orchestration and AI inference stay cloud-hosted" (as of 2026-11-29) [S82].
+- An Agent Relay workspace worker executes the agent's tool calls (as of 2026-11-29) [S82].
 - Agent Relay's supported providers are Cursor Cloud Agents and Claude Code (as of 2026-11-29) [S82].
-- "Agent Relay is in beta and requires a Premium license" (as of 2026-11-29) [S112].
-- Agent Relay needs a provider plan as well: Anthropic Team or Enterprise for Claude Code, Cursor Enterprise for Cursor (as of 2026-11-29) [S112].
+- Agent Relay is in beta (as of 2026-11-29) [S112].
+- Agent Relay requires a Coder Premium licence (as of 2026-11-29) [S112].
+- To use Claude Code with Agent Relay, customers also need Anthropic Team or Enterprise (as of 2026-11-29) [S112].
+- To use Cursor with Agent Relay, customers also need Cursor Enterprise (as of 2026-11-29) [S112].
 - Ona: "Enterprise software factory" of governed background agents (Ona, Codex and others) [S86].
 - Building blocks: container-use (container + branch per agent) [S87]; agentapi (archived) [S88]; open-swe [S89]; Vercel coding-agent-template [S90]; E2B [S91]; Daytona (repo archived) [S92].
 
@@ -204,11 +234,11 @@ Stars, licences and dates as of 2026-11-23 (GitHub API; popularity, not usage).
 | Claude Code + Desktop [S32]–[S37] | Worktree; vendor VM; self-hosted runner | Claude only | Code Review, approvals policy, agent teams (exp.) | Execution only | Proprietary | Claude plans (tiers UNVERIFIED) | GA |
 | Codex [S40]–[S45] | Worktree (app); per-task cloud workspace | Codex only | Enterprise managed config | CLI only | CLI Apache-2.0 | ChatGPT plans | GA |
 | Cursor Cloud Agents [S46]–[S48][S109][S110] | Cloud VM; self-hosted worker | Cursor agent, multi-model | Team/Enterprise | Worker only; loop stays in vendor cloud | Proprietary | Teams $30+/user/month; Enterprise custom (as of 2026-11-29) | Shipping; Cursor announced its acquisition by SpaceX on 2026-08-14; OpenAI publicly reported a temporary model-access extension past 2026-11-12 (as of 2026-11-29) |
-| Google Antigravity [S113]–[S115] (as of 2026-11-29) | Git worktrees for background subagents | Antigravity agent; Gemini and Claude models | Admin controls on eligible Gemini Enterprise plans | UNVERIFIED (the App manages "local agents") | UNVERIFIED | "Available at no charge"; Gemini Enterprise Standard/Plus from $30 per seat per month; API consumption-based | UNVERIFIED (homepage: "Now Available!") |
+| Google Antigravity [S113]–[S115] (as of 2026-11-29) | Git worktrees for background subagents | Antigravity agent; Gemini and Claude models | Admin controls on eligible Gemini Enterprise plans | UNVERIFIED (the App manages "local agents") | UNVERIFIED | "Available at no charge"; Gemini Enterprise Standard/Plus from $30 per seat per month; API consumption-based | Shipping: public download and Google Cloud access on eligible plans; the pricing page badges its For Individuals plan "Generally Available"; GA status of the other plans UNVERIFIED (as of 2026-11-29) |
 | GitHub Agent HQ [S53][S54][S102] | Cloud sandbox; Actions runner (incl. self-hosted); Remote custom env | Copilot + Claude, Codex (public preview); Google, Cognition, xAI announced | Org/enterprise AI-controls policies, audit log, code scanning | Execution only (runner/remote); control plane is GitHub | Proprietary | Copilot plans; Actions minutes + AI credits | Shipping; third-party agents in public preview (as of 2026-11-25) |
 | Devin [S55][S56] | Vendor VM; vendor-hosted single-tenant dedicated deployment | Devin | ≤100 users, multiplayer, SSO; SCIM/RBAC | No | Proprietary | Teams $80/mo | GA |
 | Factory [S57][S58] | Local or vendor cloud computer | Droids, BYO inference | ≤10 seats Team; audit, sub-orgs | Claimed: "On-premise deployment options" (Enterprise, pricing page, as of 2026-11-29) | Proprietary | Tiered | GA |
-| T3 Code [S61] | Local worktrees (user report 50477897 [S29]) | Claude Code, Codex, Antigravity, OpenCode, Cursor, Grok | None found | Yes | MIT | Free, BYO subscription | 83,890★ (GitHub API, 2026-11-29), since 2026-02 |
+| T3 Code [S61] | Local worktrees (user report 50477897 [S29]) | Claude Code, Codex, Cursor, OpenCode, Grok Build, Antigravity, Kiro, Pi, Muse Code, fx and any ACP agent (README, as of 2026-11-29) | None found | Yes | MIT | Free, BYO subscription | 83,890★ (GitHub API, 2026-11-29), since 2026-02 |
 | Orca [S63]–[S65] | Worktree per agent; machine plugins | 10+ agent CLIs | Slack/Linear/GitHub bots, mobile | Yes | MIT | UNVERIFIED | 135k★, since 2026-03, YC |
 | Paseo [S66][S67][S118] | Daemon on own machines | Claude Code, Codex, Copilot, OpenCode, Pi, Antigravity, Muse Code (README, as of 2026-11-29) | Paseo Hub teams + triggers | Yes: daemon and Hub (as of 2026-11-29) | Apache-2.0 | Hub: self-hosted free; hosted Free $0 or Pro $15/seat/month (as of 2026-11-29) | 25k★, since 2025-10 |
 | Herdr [S68][S69] | Own machines via SSH/Tailscale | Agent CLIs | None found | Yes | Apache-2.0 | Free | 53k★, since 2026-03 |
@@ -218,15 +248,16 @@ Stars, licences and dates as of 2026-11-23 (GitHub API; popularity, not usage).
 | Claude Squad [S78] | tmux + worktree | Claude Code, Codex, OpenCode, Amp | None | Yes | AGPL-3.0 | Free | 9k★ |
 | Terragon [S76] | Cloud container per agent | Claude Code, Codex, Amp, Gemini | n/a | Snapshot only | Apache-2.0 | n/a | Shut down 2026-01 |
 | boxes.dev [S80] | Cloud Linux VM per agent | Claude Code, Codex | Slack/Linear/API/schedule triggers; Teams: SSO, SCIM, RBAC, audit, spend controls | Claimed, as of 2026-11-29: "BYO cloud / VPC" (rollout list) and "Dedicated resources & deployment" (Teams card); tier and scope (execution only or whole product) UNVERIFIED | Proprietary | $0 / $19 / $99 / $249 per user / Teams custom | YC |
-| Superconductor [S81] | Metered cloud computer | Claude, ChatGPT, Grok plans + 8 key types | 4 / 40 / unlimited members included | No | Proprietary | Credits, no per-seat fee | UNVERIFIED |
+| Superconductor [S81] | Metered cloud computer | Claude, ChatGPT, Grok and Muse Code plans; 8 listed API-key providers (as of 2026-11-29) | 4 / 40 / unlimited members included | No | Proprietary | Credits, no per-seat fee | UNVERIFIED |
 | Coder [S82]–[S85] | Self-hosted workspace | Native Coder Agents; Claude Code, Codex, Cursor and other CLIs in workspaces; Claude Code and Cursor Cloud Agents also via Agent Relay (Premium, beta) [S112] (as of 2026-11-29) | AI governance, customizable branding (Premium) | Yes | AGPL-3.0 Community | Community free / Premium per user / AI Premium custom (as of 2026-11-29) | 17k★ |
 | Ona [S86] | Governed background agents | Ona, Codex, others | Enterprise governance | UNVERIFIED | Proprietary | UNVERIFIED | UNVERIFIED |
 | Orkes / Temporal [S95][S96] | n/a (workflow tasks) | Any via code | RBAC, audit | Yes | Apache / MIT | Cloud + OSS | Mature; different category |
 
 ### 4. Who is building their own conductor
 
-**Agent vendors (each ships its own surface; see 3a)**
-- Every major agent vendor ships its own surface (3a): Anthropic [S35][S36], OpenAI [S40][S42], Cursor [S46][S47], Google [S50][S52][S113], Cognition [S55], Factory [S58].
+**Agent-vendor surfaces (see 3a)**
+- Vendor-native surfaces profiled in §3a (as of 2026-11-29): Anthropic [S35][S36], OpenAI [S40][S42], Cursor [S46][S47], Google [S50][S52][S113], Cognition [S55], Factory [S58].
+- Meta's Muse Code docs say its Workflows coordinate parallel and staged agent work when the installed build includes the workflow engine and the rollout is enabled (as of 2026-11-29) [S117].
 - GitHub's Agent HQ is the one cross-vendor native surface: it hosts Claude and Codex in public preview (as of 2026-11-25) under GitHub organization and enterprise governance [S53][S102].
 - The Conductor team joined Meta and says it is building Conductor "here at Meta" [S22][S26].
 
@@ -237,10 +268,12 @@ Stars, licences and dates as of 2026-11-23 (GitHub API; popularity, not usage).
 - Linear makes agents workspace users, and third-party agents can be distributed to other Linear orgs [S101].
 
 **Companies that built in-house**
-- Stripe "Minions": homegrown unattended one-shot agents that start from Slack and end in a PR. Stated reason for building: a huge Ruby/Sorbet codebase and homegrown libraries [S98].
+- 2026-02-09: Stripe describes its "Minions" as homegrown unattended one-shot coding agents [S98].
+- 2026-02-09: Stripe says a typical Minion run starts in Slack and ends in a PR [S98].
+- 2026-02-09: Stripe cites its large Ruby/Sorbet codebase and homegrown libraries as reasons for building in-house [S98].
 - Stripe reports that "Over a thousand pull requests merged each week at Stripe are completely minion-produced" (post dated 2026-02-09; as of 2026-11-29) [S98].
 - Ramp: "Why We Built Our Own Background Agent" (Inspect). Now offered to outside teams via early access (page meta description only; body not retrieved) [S99].
-- Spotify "Honk": a background coding agent wired into Fleet Management [S100].
+- 2025-11-06: Spotify describes "Honk", its background coding agent integrated with Fleet Management [S100].
 - Spotify reports that its agents "have generated more than 1,500 pull requests that teams across Spotify have merged into our production codebase" (post dated 2025-11-06; as of 2026-11-29) [S100].
 - HN founder claims (weak evidence): talyn.dev "used internally at posthog" (50395930); a large observability vendor's internal "Studio" (50372045) [S24].
 - Conductor's API was used to build "mobile apps, UI clients, and internal tools, like Slackbots" [S15].
@@ -251,14 +284,15 @@ Stars, licences and dates as of 2026-11-23 (GitHub API; popularity, not usage).
 - Supply side, not buyer evidence (as of 2026-11-29): T3 Code's site says "Ship your own build. Self-host it or distribute it as your own." [S62]
 - The same page labels T3 Code "MIT licensed" (as of 2026-11-29) [S62].
 - Supply side (as of 2026-11-29): Paseo's site says "Use MCP, the CLI, or the TypeScript SDK to automate Paseo" [S67].
-- Supply side (as of 2026-11-29): "The Conductor API lets you manage cloud workspaces programmatically", and its docs list a "Conductor MCP server" [S20].
+- Supply side (as of 2026-11-29): "The Conductor API lets you manage cloud workspaces programmatically" [S20].
+- Supply side (as of 2026-11-29): Conductor's API docs list a "Conductor MCP server" [S20].
 
 ### 5. Customer segments (the three VISION.md audiences)
 
 Numbering follows VISION.md v0.1 and R3 v4 (1 = platform/DevEx, 2 = engineering teams, 3 = B2B2B); v1 of this doc used the reverse order.
 
 **Audience 1: platform/DevEx teams at larger companies**
-- For: Stripe, Ramp and Spotify built their own [S98][S99][S100]. Vendors are adding customer-side execution (Claude self-hosted environments [S35], Cursor Self-Hosted Machines [S47], Factory on-prem [S57]). Conductor had planned a self-hosted cloud for Enterprise [S17]. Coder and Ona already sell governed agent platforms [S84][S86].
+- For: Stripe, Ramp and Spotify built their own [S98][S99][S100]. Vendors are adding customer-side execution (Claude self-hosted environments [S35], Cursor Self-Hosted Machines [S47]); Factory advertises "On-premise deployment options" among Enterprise features (as of 2026-11-29) [S57]. Conductor had planned a self-hosted cloud for Enterprise [S17]. Coder and Ona already sell governed agent platforms [S84][S86].
 - Against: the in-house builders cite codebase-specific needs [S98]; incumbents (Coder, Ona, GitHub Agent HQ) already sell to this buyer [S84][S86][S53]. Agent HQ is the strongest of these: cross-vendor, governed through enterprise AI controls, and able to execute on self-hosted runners (as of 2026-11-25) [S54][S102]. Vendor self-hosted modes keep the agent loop in the vendor cloud [S47], so a neutral control plane may need vendor cooperation.
 - Onboard-and-customize would mean: deploy into the customer's VPC or Kubernetes; plug into GitHub Enterprise/GitLab, CI, IdP and secrets; policy-as-code gates and audit export; several vendors' agents side by side; fleet-wide batch changes (the Spotify Fleet Management pattern [S100]).
 
@@ -281,7 +315,7 @@ Numbering follows VISION.md v0.1 and R3 v4 (1 = platform/DevEx, 2 = engineering 
 - **"Companies have to build from scratch" is only partly true.** Confidence MED, because Coder, Ona and OSS tools exist [S84][S86][S63], yet Stripe, Ramp and Spotify still built their own [S98][S99][S100]. Off-the-shelf fit at scale looks poor (inference).
 - **Coverage and remaining gaps** (as of 2026-11-29; each gap tested against every row of table 3e; MED, inferred from the features documented in §3):
   - open, self-hosted, cross-vendor dispatch is covered in part. Paseo Hub (Apache-2.0) starts several vendors' agents on customer-run daemons from events, schedules and webhooks and shares run history with a team [S66][S67]; Orca documents an open-source server that can run inside the customer's network [S119]. Coder Community self-hosts only Coder's native agent and its API [S83][S84], and Agent Relay, which brings Claude Code and Cursor sessions into Coder workspaces, is a Premium beta that leaves orchestration and inference with the provider [S82][S112]. The remaining gap is this dispatch combined with gaps 2 and 3 in one open edition. Closest: Paseo Hub. Not documented on the pages fetched for it: the gap 2 and gap 3 items below (MED);
-  - declarative per-repo change gates and audit in an open, self-hosted edition. Overlap: Paseo Hub has trigger YAML committed to the repository, sender allowlists, scoped GitHub tokens, run history and API-key attribution [S67]; Orca says every agent change lands in a worktree and a pull request, and that Git history, pull requests and workspace activity record who ran what [S119]; Coder puts AI governance in Premium, and its plan table does not list audit logging for Community [S84]. Not documented on the pages fetched for Paseo Hub or Orca: a gate that blocks or approves the candidate change before merge, required checks or approvals, or an exportable audit log (MED);
+  - declarative per-repo change gates and audit in an open, self-hosted edition. Overlap: Paseo Hub has trigger YAML committed to the repository, sender allowlists, scoped GitHub tokens, run history and API-key attribution [S67], and its GitHub-trigger docs give an example trigger that starts an agent when a draft pull request is marked ready for review, grants it "pull_requests: write" and tells it to "Review the pull request and submit your findings with gh." (as of 2026-11-29) [S120]; Orca says every agent change lands in a worktree and a pull request, and that Git history, pull requests and workspace activity record who ran what [S119]; Coder puts AI governance in Premium, and its plan table does not list audit logging for Community [S84]. Not documented on the pages fetched for Paseo Hub (its Hub page, the 25 Hub docs pages its sitemap lists and 9 SDK pages, as of 2026-11-29) or Orca: that such a review, or any other step, blocks or approves the candidate change before merge; required checks or approvals; or an exportable audit log (MED);
   - a headless API comparable to Conductor's in an open, self-hosted, cross-vendor product. [S20] documents endpoints for workspaces, session messages and read-only SQL search over transcripts, for Conductor's own cloud workspaces. Closest: Paseo, whose Hub API manages triggers, webhook secrets, manual runs and daemon enrollment, and whose TypeScript SDK drives one daemon's agents and sessions [S67]; Paradev, whose MIT app has a CLI, SDK and MCP server that create workspaces and start agents, with no self-hosted cloud documented [S70][S71]; Coder Agents, whose REST API serves Coder's native agent [S82][S84]. Not documented on the pages fetched: Hub endpoints for workspaces, session messages or transcript search (Paseo), or a self-hosted server behind the SDK (Paradev) (MED).
 - **Workflow engines are a different category.** Confidence HIGH, because Orkes and Temporal orchestrate durable task graphs [S95][S96]. They have no per-agent checkout, diff review or merge surface, so they are a possible substrate (matches the VISION non-goal).
 - **"Conductor" is a contested name.** Confidence HIGH: Netflix/Orkes Conductor [S93][S94], Superconductor [S81] and HN confusion [S24].
@@ -353,7 +387,7 @@ Numbering follows VISION.md v0.1 and R3 v4 (1 = platform/DevEx, 2 = engineering 
   - R3 §C quotes the older gap as "a self-hosted control plane that is cross-vendor and open in its core; declarative per-repo gates and audit available in the open edition", plus a headless API. v4 restates it (as of 2026-11-29): Paseo Hub documents the first clause for runs started by events, schedules and webhooks [S66][S67], and Orca documents an open-source server inside the customer's network [S119]; the MED gap is the three combined in one open edition. R3's statements that "open gates and audit on a self-hosted server are what the open-source conductors and Coder Community do not ship" and "Our gates and audit are in the free edition; Coder's are paid" stay consistent with gap 2, with Paseo Hub's allowlists, scoped tokens and run history and Orca's pull-request audit claim as partial overlap [S67][S119].
 - **docs/design/PRD-000-platform.md (owner):** the sentence "The narrower unmet job is a customer-hosted, cross-vendor team control plane with auditable, per-repo policy and change gates in its open edition." and the next one, which calls it "a MED-confidence gap inferred from competing feature coverage", cite R1 §Analysis. They match v4's combined gap, which stays MED, provided the differentiator is the auditable per-repo policy and change gates, not self-hosted cross-vendor dispatch alone: Paseo Hub documents that dispatch with shared triggers and run history [S66][S67] (as of 2026-11-29).
 - **docs/design/HLD-000-platform-overview.md (owner):** the sentence "The gap is a customer-hosted, cross-vendor control plane with gates and audit in its open edition (R1 Analysis; MED)" matches v4's combined gap, which stays MED. The summary before it ("OSS conductors ship servers and remote clients") should add that Paseo Hub (Apache-2.0) documents self-hosted, cross-vendor dispatch with shared run history [S66][S67] (as of 2026-11-29); its Option 3 already considers a Paseo-class daemon. Its Inputs line, which names R1's v2 status, stays accurate while v4 is a draft.
-- **docs/plans/ (owner):** searched; no sentence relies on an R1 statement changed in v3. PLAN-000 cites R1 only through the HLD Inputs line, which stays accurate.
+- **docs/plans/ (owner):** searched 2026-11-29 for the statements v4 changes (the gap wording, "commoditised", "20+", Coder Tasks, Paseo Hub). PLAN-000 and its review cite R1 only through the HLD Inputs line, which names R1 v2 and stays accurate while v4 is a draft. PLAN-000's AI-2 row quotes the HLD's spike of "a Paseo-class daemon and the Coder API"; v4 records that Coder Tasks and its API were removed [S83] and that Coder Agents' REST API serves Coder's native agent [S82][S84], so the spike may need to say which Coder API it tests. No other sentence in docs/plans/ relies on an R1 statement v4 changes.
 
 ## Sources
 
@@ -396,9 +430,9 @@ Numbering follows VISION.md v0.1 and R3 v4 (1 = platform/DevEx, 2 = engineering 
 - [S37] https://code.claude.com/docs/en/claude-ship
 - [S38] https://code.claude.com/docs/en/common-workflows
 - [S39] https://github.com/anthropics/claude-code
-- [S40] https://developers.openai.com/codex/cloud
+- [S40] https://developers.openai.com/codex/cloud (as of 2026-11-29 redirects with HTTP 308 to https://learn.chatgpt.com/docs/cloud)
 - [S41] https://developers.openai.com/codex/cloud/environments
-- [S42] https://developers.openai.com/codex/app/worktrees
+- [S42] https://developers.openai.com/codex/app/worktrees (as of 2026-11-29 redirects with HTTP 308 to https://learn.chatgpt.com/docs/environments/git-worktrees)
 - [S43] https://developers.openai.com/codex/enterprise
 - [S44] https://developers.openai.com/codex/pricing
 - [S45] https://github.com/openai/codex
@@ -412,16 +446,16 @@ Numbering follows VISION.md v0.1 and R3 v4 (1 = platform/DevEx, 2 = engineering 
 - [S53] https://github.blog/news-insights/company-news/welcome-home-agents/
 - [S54] https://docs.github.com/en/copilot/concepts/agents/coding-agent/about-coding-agent
 - [S55] https://devin.ai/pricing
-- [S56] https://docs.devin.ai/enterprise/vpc/overview
+- [S56] https://docs.devin.ai/enterprise/vpc/overview (as of 2026-11-29 redirects with HTTP 308 to https://docs.devin.ai/enterprise/deployment/overview)
 - [S57] https://factory.ai/pricing (as of 2026-11-29 redirects with HTTP 308 to https://factory.com/pricing)
-- [S58] https://docs.factory.ai/web/getting-started/overview
+- [S58] https://docs.factory.ai/web/getting-started/overview (as of 2026-11-29 redirects with HTTP 308 to https://docs.factory.com/web/getting-started/overview, which redirects with HTTP 308 to https://docs.factory.com/factory-app/overview)
 - [S59] https://github.com/anomalyco/opencode
 - [S60] https://github.com/OpenHands/OpenHands
 - [S61] https://github.com/pingdotgg/t3code
 - [S62] https://t3.codes
 - [S63] https://github.com/stablyai/orca
-- [S64] https://www.onorca.dev
-- [S65] https://www.onorca.dev/plugins?kind=machines
+- [S64] https://www.onorca.dev (as of 2026-11-29 redirects with HTTP 307 to https://orca.dev/?__orca_moved=1&)
+- [S65] https://www.onorca.dev/plugins?kind=machines (as of 2026-11-29 redirects with HTTP 307 to https://orca.dev/plugins?__orca_moved=1&kind=machines)
 - [S66] https://github.com/getpaseo/paseo
 - [S67] https://paseo.sh ; Paseo Hub and SDK pages (as of 2026-11-29): https://paseo.sh/hub , https://paseo.sh/docs/hub , https://paseo.sh/docs/hub/concepts , https://paseo.sh/docs/hub/activity , https://paseo.sh/docs/hub/api , https://paseo.sh/docs/sdk
 - [S68] https://github.com/herdrdev/herdr
@@ -429,7 +463,7 @@ Numbering follows VISION.md v0.1 and R3 v4 (1 = platform/DevEx, 2 = engineering 
 - [S70] https://github.com/ParadevAI/Paradev
 - [S71] https://paradev.com/pricing
 - [S72] https://github.com/generalaction/emdash
-- [S73] https://emdash.sh
+- [S73] https://emdash.sh (as of 2026-11-29 redirects with HTTP 301 to https://emdash.com/)
 - [S74] https://github.com/BloopAI/vibe-kanban
 - [S75] Vibe Kanban shutdown post, archived — http://web.archive.org/web/20261027005909/https://www.vibekanban.com/blog/shutdown
 - [S76] https://github.com/terragon-labs/terragon-oss
@@ -476,6 +510,7 @@ Numbering follows VISION.md v0.1 and R3 v4 (1 = platform/DevEx, 2 = engineering 
 - [S117] Meta Model API docs, "Muse Code" — https://dev.meta.ai/docs/muse-code
 - [S118] npm registry record for @getpaseo/hub — https://registry.npmjs.org/@getpaseo/hub
 - [S119] Orca enterprise page — https://orca.dev/enterprise
+- [S120] Paseo Hub docs, "GitHub triggers" — https://paseo.sh/docs/hub/triggers/github
 
 ## Review log
 
@@ -528,3 +563,10 @@ Review: R1-market-landscape.review.md, section "Re-check of v3" (REVISE; 8 block
 | 3 | BLOCKING | Applied, with my wording. The lead is now "Vendor surfaces overlap."; HIGH stays, with each feature tied to the vendor pages that document it, fetched 2026-11-29: parallel isolated work [S36] ("parallel sessions with Git isolation"), [S42], [S46] ("run in isolated VMs"); cloud execution [S34] ("isolated, Anthropic-managed VM"), [S40] ("Each task has its own workspace"), [S46]; review surfaces [S36], [S40], [S58] ("reviewable sessions"); Devin's concurrent-session limits [S55]. "Users call" became "One HN commenter called" (comment 50374171). The reviewer's three dated bullets were not added, because Facts already carry them: §1 (2026-11-04, joining Meta [S22]) and §3a (2026-08-14 [S109]; 2026-08-28 [S110]). The Analysis bullet now points to them and does not count them as evidence. The Cursor Maturity cell and the R3 ownership handoff are applied as written: [S109] is Cursor's own announcement, and the cell no longer says "GA". VISION.md, docs/design/, docs/plans/, R2 and R3 were searched for "converg", "consolidat" and "feature set"; none relies on the sentence, so no handoff was added. | Analysis; 3e; Handoffs R3 |
 | 6 | BLOCKING | Applied, with my wording. §3b (L142–157 in v3) names 19 products, two of them proprietary (boxes.dev, Superconductor) and one a shutdown snapshot (Terragon), so "20+ OSS tools" is dropped. The reason now names five open-source substitutes whose pages, fetched 2026-11-29, document several vendors' agents with a worktree or branch for each task: T3 Code (MIT) [S61], Paseo (Apache-2.0) [S66], Paradev (MIT) [S70], Vibe Kanban (Apache-2.0) [S74] and Claude Squad (AGPL-3.0) [S78]. "A dozen" is counted from §2 L80: 12 founder-posted alternatives. [S31] is not cited. [S75] is quoted for its own reason; [S76] is cited only for the snapshot. The VISION Phase 0 handoff was added after reading VISION L19, which gives "20+ OSS tools, a three-day rebuild, two monetisation failures". | Analysis; Handoffs VISION |
 | 2 | BLOCKING | Applied as written. [S62], fetched 2026-11-29: the redistribution sentence is one `<span>`, whose first words sit in an inline `<strong>`, and "MIT licensed" is a separate `<span>`. §4 now has two bullets. The reviewer's replacement of v3 row 7 was not used; that row gains a pointer only. | §4; Review log v3 row 7 |
+| 7 | BLOCKING | Applied, mostly as written: each changed bullet holds one fact and a date. My wording where a replacement used words its page lacks. Fetched 2026-11-29: [S1], [S6], [S20], comment 50374304 in [S24] (HN API), [S31], [S37], [S38], [S39] with its raw licence file, [S48]–[S52], [S74], [S75], [S82], [S98], [S100], [S110], [S112]–[S115], [S116] (its GitHub page returned HTTP 429, so the raw file was read) and Antigravity's enterprise docs. As written: the §1 title split; the Show HN title and 404 bullets; the four OpenAI bullets; the two Cursor bullets; the three Gemini CLI bullets; the Antigravity CLI and IDE bullets; the Vibe Kanban three and two; the three Agent Relay pairs; Stripe's three; Spotify's one; the two Conductor API bullets. My wording: the HN comment bullet is dated 2026-11-04, the comment's own date (it says "This afternoon"), not "As of 2026-11-29". [S37] says "Claude Ship is for organizations on Team and Enterprise plans." and does not say "eligible Team and Enterprise customers", so the plan scope is its own bullet and the three feature bullets carry no qualifier; "Claude Approvals" is called an approval-policy check, as [S37] describes it ("checks pull requests against an approval policy that you write"), not a "repository-policy feature". The scheduled-tasks bullet keeps v3's routines fact as the cloud scheduled tasks configured at claude.ai/code/routines [S38]. The licence bullet quotes "All rights reserved" and keeps v3's "not an open-source licence" [S39]. [S52] calls Jules "an experimental coding agent" that "works autonomously" and does not say "asynchronous", so v3's "async" is dropped. The SDK bullet quotes "Simple Python scripts" in place of "a Python SDK" [S113]. The two Antigravity UNVERIFIED bullets use "not documented on the pages fetched", with the three pages cited. [S74] moved off the first Vibe Kanban bullet, because [S75] and [S116] carry its three facts; [S74] stays cited in the README bullet and table 3e. | §1; §2; §3a; §3b; §3c; §4 |
+| 9 | ADVISORY | Applied, with my wording. Fetched 2026-11-29: [S57] (factory.ai/pricing redirects to factory.com/pricing with HTTP 308) and [S58] (two HTTP 308 redirects to the Factory App overview, which still carries the facts cited to it). The §3a Factory bullet became six, each quoting its price card or page: Free, "Bring your own inference"; Teams, "Up to 10 seats with centralized billing"; Business, "Audit logging and activity trails"; "On-premise deployment options" among Enterprise features, as written; "local machine access" and "Factory-managed cloud computers"; Workstreams, to "hand a large project to a team of agents". The plan names are the page's ("Teams", "Business"), and the reviewer's "delegate a project to multiple agents" gives way to the page's words. §5 Audience 1 For: only the Factory clause changed, to the reviewer's wording; the Claude and Cursor product names, which [S35] and [S47] support, were kept. Table 3e already calls Factory's on-premise options a claim from the pricing page, so it is unchanged. | §3a; §5 |
+| 10 | ADVISORY | Applied, with my wording. Fetched 2026-11-29: [S113] (a Download link and "Now Available!"), [S115] ("Available now:" above "Access via API with consumption-based pricing", and eligible Gemini Enterprise plans) and https://antigravity.google/docs/enterprise/. [S115] also badges its For Individuals plan "Generally Available", which the reviewer did not mention, so the cell records that badge and keeps GA status UNVERIFIED for the other plans only, in place of "formal GA status UNVERIFIED". The self-host and licence cells stay UNVERIFIED: the enterprise docs describe local agents and org-scoped Google Cloud models, not a customer-operated control plane. | 3e |
+| 11 | ADVISORY | Applied as written, after the §1 bullet "2026-11-04 (0.93.0 + announcement)". Fetched 2026-11-29: [S1] shows "Acquired" in its visible badge and as the status in its page payload; [S6] still links "Conductor is joining Meta", and its footer reads "Conductor from Meta". The link corroborates the existing announcement [S22][S23], not another deal event; no deal terms are inferred. | §1 |
+| 12 | ADVISORY | Applied, with my wording in two places. §4: the header and the vendor bullet as written. The Muse bullet uses [S117]'s own words, fetched 2026-11-29 ("Workflows coordinate parallel and staged agent work when the installed build includes the workflow engine and the rollout is enabled"), in place of "on builds where the engine is present". Table 3e: the T3 Code Agents cell lists the README's agents in its order, ending with "any ACP agent" (raw README, fetched 2026-11-29), in place of "and others"; [S61] stays in the row's first cell. The Superconductor Agents cell as written: [S81] connects Claude, ChatGPT, Grok (SuperGrok on its sign-up line) and Muse Code plans and lists 8 API-key providers. No table 3e row was added for Muse Code, and T3's star count is unchanged. Neither cell implies an integration with Conductor. | §4; 3e |
+| 13 | ADVISORY | Applied as written. The §3 header now reads "baseline 2026-11-23; later facts carry their own dates", and the sentence under it says GitHub star counts and other repository metadata are as of 2026-11-23 unless individually stamped. The bullets stamped 2026-11-25 keep their stamps. The Paseo star and plugin counts keep the 2026-11-23 baseline, as the lead asked. | §3 |
+| 1 (page set) | LEAD | The lead's two points on job C; this row also carries the redirects and the docs/plans bullet. Page set: https://paseo.sh/sitemap.xml, fetched 2026-11-29 (112,346 B decoded, 290 URLs), lists 25 English pages under /docs/hub, 11 of them nested one level down; the row for finding 1 counts 15 and stays as written. This job fetched in full all 25, the Hub page, the SDK overview and its 8 subpages (35 pages), and the Hub's OpenAPI document (https://hub.paseo.sh/api/openapi.json, 36,927 B, 13 operations). Searches on the 35 pages: merge 2 hits, both SDK config merging; "status check", "branch protection", export, retention, transcript and "session message" 0; audit 2, both in the API page's keys and attribution section; "gate" as a word 1, an SDK option to gate shell commands; "approv" 17 on 7 pages, all CLI login, MCP preapproval or provider approval prompts. The OpenAPI document has no merge, audit, retention, transcript or session operation, and "export" occurs only in a schema name. Gaps 2 and 3 hold. Point B: https://paseo.sh/docs/hub/triggers/github, new [S120] (61,807 B), has under "Review pull requests" an example trigger on github.pull_request_ready_for_review that grants "pull_requests: write" and tells the agent "Review the pull request and submit your findings with gh."; nothing on the page says the review blocks a merge. Gap 2's Overlap now names it. Its Not-documented part was re-tested and now reads "that such a review, or any other step, blocks or approves the candidate change before merge", with the Paseo page set counted. The O5 con is unchanged: neither Paseo Hub nor Orca documents a gate that blocks or approves the change before merge, which is still true. Redirects, each fetched 2026-11-29 and noted on its Sources line with the old URL kept: [S40] 308, [S42] 308, [S56] 308, [S58] two 308s, [S64] 307, [S65] 307, [S73] 301. The moved pages still carry the facts cited to [S40], [S42], [S56], [S58], [S64] and [S73]. Finding for [S65]: the quoted words "machine plugins" (§3b Orca bullet; table 3e Orca Isolation cell) are not on the moved page, the home page or the README; the page groups 10 plugins as "VM recipes" (Instabox: "Run each Orca workspace on its own Instabox cloud machine"). Not edited here; wording is proposed to the lead. docs/plans/ (PLAN-000, its review and README) was searched for the statements v4 changes, and the bullet is reworded to what the search found. | Analysis gap 2; Sources; Handoffs docs/plans |
